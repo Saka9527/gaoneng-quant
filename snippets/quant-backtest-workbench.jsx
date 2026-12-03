@@ -52,9 +52,20 @@ const FALLBACK_LOOKBACK = [
   { value: "1", label: "最近一年" },
 ];
 
-const FALLBACK_BUY_SIGNAL = [
-  { value: "SMA_GOLDEN", label: "双均线金叉" },
-  { value: "UNIVERSE_RANK", label: "成分股按排序买入" },
+const FALLBACK_BUY_TIMING = [
+  { value: "OPEN", label: "开盘买入" },
+];
+
+const FALLBACK_BUY_TIME = [
+  { value: "09:30", label: "09:30" },
+  { value: "09:35", label: "09:35" },
+  { value: "10:00", label: "10:00" },
+  { value: "10:30", label: "10:30" },
+  { value: "11:00", label: "11:00" },
+  { value: "13:00", label: "13:00" },
+  { value: "13:30", label: "13:30" },
+  { value: "14:00", label: "14:00" },
+  { value: "14:30", label: "14:30" },
 ];
 
 const FALLBACK_POSITION_MODE = [
@@ -457,7 +468,11 @@ export function QuantBacktestWorkbench() {
   const [lookbackYears, setLookbackYears] = useState("3");
   const [benchmarkCode, setBenchmarkCode] = useState("000300");
   const [buyPriority, setBuyPriority] = useState("CHANGE_DESC");
-  const [buySignal, setBuySignal] = useState("SMA_GOLDEN");
+  const [buyTiming, setBuyTiming] = useState("OPEN");
+  const [useBuyDate, setUseBuyDate] = useState(false);
+  const [buyDate, setBuyDate] = useState("");
+  const [useBuyTime, setUseBuyTime] = useState(false);
+  const [buyTime, setBuyTime] = useState("09:30");
   const [sellOnIndicator, setSellOnIndicator] = useState(true);
   const [sellSignal, setSellSignal] = useState("MA_DEATH");
   const [useStop, setUseStop] = useState(true);
@@ -479,7 +494,8 @@ export function QuantBacktestWorkbench() {
 
   const [lookbackOpts, setLookbackOpts] = useState(FALLBACK_LOOKBACK);
   const [buyPriorityOpts, setBuyPriorityOpts] = useState(FALLBACK_BUY_PRIORITY);
-  const [buySignalOpts, setBuySignalOpts] = useState(FALLBACK_BUY_SIGNAL);
+  const [buyTimingOpts] = useState(FALLBACK_BUY_TIMING);
+  const [buyTimeOpts] = useState(FALLBACK_BUY_TIME);
   const [sellOpts, setSellOpts] = useState(FALLBACK_SELL);
   const [benchOpts, setBenchOpts] = useState(FALLBACK_BENCHMARK);
   const [positionModeOpts, setPositionModeOpts] = useState(FALLBACK_POSITION_MODE);
@@ -588,9 +604,6 @@ export function QuantBacktestWorkbench() {
       setBuyPriorityOpts(
         mapOptions(opts.buyPriority || meta.buyPriority, FALLBACK_BUY_PRIORITY)
       );
-      setBuySignalOpts(
-        mapOptions(opts.buySignal || meta.buySignal, FALLBACK_BUY_SIGNAL)
-      );
       setSellOpts(mapOptions(opts.sellSignal || meta.sellSignal, FALLBACK_SELL));
       setBenchOpts(
         mapOptions(
@@ -631,7 +644,14 @@ export function QuantBacktestWorkbench() {
       );
       const d = meta.defaults || {};
       if (d.buyPriority) setBuyPriority(String(d.buyPriority));
-      if (d.buySignal) setBuySignal(String(d.buySignal));
+      if (d.buyDate) {
+        setUseBuyDate(true);
+        setBuyDate(String(d.buyDate));
+      }
+      if (d.buyTime) {
+        setUseBuyTime(true);
+        setBuyTime(String(d.buyTime));
+      }
       if (d.sellSignal) setSellSignal(String(d.sellSignal));
       if (d.benchmarkCode) setBenchmarkCode(String(d.benchmarkCode));
       if (d.lookbackYears) setLookbackYears(String(d.lookbackYears));
@@ -697,7 +717,10 @@ export function QuantBacktestWorkbench() {
       lookbackYears: years,
       benchmarkCode,
       buyPriority,
-      buySignal: buySignal || "SMA_GOLDEN",
+      // 引擎字段：产品首期固定开盘买入，买入信号用目录默认。
+      buySignal: "SMA_GOLDEN",
+      buyDate: useBuyDate && buyDate ? String(buyDate).trim() : null,
+      buyTime: useBuyTime && buyTime ? String(buyTime).trim() : null,
       sellOnIndicator: !!sellOnIndicator,
       sellSignal: sellOnIndicator ? sellSignal : "HOLD_PERIOD",
       holdingPeriodDays: Math.max(1, Number(holdingPeriodDays) || 2),
@@ -780,7 +803,18 @@ export function QuantBacktestWorkbench() {
     if (cfg.lookbackYears != null) setLookbackYears(String(cfg.lookbackYears));
     if (cfg.benchmarkCode) setBenchmarkCode(String(cfg.benchmarkCode));
     if (cfg.buyPriority) setBuyPriority(String(cfg.buyPriority));
-    if (cfg.buySignal) setBuySignal(String(cfg.buySignal));
+    if (cfg.buyDate) {
+      setUseBuyDate(true);
+      setBuyDate(String(cfg.buyDate));
+    } else {
+      setUseBuyDate(false);
+    }
+    if (cfg.buyTime) {
+      setUseBuyTime(true);
+      setBuyTime(String(cfg.buyTime));
+    } else {
+      setUseBuyTime(false);
+    }
     if (cfg.sellSignal) setSellSignal(String(cfg.sellSignal));
     if (cfg.sellOnIndicator != null) setSellOnIndicator(!!cfg.sellOnIndicator);
     if (cfg.holdingPeriodDays != null) setHoldingPeriodDays(String(cfg.holdingPeriodDays));
@@ -1292,16 +1326,45 @@ html.dark .qbt-modal {
               />
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">买入信号</label>
+              <label className="qbt-label">买入时机</label>
               <QbtSelect
-                value={buySignal}
-                options={buySignalOpts}
-                onChange={setBuySignal}
+                value={buyTiming}
+                options={buyTimingOpts}
+                onChange={setBuyTiming}
               />
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">买入时机</label>
-              <input className="qbt-input" value="次日开盘" disabled />
+              <label className="qbt-check" style={{ marginBottom: 8 }}>
+                <input
+                  type="checkbox"
+                  checked={useBuyDate}
+                  onChange={(e) => setUseBuyDate(e.target.checked)}
+                />
+                买入日期
+              </label>
+              <input
+                className="qbt-input"
+                type="date"
+                value={buyDate}
+                disabled={!useBuyDate}
+                onChange={(e) => setBuyDate(e.target.value)}
+              />
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-check" style={{ marginBottom: 8 }}>
+                <input
+                  type="checkbox"
+                  checked={useBuyTime}
+                  onChange={(e) => setUseBuyTime(e.target.checked)}
+                />
+                买入时间
+              </label>
+              <QbtSelect
+                value={buyTime}
+                options={buyTimeOpts}
+                disabled={!useBuyTime}
+                onChange={setBuyTime}
+              />
             </div>
           </div>
         </div>
