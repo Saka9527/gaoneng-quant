@@ -12,16 +12,27 @@ const LOCAL_BACKTEST_URL = "http://127.0.0.1:8080";
 const FALLBACK_BUY_PRIORITY = [
   { value: "CHANGE_DESC", label: "涨幅由大到小" },
   { value: "CHANGE_ASC", label: "涨幅由小到大" },
+  { value: "FLOAT_CAP_DESC", label: "流通市值由大到小" },
   { value: "FLOAT_CAP_ASC", label: "流通市值由小到大" },
+  { value: "PE_DESC", label: "市盈率由大到小" },
+  { value: "PE_ASC", label: "市盈率由小到大" },
   { value: "AMOUNT_DESC", label: "成交额由大到小" },
+  { value: "AMOUNT_ASC", label: "成交额由小到大" },
   { value: "TURNOVER_DESC", label: "换手率由大到小" },
-  { value: "SIGNAL", label: "指标信号强度" },
+  { value: "TURNOVER_ASC", label: "换手率由小到大" },
+  { value: "TOTAL_CAP_DESC", label: "总市值由大到小" },
+  { value: "TOTAL_CAP_ASC", label: "总市值由小到大" },
 ];
 
 const FALLBACK_SELL = [
   { value: "MA_BREAK_5", label: "MA跌破5日线" },
-  { value: "MA_DEATH", label: "MA死叉日线" },
   { value: "MA_BREAK_10", label: "MA跌破10日线" },
+  { value: "MA_DEATH", label: "MA死叉日线" },
+  { value: "MA_BREAK_20", label: "MA跌破20日线" },
+  { value: "MA_BREAK_30", label: "MA跌破30日线" },
+  { value: "MA_BREAK_60", label: "MA跌破60日线" },
+  { value: "MACD_DEATH", label: "MACD死叉" },
+  { value: "KDJ_DEATH", label: "KDJ死叉" },
   { value: "HOLD_PERIOD", label: "仅持股周期卖出" },
 ];
 
@@ -34,11 +45,53 @@ const FALLBACK_BENCHMARK = [
   { value: "000905", label: "中证500" },
 ];
 
-const LOOKBACK_OPTS = [
-  { value: "1", label: "最近一年" },
-  { value: "2", label: "最近两年" },
+const FALLBACK_LOOKBACK = [
+  { value: "6", label: "2021至今" },
   { value: "3", label: "最近三年" },
+  { value: "2", label: "最近两年" },
+  { value: "1", label: "最近一年" },
 ];
+
+const FALLBACK_BUY_SIGNAL = [
+  { value: "SMA_GOLDEN", label: "双均线金叉" },
+  { value: "UNIVERSE_RANK", label: "成分股按排序买入" },
+];
+
+const FALLBACK_POSITION_MODE = [
+  { value: "TRADE", label: "交易仓位" },
+  { value: "INDICATOR", label: "指标仓位" },
+];
+
+const FALLBACK_POSITION_RATIO = [
+  { value: "1", label: "满仓" },
+  { value: "0.9", label: "9成" },
+  { value: "0.8", label: "8成" },
+  { value: "0.7", label: "7成" },
+  { value: "0.6", label: "6成" },
+  { value: "0.5", label: "5成" },
+  { value: "0.4", label: "4成" },
+  { value: "0.3", label: "3成" },
+  { value: "0.2", label: "2成" },
+  { value: "0.1", label: "1成" },
+];
+
+const FALLBACK_MAX_WEIGHT = [
+  { value: "0.1", label: "10%" },
+  { value: "0.2", label: "20%" },
+  { value: "0.3", label: "30%" },
+  { value: "0.5", label: "50%" },
+  { value: "1", label: "100%" },
+];
+
+const FALLBACK_MAX_HOLDINGS = [1, 2, 3, 5, 10, 20, 30, 50].map((v) => ({
+  value: String(v),
+  label: String(v),
+}));
+
+const FALLBACK_MAX_DAILY_BUYS = [1, 2, 3, 5, 10].map((v) => ({
+  value: String(v),
+  label: String(v),
+}));
 
 function normalizeApiBase(url) {
   return String(url || "")
@@ -147,7 +200,138 @@ function optionValue(item) {
 
 function mapOptions(list, fallback) {
   if (!Array.isArray(list) || list.length === 0) return fallback;
-  return list.map((it) => ({ value: optionValue(it), label: optionLabel(it) || optionValue(it) }));
+  return list.map((it) => ({
+    value: optionValue(it),
+    label: optionLabel(it) || optionValue(it),
+  }));
+}
+
+function mapLookbackOptions(list, fallback) {
+  if (!Array.isArray(list) || list.length === 0) return fallback;
+  return list.map((it) => ({
+    value: String(it.years != null ? it.years : optionValue(it)),
+    label: optionLabel(it) || String(it.years || ""),
+  }));
+}
+
+function mapNumericOptions(list, fallback, labelFn) {
+  if (!Array.isArray(list) || list.length === 0) return fallback;
+  return list.map((it) => {
+    if (it != null && typeof it === "object") {
+      const v = it.value != null ? it.value : optionValue(it);
+      return {
+        value: String(v),
+        label: it.label || labelFn(Number(v)),
+      };
+    }
+    return { value: String(it), label: labelFn(Number(it)) };
+  });
+}
+
+function QbtSelect({ value, options, onChange, disabled, placeholder }) {
+  const [open, setOpen] = useState(false);
+  const [menuStyle, setMenuStyle] = useState(null);
+  const rootRef = useRef(null);
+  const menuRef = useRef(null);
+  const opts = Array.isArray(options) ? options : [];
+  const current = opts.find((o) => String(o.value) === String(value));
+
+  function placeMenu() {
+    const el = rootRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const maxH = 260;
+    const spaceBelow = window.innerHeight - rect.bottom - 12;
+    const openUp = spaceBelow < 160 && rect.top > spaceBelow;
+    const height = Math.min(maxH, openUp ? rect.top - 12 : spaceBelow);
+    setMenuStyle({
+      position: "fixed",
+      left: rect.left + "px",
+      width: rect.width + "px",
+      top: openUp ? "auto" : rect.bottom + 6 + "px",
+      bottom: openUp ? window.innerHeight - rect.top + 6 + "px" : "auto",
+      maxHeight: Math.max(120, height) + "px",
+    });
+  }
+
+  useEffect(() => {
+    if (!open) return undefined;
+    placeMenu();
+    function onDoc(e) {
+      const inRoot = rootRef.current && rootRef.current.contains(e.target);
+      const inMenu = menuRef.current && menuRef.current.contains(e.target);
+      if (!inRoot && !inMenu) setOpen(false);
+    }
+    function onKey(e) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    function onReposition() {
+      placeMenu();
+    }
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onReposition);
+    window.addEventListener("scroll", onReposition, true);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onReposition);
+      window.removeEventListener("scroll", onReposition, true);
+    };
+  }, [open]);
+
+  return (
+    <div
+      className={
+        "qbt-dd" + (open ? " open" : "") + (disabled ? " disabled" : "")
+      }
+      ref={rootRef}
+    >
+      <button
+        type="button"
+        className="qbt-dd-trigger"
+        disabled={!!disabled}
+        aria-expanded={open}
+        onClick={() => {
+          if (!disabled) setOpen(!open);
+        }}
+      >
+        <span className="qbt-dd-value">
+          {current ? current.label : placeholder || "请选择"}
+        </span>
+        <span className="qbt-dd-caret" aria-hidden="true">
+          ▾
+        </span>
+      </button>
+      {open ? (
+        <div
+          className="qbt-dd-menu"
+          role="listbox"
+          ref={menuRef}
+          style={menuStyle || undefined}
+        >
+          {opts.map((o) => (
+            <button
+              key={String(o.value)}
+              type="button"
+              role="option"
+              aria-selected={String(o.value) === String(value)}
+              className={
+                "qbt-dd-item" +
+                (String(o.value) === String(value) ? " active" : "")
+              }
+              onClick={() => {
+                onChange(String(o.value));
+                setOpen(false);
+              }}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
 }
 
 function EquityChart({ curve }) {
@@ -251,6 +435,7 @@ export function QuantBacktestWorkbench() {
   const [lookbackYears, setLookbackYears] = useState("3");
   const [benchmarkCode, setBenchmarkCode] = useState("000300");
   const [buyPriority, setBuyPriority] = useState("CHANGE_DESC");
+  const [buySignal, setBuySignal] = useState("SMA_GOLDEN");
   const [sellOnIndicator, setSellOnIndicator] = useState(true);
   const [sellSignal, setSellSignal] = useState("MA_DEATH");
   const [useStop, setUseStop] = useState(true);
@@ -259,6 +444,7 @@ export function QuantBacktestWorkbench() {
   const [stopLoss, setStopLoss] = useState("5");
   const [holdingPeriodDays, setHoldingPeriodDays] = useState("2");
   const [initialCash, setInitialCash] = useState("1000000");
+  const [positionMode, setPositionMode] = useState("TRADE");
   const [positionRatio, setPositionRatio] = useState("1");
   const [maxStockWeight, setMaxStockWeight] = useState("0.1");
   const [maxHoldings, setMaxHoldings] = useState("10");
@@ -269,9 +455,16 @@ export function QuantBacktestWorkbench() {
   const [slippage, setSlippage] = useState("0.001");
   const [advancedOpen, setAdvancedOpen] = useState(false);
 
+  const [lookbackOpts, setLookbackOpts] = useState(FALLBACK_LOOKBACK);
   const [buyPriorityOpts, setBuyPriorityOpts] = useState(FALLBACK_BUY_PRIORITY);
+  const [buySignalOpts, setBuySignalOpts] = useState(FALLBACK_BUY_SIGNAL);
   const [sellOpts, setSellOpts] = useState(FALLBACK_SELL);
   const [benchOpts, setBenchOpts] = useState(FALLBACK_BENCHMARK);
+  const [positionModeOpts, setPositionModeOpts] = useState(FALLBACK_POSITION_MODE);
+  const [positionRatioOpts, setPositionRatioOpts] = useState(FALLBACK_POSITION_RATIO);
+  const [maxWeightOpts, setMaxWeightOpts] = useState(FALLBACK_MAX_WEIGHT);
+  const [maxHoldingsOpts, setMaxHoldingsOpts] = useState(FALLBACK_MAX_HOLDINGS);
+  const [maxDailyBuysOpts, setMaxDailyBuysOpts] = useState(FALLBACK_MAX_DAILY_BUYS);
 
   const [strategies, setStrategies] = useState([]);
   const [activeId, setActiveId] = useState("");
@@ -367,8 +560,14 @@ export function QuantBacktestWorkbench() {
       const meta = await api("/api/v1/portfolio/meta");
       if (!meta) return;
       const opts = meta.options || meta;
+      setLookbackOpts(
+        mapLookbackOptions(meta.lookbackPresets || opts.lookbackPresets, FALLBACK_LOOKBACK)
+      );
       setBuyPriorityOpts(
         mapOptions(opts.buyPriority || meta.buyPriority, FALLBACK_BUY_PRIORITY)
+      );
+      setBuySignalOpts(
+        mapOptions(opts.buySignal || meta.buySignal, FALLBACK_BUY_SIGNAL)
       );
       setSellOpts(mapOptions(opts.sellSignal || meta.sellSignal, FALLBACK_SELL));
       setBenchOpts(
@@ -377,21 +576,66 @@ export function QuantBacktestWorkbench() {
           FALLBACK_BENCHMARK
         )
       );
+      setPositionModeOpts(
+        mapOptions(opts.positionMode || meta.positionMode, FALLBACK_POSITION_MODE)
+      );
+      setPositionRatioOpts(
+        mapNumericOptions(
+          opts.positionRatioOptions || meta.positionRatioOptions,
+          FALLBACK_POSITION_RATIO,
+          (n) => (n === 1 ? "满仓" : Math.round(n * 10) + "成")
+        )
+      );
+      setMaxWeightOpts(
+        mapNumericOptions(
+          opts.maxStockWeightOptions || meta.maxStockWeightOptions,
+          FALLBACK_MAX_WEIGHT,
+          (n) => Math.round(n * 100) + "%"
+        )
+      );
+      setMaxHoldingsOpts(
+        mapNumericOptions(
+          opts.maxHoldingsOptions || meta.maxHoldingsOptions,
+          FALLBACK_MAX_HOLDINGS,
+          (n) => String(n)
+        )
+      );
+      setMaxDailyBuysOpts(
+        mapNumericOptions(
+          opts.maxDailyBuysOptions || meta.maxDailyBuysOptions,
+          FALLBACK_MAX_DAILY_BUYS,
+          (n) => String(n)
+        )
+      );
       const d = meta.defaults || {};
       if (d.buyPriority) setBuyPriority(String(d.buyPriority));
+      if (d.buySignal) setBuySignal(String(d.buySignal));
       if (d.sellSignal) setSellSignal(String(d.sellSignal));
       if (d.benchmarkCode) setBenchmarkCode(String(d.benchmarkCode));
       if (d.lookbackYears) setLookbackYears(String(d.lookbackYears));
       if (d.holdingPeriodDays) setHoldingPeriodDays(String(d.holdingPeriodDays));
       if (d.initialCash) setInitialCash(String(d.initialCash));
+      if (d.positionMode) setPositionMode(String(d.positionMode));
       if (d.maxHoldings) setMaxHoldings(String(d.maxHoldings));
       if (d.maxDailyBuys) setMaxDailyBuys(String(d.maxDailyBuys));
-      if (d.positionRatio) setPositionRatio(String(d.positionRatio));
-      if (d.maxStockWeight) setMaxStockWeight(String(d.maxStockWeight));
-      if (d.stopLoss != null) setStopLoss(String(Number(d.stopLoss) * 100));
+      if (d.positionRatio != null) setPositionRatio(String(d.positionRatio));
+      if (d.maxStockWeight != null) setMaxStockWeight(String(d.maxStockWeight));
+      if (d.sellOnIndicator != null) setSellOnIndicator(!!d.sellOnIndicator);
+      if (d.stopLoss != null) {
+        setUseStop(Number(d.stopLoss) > 0 || Number(d.takeProfit) > 0);
+        setStopLoss(String(Number(d.stopLoss) * 100));
+      }
       if (d.takeProfit != null) setTakeProfit(String(Number(d.takeProfit) * 100));
       if (d.takeProfitTrail != null) {
         setTakeProfitTrail(String(Number(d.takeProfitTrail) * 100));
+      }
+      if (d.feeRate != null) {
+        setFeeOn(Number(d.feeRate) > 0);
+        if (Number(d.feeRate) > 0) setFeeRate(String(d.feeRate));
+      }
+      if (d.slippage != null) {
+        setSlipOn(Number(d.slippage) > 0);
+        if (Number(d.slippage) > 0) setSlippage(String(d.slippage));
       }
     } catch (e) {
       setError(
@@ -431,12 +675,12 @@ export function QuantBacktestWorkbench() {
       lookbackYears: years,
       benchmarkCode,
       buyPriority,
-      buySignal: "SMA_GOLDEN",
+      buySignal: buySignal || "SMA_GOLDEN",
       sellOnIndicator: !!sellOnIndicator,
       sellSignal: sellOnIndicator ? sellSignal : "HOLD_PERIOD",
       holdingPeriodDays: Math.max(1, Number(holdingPeriodDays) || 2),
       initialCash: Math.max(10000, Number(initialCash) || 1000000),
-      positionMode: "TRADE",
+      positionMode: positionMode || "TRADE",
       positionRatio: Number(positionRatio) || 1,
       maxStockWeight: Number(maxStockWeight) || 0.1,
       maxHoldings: Math.max(1, Number(maxHoldings) || 10),
@@ -514,10 +758,12 @@ export function QuantBacktestWorkbench() {
     if (cfg.lookbackYears != null) setLookbackYears(String(cfg.lookbackYears));
     if (cfg.benchmarkCode) setBenchmarkCode(String(cfg.benchmarkCode));
     if (cfg.buyPriority) setBuyPriority(String(cfg.buyPriority));
+    if (cfg.buySignal) setBuySignal(String(cfg.buySignal));
     if (cfg.sellSignal) setSellSignal(String(cfg.sellSignal));
     if (cfg.sellOnIndicator != null) setSellOnIndicator(!!cfg.sellOnIndicator);
     if (cfg.holdingPeriodDays != null) setHoldingPeriodDays(String(cfg.holdingPeriodDays));
     if (cfg.initialCash != null) setInitialCash(String(cfg.initialCash));
+    if (cfg.positionMode) setPositionMode(String(cfg.positionMode));
     if (cfg.positionRatio != null) setPositionRatio(String(cfg.positionRatio));
     if (cfg.maxStockWeight != null) setMaxStockWeight(String(cfg.maxStockWeight));
     if (cfg.maxHoldings != null) setMaxHoldings(String(cfg.maxHoldings));
@@ -651,6 +897,82 @@ html.dark .qbt-btn:not(.primary):hover {
 }
 .qbt-input:disabled, .qbt-select:disabled, .qbt-textarea:disabled { opacity:.55; }
 .qbt-textarea { min-height: 72px; resize: vertical; line-height: 1.5; }
+.qbt-dd { position: relative; width: 100%; }
+.qbt-dd-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--qbt-line-strong);
+  background: color-mix(in srgb, currentColor 2.5%, transparent);
+  color: inherit;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.qbt-dd.open .qbt-dd-trigger,
+.qbt-dd-trigger:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--qbt-accent) 55%, var(--qbt-line-strong));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--qbt-accent) 18%, transparent);
+}
+.qbt-dd.disabled .qbt-dd-trigger {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.qbt-dd-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qbt-dd-caret {
+  flex: 0 0 auto;
+  opacity: .55;
+  font-size: 11px;
+  transform: translateY(-1px);
+  transition: transform .15s ease;
+}
+.qbt-dd.open .qbt-dd-caret { transform: rotate(180deg); }
+.qbt-dd-menu {
+  z-index: 80;
+  overflow: auto;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--qbt-line-strong);
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+  box-sizing: border-box;
+}
+html.dark .qbt-dd-menu {
+  background: #18181b;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .45);
+}
+.qbt-dd-item {
+  width: 100%;
+  display: block;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1.35;
+}
+.qbt-dd-item:hover {
+  background: color-mix(in srgb, var(--qbt-accent) 10%, transparent);
+}
+.qbt-dd-item.active {
+  background: color-mix(in srgb, var(--qbt-accent) 16%, transparent);
+  font-weight: 600;
+}
 .qbt-hist { display:grid; gap:10px; flex:1; min-height:0; overflow:auto; padding-top: 2px; }
 .qbt-hist-item {
   text-align:left;
@@ -925,33 +1247,35 @@ html.dark .qbt-modal {
           <div className="qbt-grid">
             <div className="qbt-field">
               <label className="qbt-label">回测周期</label>
-              <select className="qbt-select" value={lookbackYears} onChange={(e) => setLookbackYears(e.target.value)}>
-                {LOOKBACK_OPTS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
+              <QbtSelect
+                value={lookbackYears}
+                options={lookbackOpts}
+                onChange={setLookbackYears}
+              />
             </div>
             <div className="qbt-field">
               <label className="qbt-label">对比指数</label>
-              <select className="qbt-select" value={benchmarkCode} onChange={(e) => setBenchmarkCode(e.target.value)}>
-                {benchOpts.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
+              <QbtSelect
+                value={benchmarkCode}
+                options={benchOpts}
+                onChange={setBenchmarkCode}
+              />
             </div>
             <div className="qbt-field">
               <label className="qbt-label">买入排序</label>
-              <select className="qbt-select" value={buyPriority} onChange={(e) => setBuyPriority(e.target.value)}>
-                {buyPriorityOpts.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
+              <QbtSelect
+                value={buyPriority}
+                options={buyPriorityOpts}
+                onChange={setBuyPriority}
+              />
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">买入信号</label>
+              <QbtSelect
+                value={buySignal}
+                options={buySignalOpts}
+                onChange={setBuySignal}
+              />
             </div>
             <div className="qbt-field">
               <label className="qbt-label">买入时机</label>
@@ -975,18 +1299,12 @@ html.dark .qbt-modal {
           <div className="qbt-grid">
             <div className="qbt-field">
               <label className="qbt-label">卖出条件</label>
-              <select
-                className="qbt-select"
+              <QbtSelect
                 value={sellSignal}
+                options={sellOpts}
                 disabled={!sellOnIndicator}
-                onChange={(e) => setSellSignal(e.target.value)}
-              >
-                {sellOpts.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
+                onChange={setSellSignal}
+              />
             </div>
             <div className="qbt-field">
               <label className="qbt-label">止盈 %</label>
@@ -1015,44 +1333,44 @@ html.dark .qbt-modal {
               <input className="qbt-input" value={holdingPeriodDays} onChange={(e) => setHoldingPeriodDays(e.target.value)} />
             </div>
             <div className="qbt-field">
+              <label className="qbt-label">仓位模式</label>
+              <QbtSelect
+                value={positionMode}
+                options={positionModeOpts}
+                onChange={setPositionMode}
+              />
+            </div>
+            <div className="qbt-field">
               <label className="qbt-label">仓位</label>
-              <select className="qbt-select" value={positionRatio} onChange={(e) => setPositionRatio(e.target.value)}>
-                {[1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1].map((v) => (
-                  <option key={v} value={String(v)}>
-                    {v === 1 ? "满仓" : v * 10 + "成"}
-                  </option>
-                ))}
-              </select>
+              <QbtSelect
+                value={positionRatio}
+                options={positionRatioOpts}
+                onChange={setPositionRatio}
+              />
             </div>
             <div className="qbt-field">
               <label className="qbt-label">单票上限</label>
-              <select className="qbt-select" value={maxStockWeight} onChange={(e) => setMaxStockWeight(e.target.value)}>
-                {[0.1, 0.2, 0.3, 0.5, 1].map((v) => (
-                  <option key={v} value={String(v)}>
-                    {v * 100}%
-                  </option>
-                ))}
-              </select>
+              <QbtSelect
+                value={maxStockWeight}
+                options={maxWeightOpts}
+                onChange={setMaxStockWeight}
+              />
             </div>
             <div className="qbt-field">
               <label className="qbt-label">最大持股</label>
-              <select className="qbt-select" value={maxHoldings} onChange={(e) => setMaxHoldings(e.target.value)}>
-                {[1, 2, 3, 5, 10, 20].map((v) => (
-                  <option key={v} value={String(v)}>
-                    {v}
-                  </option>
-                ))}
-              </select>
+              <QbtSelect
+                value={maxHoldings}
+                options={maxHoldingsOpts}
+                onChange={setMaxHoldings}
+              />
             </div>
             <div className="qbt-field">
               <label className="qbt-label">日买入上限</label>
-              <select className="qbt-select" value={maxDailyBuys} onChange={(e) => setMaxDailyBuys(e.target.value)}>
-                {[1, 2, 3, 5, 10].map((v) => (
-                  <option key={v} value={String(v)}>
-                    {v}
-                  </option>
-                ))}
-              </select>
+              <QbtSelect
+                value={maxDailyBuys}
+                options={maxDailyBuysOpts}
+                onChange={setMaxDailyBuys}
+              />
             </div>
           </div>
         </div>

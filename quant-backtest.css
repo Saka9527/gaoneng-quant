@@ -104,9 +104,26 @@ html[data-current-path="/quant-backtest"] .qbt-check {
 
 html[data-current-path="/quant-backtest"] .qbt-input,
 html[data-current-path="/quant-backtest"] .qbt-select,
-html[data-current-path="/quant-backtest"] .qbt-textarea {
+html[data-current-path="/quant-backtest"] .qbt-textarea,
+html[data-current-path="/quant-backtest"] .qbt-dd-trigger {
   padding: 11px 12px !important;
   border-radius: 10px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-dd-menu {
+  padding: 6px !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  z-index: 80 !important;
+}
+
+html.dark[data-current-path="/quant-backtest"] .qbt-dd-menu {
+  background: #18181b !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-dd-item {
+  padding: 10px 12px !important;
+  border-radius: 8px !important;
 }
 
 html[data-current-path="/quant-backtest"] .qbt-textarea {
