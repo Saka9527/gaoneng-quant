@@ -1,6 +1,6 @@
 import { QUANT_API_BASE as DEFAULT_API_BASE } from "/snippets/quant-backtest-config.jsx";
 
-const API_BASE_KEY = "gn-quant-api-base";
+const API_BASE_KEY = "gn-quant-api-base-v2";
 
 const FALLBACK_BUY_PRIORITY = [
   { value: "CHANGE_DESC", label: "涨幅由大到小" },
@@ -301,9 +301,16 @@ export function QuantBacktestWorkbench() {
       const meta = await api("/api/v1/portfolio/meta");
       if (!meta) return;
       const opts = meta.options || meta;
-      setBuyPriorityOpts(mapOptions(opts.buyPriority || meta.buyPriority, FALLBACK_BUY_PRIORITY));
+      setBuyPriorityOpts(
+        mapOptions(opts.buyPriority || meta.buyPriority, FALLBACK_BUY_PRIORITY)
+      );
       setSellOpts(mapOptions(opts.sellSignal || meta.sellSignal, FALLBACK_SELL));
-      setBenchOpts(mapOptions(opts.benchmark || meta.benchmark, FALLBACK_BENCHMARK));
+      setBenchOpts(
+        mapOptions(
+          opts.benchmark || meta.benchmark || meta.benchmarks,
+          FALLBACK_BENCHMARK
+        )
+      );
       const d = meta.defaults || {};
       if (d.buyPriority) setBuyPriority(String(d.buyPriority));
       if (d.sellSignal) setSellSignal(String(d.sellSignal));
@@ -317,7 +324,9 @@ export function QuantBacktestWorkbench() {
       if (d.maxStockWeight) setMaxStockWeight(String(d.maxStockWeight));
       if (d.stopLoss != null) setStopLoss(String(Number(d.stopLoss) * 100));
       if (d.takeProfit != null) setTakeProfit(String(Number(d.takeProfit) * 100));
-      if (d.takeProfitTrail != null) setTakeProfitTrail(String(Number(d.takeProfitTrail) * 100));
+      if (d.takeProfitTrail != null) {
+        setTakeProfitTrail(String(Number(d.takeProfitTrail) * 100));
+      }
     } catch (e) {
       setError("加载 meta 失败：" + (e.message || e) + "。请确认回测服务已经 cpolar 暴露。");
     }
