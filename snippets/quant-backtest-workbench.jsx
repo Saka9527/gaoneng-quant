@@ -554,6 +554,7 @@ export function QuantBacktestWorkbench() {
   return (
     <div className="qbt-shell not-prose">
       <style>{`
+/* spacing also enforced in /quant-backtest.css (!important) for Mintlify cache */
 .qbt-shell {
   --qbt-line: color-mix(in srgb, currentColor 14%, transparent);
   --qbt-line-strong: color-mix(in srgb, currentColor 22%, transparent);

@@ -20,6 +20,10 @@ html[data-current-path="/quant-backtest"] body {
   overflow: hidden;
 }
 
+/*
+  Spacing overrides use !important so they win over stale snippet <style>
+  when Mintlify hot-reload does not rebuild custom React snippets.
+*/
 html[data-current-path="/quant-backtest"] .qbt-shell {
   display: grid !important;
   grid-template-columns: minmax(15rem, 17.5rem) minmax(0, 1fr) !important;
@@ -38,6 +42,140 @@ html[data-current-path="/quant-backtest"] .qbt-side,
 html[data-current-path="/quant-backtest"] .qbt-main {
   min-height: 0 !important;
   overflow: auto !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-side {
+  padding: 16px !important;
+  gap: 14px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-main {
+  padding: 22px 24px 28px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-side-head,
+html[data-current-path="/quant-backtest"] .qbt-head {
+  margin-bottom: 6px !important;
+  gap: 12px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-section {
+  margin-top: 28px !important;
+  padding-top: 22px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-section:first-of-type {
+  margin-top: 22px !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-section-title {
+  margin-bottom: 16px !important;
+  font-size: 13px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-field {
+  gap: 10px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-label {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 2px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-grid {
+  gap: 20px 22px !important;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)) !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-row {
+  gap: 16px 28px !important;
+  margin-bottom: 18px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-check {
+  gap: 9px !important;
+  min-height: 28px !important;
+  font-size: 13px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-input,
+html[data-current-path="/quant-backtest"] .qbt-select,
+html[data-current-path="/quant-backtest"] .qbt-textarea {
+  padding: 11px 12px !important;
+  border-radius: 10px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-textarea {
+  min-height: 72px !important;
+  line-height: 1.5 !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-btn,
+html[data-current-path="/quant-backtest"] .qbt-gear {
+  padding: 9px 14px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-gear {
+  padding: 7px 10px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-actions {
+  gap: 12px !important;
+  margin-top: 28px !important;
+  padding-top: 18px !important;
+  padding-bottom: 6px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-hist {
+  gap: 10px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-hist-item {
+  padding: 12px 14px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-hist-name {
+  margin-bottom: 6px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-metrics {
+  gap: 12px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-metric {
+  padding: 14px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-metric .v {
+  margin-top: 8px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-tabs {
+  margin-bottom: 16px !important;
+  gap: 4px !important;
+  padding: 4px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-tab {
+  padding: 7px 14px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-table th,
+html[data-current-path="/quant-backtest"] .qbt-table td {
+  padding: 11px 14px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-status,
+html[data-current-path="/quant-backtest"] .qbt-error {
+  margin-top: 12px !important;
+}
+
+html[data-current-path="/quant-backtest"] .qbt-empty {
+  padding: 36px 12px !important;
 }
 
 @media (max-width: 960px) {
