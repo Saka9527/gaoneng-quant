@@ -614,7 +614,16 @@ html.dark .qbt-shell { --qbt-accent: rgb(var(--primary-light)); }
   color: #fff;
   font-weight: 600;
 }
-html.dark .qbt-btn.primary { color: #0b1220; }
+html.dark .qbt-btn.primary { color: #0f172a; }
+.qbt-btn:not(.primary) {
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+html:not(.dark) .qbt-btn:not(.primary):hover {
+  background: color-mix(in srgb, currentColor 6%, #fff);
+}
+html.dark .qbt-btn:not(.primary):hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
 .qbt-btn:disabled, .qbt-gear:disabled { opacity:.45; cursor:not-allowed; }
 .qbt-api-box {
   border: 1px solid var(--qbt-line);
@@ -708,9 +717,12 @@ html.dark .qbt-btn.primary { color: #0b1220; }
   margin-top:28px; padding-top:18px; padding-bottom: 6px;
   border-top: 1px solid var(--qbt-line);
   position: sticky; bottom: 0;
-  background: color-mix(in srgb, var(--background, #0b1220) 88%, transparent);
+  background: rgba(255,255,255,.94);
   backdrop-filter: blur(10px);
   z-index: 2;
+}
+html.dark .qbt-actions {
+  background: rgba(24,24,27,.92);
 }
 .qbt-status { margin-top:12px; opacity:.72; font-size:12.5px; }
 .qbt-error { margin-top:12px; color:#ef4444; font-size:13px; line-height:1.5; }
@@ -761,7 +773,11 @@ html.dark .qbt-btn.primary { color: #0b1220; }
   text-align: left;
   white-space: nowrap;
 }
-.qbt-table th { opacity:.65; font-weight:600; position:sticky; top:0; background: color-mix(in srgb, var(--background, #0b1220) 92%, transparent); }
+.qbt-table th {
+  opacity:.65; font-weight:600; position:sticky; top:0;
+  background: rgba(255,255,255,.96);
+}
+html.dark .qbt-table th { background: rgba(24,24,27,.96); }
 .qbt-table tr:last-child td { border-bottom:0; }
 .qbt-empty { opacity:.55; padding: 36px 12px; text-align:center; font-size:13px; }
 .qbt-chart-wrap { margin-top: 2px; }
@@ -790,13 +806,17 @@ html.dark .qbt-btn.primary { color: #0b1220; }
   width: min(400px, 92%);
   border-radius: 14px;
   border: 1px solid var(--qbt-line-strong);
-  background: #0f172a;
-  color: #e5e7eb;
+  background: #fff;
+  color: inherit;
   padding: 20px;
   display:grid; gap:16px;
-  box-shadow: 0 18px 48px rgba(0,0,0,.35);
+  box-shadow: 0 18px 48px rgba(15,23,42,.18);
 }
-html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
+html.dark .qbt-modal {
+  background: #18181b;
+  color: #e4e4e7;
+  box-shadow: 0 18px 48px rgba(0,0,0,.45);
+}
 .qbt-modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top: 4px; }
       `}</style>
 
