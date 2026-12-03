@@ -6,6 +6,8 @@ import {
 } from "/snippets/quant-backtest-config.jsx";
 
 const API_BASE_KEY = "gn-quant-api-base-v4";
+// 字面量双保险：即使 config snippet 缓存未刷新，本地也绝不走 cpolar。
+const LOCAL_BACKTEST_URL = "http://127.0.0.1:8080";
 
 const FALLBACK_BUY_PRIORITY = [
   { value: "CHANGE_DESC", label: "涨幅由大到小" },
@@ -237,8 +239,11 @@ function EquityChart({ curve }) {
 }
 
 export function QuantBacktestWorkbench() {
-  const [apiBase, setApiBase] = useState(readStoredApiBase);
-  const [apiDraft, setApiDraft] = useState(readStoredApiBase);
+  // 本地预览：初始化就钉死本机，避免旧 bundle / localStorage 残留把请求打到 cpolar。
+  const localFixed = LOCAL_BACKTEST_URL || QUANT_API_BASE_LOCAL;
+  const initialBase = isLocalDocsHost() ? localFixed : readStoredApiBase();
+  const [apiBase, setApiBase] = useState(initialBase);
+  const [apiDraft, setApiDraft] = useState(initialBase);
   const [showApi, setShowApi] = useState(false);
   const [apiNote, setApiNote] = useState("");
 
@@ -281,7 +286,7 @@ export function QuantBacktestWorkbench() {
   function applyApiBase(next, persist) {
     // 本地预览不允许改成 cpolar / 其它远程地址。
     if (isLocalDocsHost()) {
-      const n = QUANT_API_BASE_LOCAL;
+      const n = localFixed;
       setApiBase(n);
       setApiDraft(n);
       try {
@@ -317,14 +322,16 @@ export function QuantBacktestWorkbench() {
 
   useEffect(() => {
     if (!isLocalDocsHost()) return;
-    if (apiBase !== QUANT_API_BASE_LOCAL) {
-      setApiBase(QUANT_API_BASE_LOCAL);
-      setApiDraft(QUANT_API_BASE_LOCAL);
+    if (apiBase !== localFixed) {
+      setApiBase(localFixed);
+      setApiDraft(localFixed);
     }
   }, [apiBase]);
 
   async function api(path, opts) {
-    const url = apiBase + path;
+    // 最终防线：本地 hostname 时忽略 state，永远打本机回测。
+    const root = isLocalDocsHost() ? localFixed : apiBase;
+    const url = root + path;
     let resp;
     try {
       resp = await fetch(url, opts);
@@ -784,8 +791,9 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
       <main className="qbt-main">
         <div className="qbt-section-title">
           <span>定制量化策略</span>
-          <span className="qbt-muted" title={apiBase}>
-            当前 API：{apiBase}
+          <span className="qbt-muted" title={isLocalDocsHost() ? localFixed : apiBase}>
+            当前 API：{isLocalDocsHost() ? localFixed : apiBase}
+            {isLocalDocsHost() ? " · 本地直连" : ""}
           </span>
         </div>
 
