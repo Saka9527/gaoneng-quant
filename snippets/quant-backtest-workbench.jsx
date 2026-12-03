@@ -479,6 +479,8 @@ export function QuantBacktestWorkbench() {
   const [takeProfit, setTakeProfit] = useState("9");
   const [takeProfitTrail, setTakeProfitTrail] = useState("1");
   const [stopLoss, setStopLoss] = useState("5");
+  const [usePeakTrail, setUsePeakTrail] = useState(false);
+  const [peakTrail, setPeakTrail] = useState("1");
   const [holdingPeriodDays, setHoldingPeriodDays] = useState("2");
   const [initialCash, setInitialCash] = useState("1000000");
   const [positionMode, setPositionMode] = useState("TRADE");
@@ -663,13 +665,17 @@ export function QuantBacktestWorkbench() {
       if (d.positionRatio != null) setPositionRatio(String(d.positionRatio));
       if (d.maxStockWeight != null) setMaxStockWeight(String(d.maxStockWeight));
       if (d.sellOnIndicator != null) setSellOnIndicator(!!d.sellOnIndicator);
-      if (d.stopLoss != null) {
+      if (d.stopLoss != null || d.takeProfit != null) {
         setUseStop(Number(d.stopLoss) > 0 || Number(d.takeProfit) > 0);
-        setStopLoss(String(Number(d.stopLoss) * 100));
       }
+      if (d.stopLoss != null) setStopLoss(String(Number(d.stopLoss) * 100));
       if (d.takeProfit != null) setTakeProfit(String(Number(d.takeProfit) * 100));
       if (d.takeProfitTrail != null) {
         setTakeProfitTrail(String(Number(d.takeProfitTrail) * 100));
+      }
+      if (d.peakTrail != null && Number(d.peakTrail) > 0) {
+        setUsePeakTrail(true);
+        setPeakTrail(String(Number(d.peakTrail) * 100));
       }
       if (d.feeRate != null) {
         setFeeOn(Number(d.feeRate) > 0);
@@ -708,8 +714,8 @@ export function QuantBacktestWorkbench() {
     if (codes.length === 0) {
       throw new Error("请至少输入一只 6 位股票代码");
     }
-    if (!sellOnIndicator && !useStop) {
-      throw new Error("请至少勾选「指标信号卖出」或「止盈止损」");
+    if (!sellOnIndicator && !useStop && !usePeakTrail) {
+      throw new Error("请至少勾选「指标卖出」「止盈止损」或「回落卖出」");
     }
     const years = Math.max(1, Number(lookbackYears) || 3);
     const dailySelections = buildDailySelections(codes, years);
@@ -732,9 +738,12 @@ export function QuantBacktestWorkbench() {
       maxDailyBuys: Math.max(1, Number(maxDailyBuys) || 2),
       feeRate: feeOn ? Math.max(0, Number(feeRate) || 0) : 0,
       slippage: slipOn ? Math.max(0, Number(slippage) || 0) : 0,
+      // 止盈止损：止盈 / 止盈回落 / 止损
       stopLoss: useStop ? Math.max(0, Number(stopLoss) || 0) / 100 : 0,
       takeProfit: useStop ? Math.max(0, Number(takeProfit) || 0) / 100 : 0,
       takeProfitTrail: useStop ? Math.max(0, Number(takeProfitTrail) || 0) / 100 : 0,
+      // 回落卖出：无门槛，从持仓最高价回落
+      peakTrail: usePeakTrail ? Math.max(0, Number(peakTrail) || 0) / 100 : 0,
       dailySelections,
     };
   }
@@ -824,12 +833,18 @@ export function QuantBacktestWorkbench() {
     if (cfg.maxStockWeight != null) setMaxStockWeight(String(cfg.maxStockWeight));
     if (cfg.maxHoldings != null) setMaxHoldings(String(cfg.maxHoldings));
     if (cfg.maxDailyBuys != null) setMaxDailyBuys(String(cfg.maxDailyBuys));
-    if (cfg.stopLoss != null) {
+    if (cfg.stopLoss != null || cfg.takeProfit != null) {
       setUseStop(Number(cfg.stopLoss) > 0 || Number(cfg.takeProfit) > 0);
-      setStopLoss(String(Number(cfg.stopLoss) * 100));
     }
+    if (cfg.stopLoss != null) setStopLoss(String(Number(cfg.stopLoss) * 100));
     if (cfg.takeProfit != null) setTakeProfit(String(Number(cfg.takeProfit) * 100));
     if (cfg.takeProfitTrail != null) setTakeProfitTrail(String(Number(cfg.takeProfitTrail) * 100));
+    if (cfg.peakTrail != null && Number(cfg.peakTrail) > 0) {
+      setUsePeakTrail(true);
+      setPeakTrail(String(Number(cfg.peakTrail) * 100));
+    } else {
+      setUsePeakTrail(false);
+    }
     const days = cfg.dailySelections;
     if (Array.isArray(days) && days[0] && Array.isArray(days[0].codes)) {
       setCodesText(days[0].codes.join(","));
@@ -1380,6 +1395,10 @@ html.dark .qbt-modal {
               <input type="checkbox" checked={useStop} onChange={(e) => setUseStop(e.target.checked)} />
               止盈止损
             </label>
+            <label className="qbt-check">
+              <input type="checkbox" checked={usePeakTrail} onChange={(e) => setUsePeakTrail(e.target.checked)} />
+              回落卖出
+            </label>
           </div>
           <div className="qbt-grid">
             <div className="qbt-field">
@@ -1396,12 +1415,16 @@ html.dark .qbt-modal {
               <input className="qbt-input" value={takeProfit} disabled={!useStop} onChange={(e) => setTakeProfit(e.target.value)} />
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">回落 %</label>
+              <label className="qbt-label">止盈回落 %</label>
               <input className="qbt-input" value={takeProfitTrail} disabled={!useStop} onChange={(e) => setTakeProfitTrail(e.target.value)} />
             </div>
             <div className="qbt-field">
               <label className="qbt-label">止损 %</label>
               <input className="qbt-input" value={stopLoss} disabled={!useStop} onChange={(e) => setStopLoss(e.target.value)} />
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">回落 %</label>
+              <input className="qbt-input" value={peakTrail} disabled={!usePeakTrail} onChange={(e) => setPeakTrail(e.target.value)} />
             </div>
           </div>
         </div>
