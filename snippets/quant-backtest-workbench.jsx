@@ -452,7 +452,7 @@ export function QuantBacktestWorkbench() {
 
   async function runBacktest() {
     setError("");
-    setStatus("数据加载中，请勿关闭页面…");
+    setStatus("回测中…");
     setBusy(true);
     setResult(null);
     try {
@@ -465,9 +465,9 @@ export function QuantBacktestWorkbench() {
       setResult(data);
       setTab("metrics");
       setStatus(
-        "回测完成 · " +
+        "完成 · " +
           (data.tradingDays || 0) +
-          " 日 · 撮合 " +
+          " 日 · " +
           (data.computeMs != null ? data.computeMs + "ms" : "--")
       );
     } catch (e) {
@@ -499,7 +499,7 @@ export function QuantBacktestWorkbench() {
       });
       setShowSave(false);
       setSaveName("");
-      setStatus("量化策略保存成功");
+      setStatus("已保存");
       await loadStrategies();
     } catch (e) {
       setError(e.message || String(e));
@@ -549,129 +549,209 @@ export function QuantBacktestWorkbench() {
   const trades = result && Array.isArray(result.trades) ? result.trades : [];
   const sells = trades.filter((t) => String(t.side || t.type || "").toUpperCase().indexOf("SELL") >= 0 || t.pnl != null);
 
+  const apiTitle = isLocalDocsHost() ? localFixed : apiBase;
+
   return (
     <div className="qbt-shell not-prose">
       <style>{`
-.qbt-shell { color: inherit; font-size: 13px; }
-.qbt-side, .qbt-main {
-  border: 1px solid rgba(127,127,127,.22);
-  border-radius: 14px;
-  background: rgba(127,127,127,.04);
-  padding: 12px;
+.qbt-shell {
+  --qbt-line: color-mix(in srgb, currentColor 14%, transparent);
+  --qbt-line-strong: color-mix(in srgb, currentColor 22%, transparent);
+  --qbt-fill: color-mix(in srgb, currentColor 4%, transparent);
+  --qbt-fill-2: color-mix(in srgb, currentColor 7%, transparent);
+  --qbt-accent: rgb(var(--primary));
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.45;
 }
-.qbt-side-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
-.qbt-title { font-weight:700; font-size:14px; }
-.qbt-gear, .qbt-btn {
-  border: 1px solid rgba(127,127,127,.28);
+html.dark .qbt-shell { --qbt-accent: rgb(var(--primary-light)); }
+.qbt-side, .qbt-main {
+  border: 1px solid var(--qbt-line);
+  border-radius: 16px;
+  background: var(--qbt-fill);
+  backdrop-filter: blur(8px);
+}
+.qbt-side { padding: 12px; display:flex; flex-direction:column; gap:10px; }
+.qbt-main { padding: 16px 18px 18px; position:relative; }
+.qbt-side-head, .qbt-head {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.qbt-title { font-weight:650; font-size:13.5px; letter-spacing:.01em; }
+.qbt-pill {
+  display:inline-flex; align-items:center; gap:6px;
+  border: 1px solid var(--qbt-line);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  opacity: .85;
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qbt-pill::before {
+  content:""; width:6px; height:6px; border-radius:50%;
+  background: #22c55e; flex: 0 0 auto;
+}
+.qbt-pill.remote::before { background: #f59e0b; }
+.qbt-gear, .qbt-btn, .qbt-linkish {
+  border: 1px solid var(--qbt-line-strong);
   background: transparent;
   color: inherit;
-  border-radius: 8px;
-  padding: 6px 10px;
+  border-radius: 9px;
+  padding: 7px 12px;
   font: inherit;
   cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, opacity .15s ease;
 }
+.qbt-gear { padding: 5px 8px; line-height: 1; opacity:.8; }
+.qbt-gear:hover, .qbt-btn:hover { background: var(--qbt-fill-2); }
 .qbt-btn.primary {
-  background: rgb(var(--primary));
+  background: var(--qbt-accent);
   border-color: transparent;
   color: #fff;
   font-weight: 600;
 }
-html.dark .qbt-btn.primary {
-  background: rgb(var(--primary-light));
-  color: #0b1220;
-}
-.qbt-btn:disabled, .qbt-gear:disabled { opacity:.5; cursor:not-allowed; }
+html.dark .qbt-btn.primary { color: #0b1220; }
+.qbt-btn:disabled, .qbt-gear:disabled { opacity:.45; cursor:not-allowed; }
 .qbt-api-box {
-  border: 1px solid rgba(127,127,127,.22);
-  border-radius: 10px;
-  padding: 8px;
-  margin-bottom: 10px;
+  border: 1px solid var(--qbt-line);
+  border-radius: 12px;
+  padding: 10px;
   display: grid;
-  gap: 6px;
+  gap: 8px;
+  background: var(--qbt-fill-2);
 }
 .qbt-input, .qbt-select, .qbt-textarea {
   width: 100%;
-  border: 1px solid rgba(127,127,127,.28);
-  background: transparent;
+  border: 1px solid var(--qbt-line-strong);
+  background: color-mix(in srgb, currentColor 2.5%, transparent);
   color: inherit;
-  border-radius: 8px;
-  padding: 7px 9px;
+  border-radius: 9px;
+  padding: 8px 10px;
   font: inherit;
   box-sizing: border-box;
+  outline: none;
+  transition: border-color .15s ease, background .15s ease;
 }
-.qbt-textarea { min-height: 64px; resize: vertical; }
-.qbt-hist { display:grid; gap:6px; }
+.qbt-input:focus, .qbt-select:focus, .qbt-textarea:focus {
+  border-color: color-mix(in srgb, var(--qbt-accent) 55%, var(--qbt-line-strong));
+  background: color-mix(in srgb, var(--qbt-accent) 6%, transparent);
+}
+.qbt-input:disabled, .qbt-select:disabled, .qbt-textarea:disabled { opacity:.55; }
+.qbt-textarea { min-height: 52px; resize: vertical; }
+.qbt-hist { display:grid; gap:6px; flex:1; min-height:0; overflow:auto; }
 .qbt-hist-item {
   text-align:left;
-  border: 1px solid rgba(127,127,127,.18);
-  border-radius: 10px;
-  padding: 8px;
-  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  padding: 9px 10px;
+  background: var(--qbt-fill-2);
   color: inherit;
   cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
 }
-.qbt-hist-item.active { border-color: rgb(var(--primary)); background: rgba(59,130,246,.08); }
+.qbt-hist-item:hover { border-color: var(--qbt-line-strong); }
+.qbt-hist-item.active {
+  border-color: color-mix(in srgb, var(--qbt-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--qbt-accent) 10%, transparent);
+}
 .qbt-hist-name { font-weight:600; margin-bottom:2px; }
-.qbt-muted { opacity:.7; font-size:12px; }
+.qbt-muted { opacity:.62; font-size:12px; }
 .qbt-grid {
   display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 12px 14px;
 }
-.qbt-field { display:grid; gap:4px; }
-.qbt-label { font-size:12px; opacity:.8; }
-.qbt-section { margin-top: 14px; }
+.qbt-field { display:grid; gap:5px; min-width:0; }
+.qbt-label { font-size:11.5px; opacity:.72; letter-spacing:.01em; }
+.qbt-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--qbt-line);
+}
+.qbt-section:first-of-type { margin-top: 12px; padding-top: 0; border-top: 0; }
 .qbt-section-title {
-  font-weight:700;
-  margin-bottom:8px;
+  font-weight:650;
+  font-size:12.5px;
+  margin-bottom:10px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
 }
-.qbt-check { display:flex; align-items:center; gap:6px; font-size:12px; }
-.qbt-actions {
-  display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; position:sticky; bottom:0;
-  padding-top:10px; background: linear-gradient(transparent, rgba(0,0,0,.02));
+.qbt-row { display:flex; flex-wrap:wrap; gap:14px 18px; align-items:center; margin-bottom:10px; }
+.qbt-check {
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:12.5px; cursor:pointer; user-select:none;
 }
-.qbt-status { margin-top:10px; opacity:.8; }
-.qbt-error { margin-top:10px; color:#c8161d; }
+.qbt-check input { accent-color: var(--qbt-accent); }
+.qbt-linkish {
+  border:0; padding:0; background:transparent; opacity:.75; font-size:12px;
+}
+.qbt-linkish:hover { opacity:1; background:transparent; }
+.qbt-actions {
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  margin-top:16px; padding-top:12px;
+  border-top: 1px solid var(--qbt-line);
+  position: sticky; bottom: 0;
+  background: color-mix(in srgb, var(--background, #0b1220) 88%, transparent);
+  backdrop-filter: blur(10px);
+  z-index: 2;
+}
+.qbt-status { margin-top:8px; opacity:.72; font-size:12px; }
+.qbt-error { margin-top:8px; color:#ef4444; font-size:12.5px; }
 .qbt-metrics {
   display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
   gap:8px;
-  margin-top:8px;
 }
 .qbt-metric {
-  border: 1px solid rgba(127,127,127,.18);
-  border-radius: 10px;
-  padding: 8px;
+  border: 1px solid var(--qbt-line);
+  border-radius: 12px;
+  padding: 10px 11px;
+  background: var(--qbt-fill-2);
 }
-.qbt-metric .k { font-size:11px; opacity:.7; }
-.qbt-metric .v { font-weight:700; margin-top:2px; }
-.qbt-metric .v.up { color:#c8161d; }
-.qbt-metric .v.down { color:#0f9d58; }
-.qbt-tabs { display:flex; gap:6px; margin:12px 0 8px; flex-wrap:wrap; }
+.qbt-metric .k { font-size:11px; opacity:.62; }
+.qbt-metric .v { font-weight:700; margin-top:4px; font-variant-numeric: tabular-nums; }
+.qbt-metric .v.up { color:#ef4444; }
+.qbt-metric .v.down { color:#10b981; }
+.qbt-tabs {
+  display:inline-flex; gap:2px; margin:0 0 12px;
+  padding:3px; border-radius:11px; background: var(--qbt-fill-2);
+  border: 1px solid var(--qbt-line);
+}
 .qbt-tab {
-  border: 1px solid rgba(127,127,127,.25);
+  border: 0;
   background: transparent;
   color: inherit;
-  border-radius: 999px;
-  padding: 4px 10px;
+  border-radius: 8px;
+  padding: 5px 11px;
   font: inherit;
   cursor: pointer;
+  opacity: .72;
 }
-.qbt-tab.active { border-color: rgb(var(--primary)); background: rgba(59,130,246,.1); }
-.qbt-table-wrap { overflow:auto; max-height: 280px; }
+.qbt-tab.active {
+  opacity: 1;
+  background: color-mix(in srgb, var(--qbt-accent) 14%, transparent);
+  font-weight: 600;
+}
+.qbt-table-wrap {
+  overflow:auto; max-height: 300px;
+  border: 1px solid var(--qbt-line);
+  border-radius: 12px;
+}
 .qbt-table { width:100%; border-collapse: collapse; font-size:12px; }
 .qbt-table th, .qbt-table td {
-  border-bottom: 1px solid rgba(127,127,127,.16);
-  padding: 6px 8px;
+  border-bottom: 1px solid var(--qbt-line);
+  padding: 8px 10px;
   text-align: left;
   white-space: nowrap;
 }
-.qbt-empty { opacity:.65; padding: 18px 0; }
-.qbt-chart-wrap { margin-top: 4px; }
+.qbt-table th { opacity:.65; font-weight:600; position:sticky; top:0; background: color-mix(in srgb, var(--background, #0b1220) 92%, transparent); }
+.qbt-table tr:last-child td { border-bottom:0; }
+.qbt-empty { opacity:.55; padding: 28px 8px; text-align:center; font-size:12.5px; }
+.qbt-chart-wrap { margin-top: 2px; }
 .qbt-chart { width:100%; height:auto; display:block; }
 .qbt-line-strat { stroke:#3b82f6; stroke-width:2; }
 .qbt-line-bench { stroke:#f59e0b; stroke-width:1.6; }
@@ -682,38 +762,39 @@ html.dark .qbt-btn.primary {
 .qbt-axis-label { fill: currentColor; font-size:10px; opacity:.7; }
 .qbt-chart-legend { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:6px; font-size:12px; }
 .qbt-leg::before {
-  content:"";
-  display:inline-block;
+  content:""; display:inline-block;
   width:10px; height:2px; margin-right:5px; vertical-align:middle;
 }
 .qbt-leg.strat::before { background:#3b82f6; }
 .qbt-leg.bench::before { background:#f59e0b; }
 .qbt-hover-tip { opacity:.8; }
 .qbt-modal-backdrop {
-  position:absolute; inset:0; background:rgba(0,0,0,.35);
+  position:absolute; inset:0; background:rgba(0,0,0,.42);
   display:flex; align-items:center; justify-content:center; z-index:5;
+  backdrop-filter: blur(2px);
 }
 .qbt-modal {
-  width: min(420px, 92%);
-  border-radius: 12px;
-  border: 1px solid rgba(127,127,127,.3);
+  width: min(400px, 92%);
+  border-radius: 14px;
+  border: 1px solid var(--qbt-line-strong);
   background: #0f172a;
   color: #e5e7eb;
-  padding: 14px;
-  display:grid; gap:10px;
+  padding: 16px;
+  display:grid; gap:12px;
+  box-shadow: 0 18px 48px rgba(0,0,0,.35);
 }
 html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
-.qbt-main { position:relative; }
+.qbt-modal-actions { display:flex; gap:8px; justify-content:flex-end; }
       `}</style>
 
       <aside className="qbt-side">
         <div className="qbt-side-head">
-          <div className="qbt-title">我的量化策略</div>
+          <div className="qbt-title">我的策略</div>
           <button
             type="button"
             className="qbt-gear"
-            title="API 地址"
-            aria-label="API 地址"
+            title="API"
+            aria-label="API"
             onClick={() => {
               setApiDraft(apiBase);
               setApiNote("");
@@ -725,13 +806,8 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
         </div>
         {showApi ? (
           <div className="qbt-api-box">
-            <div className="qbt-label">
-              {isLocalDocsHost()
-                ? "本地 Mintlify 固定直连本机回测（不走 cpolar）"
-                : "线上站点默认 cpolar；可临时覆盖"}
-            </div>
             {isLocalDocsHost() ? (
-              <div className="qbt-muted">固定地址：{QUANT_API_BASE_LOCAL}</div>
+              <div className="qbt-muted">{localFixed}</div>
             ) : (
               <>
                 <input
@@ -749,7 +825,7 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
                     保存
                   </button>
                   <button type="button" className="qbt-btn" onClick={resetApiBase}>
-                    恢复默认
+                    默认
                   </button>
                   <button
                     type="button"
@@ -761,12 +837,12 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
                 </div>
               </>
             )}
-            <div className="qbt-muted">{apiNote || "当前：" + apiBase}</div>
+            {apiNote ? <div className="qbt-muted">{apiNote}</div> : null}
           </div>
         ) : null}
         <div className="qbt-hist">
           {strategies.length === 0 ? (
-            <div className="qbt-empty">暂无已保存策略。配置参数后可保存。</div>
+            <div className="qbt-empty">暂无策略</div>
           ) : (
             strategies.map((s) => {
               const id = String(s.strategyId || s.id || s.name || Math.random());
@@ -777,9 +853,9 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
                   className={"qbt-hist-item" + (id === activeId ? " active" : "")}
                   onClick={() => openStrategy(s)}
                 >
-                  <div className="qbt-hist-name">{s.name || "未命名策略"}</div>
+                  <div className="qbt-hist-name">{s.name || "未命名"}</div>
                   <div className={"qbt-muted" + toneClass(s.totalReturn)}>
-                    累计 {pct(s.totalReturn)} · 年化 {pct(s.annualizedReturn)}
+                    {pct(s.totalReturn)} · {pct(s.annualizedReturn)}
                   </div>
                 </button>
               );
@@ -789,18 +865,19 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
       </aside>
 
       <main className="qbt-main">
-        <div className="qbt-section-title">
-          <span>定制量化策略</span>
-          <span className="qbt-muted" title={isLocalDocsHost() ? localFixed : apiBase}>
-            当前 API：{isLocalDocsHost() ? localFixed : apiBase}
-            {isLocalDocsHost() ? " · 本地直连" : ""}
+        <div className="qbt-head">
+          <div className="qbt-title">策略配置</div>
+          <span
+            className={"qbt-pill" + (isLocalDocsHost() ? "" : " remote")}
+            title={apiTitle}
+          >
+            {isLocalDocsHost() ? "本地" : "远程"}
           </span>
         </div>
 
         <div className="qbt-section">
           <div className="qbt-section-title">选股池</div>
           <div className="qbt-field">
-            <label className="qbt-label">股票代码（逗号/空格分隔，调试用固定池按日展开）</label>
             <textarea
               className="qbt-textarea"
               value={codesText}
@@ -811,7 +888,7 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
         </div>
 
         <div className="qbt-section">
-          <div className="qbt-section-title">量化参数</div>
+          <div className="qbt-section-title">参数</div>
           <div className="qbt-grid">
             <div className="qbt-field">
               <label className="qbt-label">回测周期</label>
@@ -834,7 +911,7 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
               </select>
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">买入优先排序</label>
+              <label className="qbt-label">买入排序</label>
               <select className="qbt-select" value={buyPriority} onChange={(e) => setBuyPriority(e.target.value)}>
                 {buyPriorityOpts.map((o) => (
                   <option key={o.value} value={o.value}>
@@ -845,18 +922,24 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
             </div>
             <div className="qbt-field">
               <label className="qbt-label">买入时机</label>
-              <input className="qbt-input" value="开盘买入（信号日收盘确认，次日开盘）" disabled />
+              <input className="qbt-input" value="次日开盘" disabled />
             </div>
           </div>
         </div>
 
         <div className="qbt-section">
-          <div className="qbt-section-title">卖出时机</div>
-          <div className="qbt-grid">
+          <div className="qbt-section-title">卖出</div>
+          <div className="qbt-row">
             <label className="qbt-check">
               <input type="checkbox" checked={sellOnIndicator} onChange={(e) => setSellOnIndicator(e.target.checked)} />
-              指标信号卖出
+              指标卖出
             </label>
+            <label className="qbt-check">
+              <input type="checkbox" checked={useStop} onChange={(e) => setUseStop(e.target.checked)} />
+              止盈止损
+            </label>
+          </div>
+          <div className="qbt-grid">
             <div className="qbt-field">
               <label className="qbt-label">卖出条件</label>
               <select
@@ -872,38 +955,34 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
                 ))}
               </select>
             </div>
-            <label className="qbt-check">
-              <input type="checkbox" checked={useStop} onChange={(e) => setUseStop(e.target.checked)} />
-              止盈止损
-            </label>
             <div className="qbt-field">
-              <label className="qbt-label">止盈 ≥ %</label>
+              <label className="qbt-label">止盈 %</label>
               <input className="qbt-input" value={takeProfit} disabled={!useStop} onChange={(e) => setTakeProfit(e.target.value)} />
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">最高收益回落 %</label>
+              <label className="qbt-label">回落 %</label>
               <input className="qbt-input" value={takeProfitTrail} disabled={!useStop} onChange={(e) => setTakeProfitTrail(e.target.value)} />
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">止损 ≤ -%</label>
+              <label className="qbt-label">止损 %</label>
               <input className="qbt-input" value={stopLoss} disabled={!useStop} onChange={(e) => setStopLoss(e.target.value)} />
             </div>
           </div>
         </div>
 
         <div className="qbt-section">
-          <div className="qbt-section-title">仓位控制</div>
+          <div className="qbt-section-title">仓位</div>
           <div className="qbt-grid">
             <div className="qbt-field">
-              <label className="qbt-label">资金量</label>
+              <label className="qbt-label">资金</label>
               <input className="qbt-input" value={initialCash} onChange={(e) => setInitialCash(e.target.value)} />
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">持股周期（天）</label>
+              <label className="qbt-label">持股天数</label>
               <input className="qbt-input" value={holdingPeriodDays} onChange={(e) => setHoldingPeriodDays(e.target.value)} />
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">交易仓位</label>
+              <label className="qbt-label">仓位</label>
               <select className="qbt-select" value={positionRatio} onChange={(e) => setPositionRatio(e.target.value)}>
                 {[1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1].map((v) => (
                   <option key={v} value={String(v)}>
@@ -913,31 +992,31 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
               </select>
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">个股最大持仓</label>
+              <label className="qbt-label">单票上限</label>
               <select className="qbt-select" value={maxStockWeight} onChange={(e) => setMaxStockWeight(e.target.value)}>
                 {[0.1, 0.2, 0.3, 0.5, 1].map((v) => (
                   <option key={v} value={String(v)}>
-                    {v * 10}成
+                    {v * 100}%
                   </option>
                 ))}
               </select>
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">账户最大持股数</label>
+              <label className="qbt-label">最大持股</label>
               <select className="qbt-select" value={maxHoldings} onChange={(e) => setMaxHoldings(e.target.value)}>
                 {[1, 2, 3, 5, 10, 20].map((v) => (
                   <option key={v} value={String(v)}>
-                    {v}只
+                    {v}
                   </option>
                 ))}
               </select>
             </div>
             <div className="qbt-field">
-              <label className="qbt-label">单日最大买入数</label>
+              <label className="qbt-label">日买入上限</label>
               <select className="qbt-select" value={maxDailyBuys} onChange={(e) => setMaxDailyBuys(e.target.value)}>
                 {[1, 2, 3, 5, 10].map((v) => (
                   <option key={v} value={String(v)}>
-                    {v}只
+                    {v}
                   </option>
                 ))}
               </select>
@@ -946,19 +1025,17 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
         </div>
 
         <div className="qbt-section">
-          <div className="qbt-section-title">
-            <button type="button" className="qbt-btn" onClick={() => setAdvancedOpen(!advancedOpen)}>
-              {advancedOpen ? "▾" : "▸"} 高级设置
-            </button>
-          </div>
+          <button type="button" className="qbt-linkish" onClick={() => setAdvancedOpen(!advancedOpen)}>
+            {advancedOpen ? "收起高级" : "高级设置"}
+          </button>
           {advancedOpen ? (
-            <div className="qbt-grid">
+            <div className="qbt-grid" style={{ marginTop: 10 }}>
               <label className="qbt-check">
                 <input type="checkbox" checked={feeOn} onChange={(e) => setFeeOn(e.target.checked)} />
                 手续费
               </label>
               <div className="qbt-field">
-                <label className="qbt-label">手续费率</label>
+                <label className="qbt-label">费率</label>
                 <input className="qbt-input" value={feeRate} disabled={!feeOn} onChange={(e) => setFeeRate(e.target.value)} />
               </div>
               <label className="qbt-check">
@@ -978,10 +1055,10 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
             {busy ? "回测中…" : "立即回测"}
           </button>
           <button type="button" className="qbt-btn" disabled={busy} onClick={() => setShowSave(true)}>
-            保存策略
+            保存
           </button>
           <button type="button" className="qbt-btn" disabled={busy} onClick={loadStrategies}>
-            刷新列表
+            刷新
           </button>
         </div>
         {status ? <div className="qbt-status">{status}</div> : null}
@@ -989,12 +1066,12 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
 
         {result ? (
           <div className="qbt-section">
-            <div className="qbt-section-title">回测结果</div>
+            <div className="qbt-section-title">结果</div>
             <div className="qbt-tabs">
               {[
-                ["metrics", "收益指标"],
-                ["curve", "收益分析"],
-                ["trades", "历史交易"],
+                ["metrics", "指标"],
+                ["curve", "曲线"],
+                ["trades", "成交"],
               ].map(([id, label]) => (
                 <button
                   key={id}
@@ -1014,19 +1091,19 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
                   <div className="v">{(result.holdingPeriodDays || holdingPeriodDays) + "天"}</div>
                 </div>
                 <div className="qbt-metric">
-                  <div className="k">策略累计收益率</div>
+                  <div className="k">累计收益</div>
                   <div className={"v" + toneClass(result.totalReturn)}>{pct(result.totalReturn)}</div>
                 </div>
                 <div className="qbt-metric">
-                  <div className="k">历史年化收益率</div>
+                  <div className="k">年化</div>
                   <div className={"v" + toneClass(result.annualizedReturn)}>{pct(result.annualizedReturn)}</div>
                 </div>
                 <div className="qbt-metric">
-                  <div className="k">成功率</div>
+                  <div className="k">胜率</div>
                   <div className="v up">{pct(result.winRate)}</div>
                 </div>
                 <div className="qbt-metric">
-                  <div className="k">单次收益平均值</div>
+                  <div className="k">平均收益</div>
                   <div className={"v" + toneClass(result.avgTradeReturn)}>{pct(result.avgTradeReturn)}</div>
                 </div>
                 <div className="qbt-metric">
@@ -1038,16 +1115,16 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
                   <div className="v down">{pct(result.maxDrawdown)}</div>
                 </div>
                 <div className="qbt-metric">
-                  <div className="k">单次最大收益</div>
+                  <div className="k">最大单笔</div>
                   <div className={"v" + toneClass(result.maxTradeReturn)}>{pct(result.maxTradeReturn)}</div>
                 </div>
                 <div className="qbt-metric">
-                  <div className="k">单次最小收益</div>
+                  <div className="k">最小单笔</div>
                   <div className={"v" + toneClass(result.minTradeReturn)}>{pct(result.minTradeReturn)}</div>
                 </div>
                 <div className="qbt-metric">
                   <div className="k">交易次数</div>
-                  <div className="v">{(result.tradeCount != null ? result.tradeCount : sells.length) + "次"}</div>
+                  <div className="v">{result.tradeCount != null ? result.tradeCount : sells.length}</div>
                 </div>
               </div>
             ) : null}
@@ -1057,18 +1134,18 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
             {tab === "trades" ? (
               <div className="qbt-table-wrap">
                 {trades.length === 0 ? (
-                  <div className="qbt-empty">暂无成交明细</div>
+                  <div className="qbt-empty">暂无成交</div>
                 ) : (
                   <table className="qbt-table">
                     <thead>
                       <tr>
-                        <th>序号</th>
+                        <th>#</th>
                         <th>代码</th>
                         <th>方向</th>
                         <th>时间</th>
                         <th>价格</th>
                         <th>数量</th>
-                        <th>收益率</th>
+                        <th>收益</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1094,23 +1171,23 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
         {showSave ? (
           <div className="qbt-modal-backdrop" onClick={() => setShowSave(false)}>
             <div className="qbt-modal" onClick={(e) => e.stopPropagation()}>
-              <div className="qbt-title">保存量化策略</div>
+              <div className="qbt-title">保存策略</div>
               <div className="qbt-field">
-                <label className="qbt-label">策略名称（≤10 字）</label>
+                <label className="qbt-label">名称</label>
                 <input
                   className="qbt-input"
                   value={saveName}
                   maxLength={10}
                   onChange={(e) => setSaveName(e.target.value)}
-                  placeholder="请输入合规的名称"
+                  placeholder="最多 10 字"
                 />
               </div>
-              <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
+              <div className="qbt-modal-actions">
                 <button type="button" className="qbt-btn" onClick={() => setShowSave(false)}>
                   取消
                 </button>
                 <button type="button" className="qbt-btn primary" disabled={busy} onClick={saveStrategy}>
-                  保存量化策略
+                  保存
                 </button>
               </div>
             </div>
