@@ -296,6 +296,13 @@
         ]
       },
       {
+        "tab": "量化回测调试",
+        "icon": "flask",
+        "pages": [
+          "quant-backtest"
+        ]
+      },
+      {
         "tab": "AI投顾调试",
         "icon": "comments",
         "pages": [

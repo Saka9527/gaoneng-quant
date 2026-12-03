@@ -1,0 +1,1018 @@
+import { QUANT_API_BASE as DEFAULT_API_BASE } from "/snippets/quant-backtest-config.jsx";
+
+const API_BASE_KEY = "gn-quant-api-base";
+
+const FALLBACK_BUY_PRIORITY = [
+  { value: "CHANGE_DESC", label: "涨幅由大到小" },
+  { value: "CHANGE_ASC", label: "涨幅由小到大" },
+  { value: "FLOAT_CAP_ASC", label: "流通市值由小到大" },
+  { value: "AMOUNT_DESC", label: "成交额由大到小" },
+  { value: "TURNOVER_DESC", label: "换手率由大到小" },
+  { value: "SIGNAL", label: "指标信号强度" },
+];
+
+const FALLBACK_SELL = [
+  { value: "MA_BREAK_5", label: "MA跌破5日线" },
+  { value: "MA_DEATH", label: "MA死叉日线" },
+  { value: "MA_BREAK_10", label: "MA跌破10日线" },
+  { value: "HOLD_PERIOD", label: "仅持股周期卖出" },
+];
+
+const FALLBACK_BENCHMARK = [
+  { value: "000300", label: "沪深300" },
+  { value: "000001", label: "上证指数" },
+  { value: "399001", label: "深证指数" },
+  { value: "399006", label: "创业板指" },
+  { value: "000016", label: "上证50" },
+  { value: "000905", label: "中证500" },
+];
+
+const LOOKBACK_OPTS = [
+  { value: "1", label: "最近一年" },
+  { value: "2", label: "最近两年" },
+  { value: "3", label: "最近三年" },
+];
+
+function normalizeApiBase(url) {
+  return String(url || "")
+    .trim()
+    .replace(/\/+$/, "");
+}
+
+function readStoredApiBase() {
+  try {
+    const saved = localStorage.getItem(API_BASE_KEY);
+    if (saved) return normalizeApiBase(saved);
+  } catch (e) {}
+  return normalizeApiBase(DEFAULT_API_BASE);
+}
+
+function pct(v, digits) {
+  if (v == null || Number.isNaN(Number(v))) return "--";
+  const n = Number(v) * 100;
+  const d = digits == null ? 2 : digits;
+  const s = n.toFixed(d) + "%";
+  return n > 0 ? "+" + s : s;
+}
+
+function num(v, digits) {
+  if (v == null || Number.isNaN(Number(v))) return "--";
+  return Number(v).toFixed(digits == null ? 2 : digits);
+}
+
+function toneClass(v) {
+  if (v == null || Number.isNaN(Number(v)) || Number(v) === 0) return "";
+  return Number(v) > 0 ? " up" : " down";
+}
+
+function parseCodes(text) {
+  return String(text || "")
+    .split(/[\s,，;；]+/)
+    .map((s) => s.trim().replace(/\.(SH|SZ)$/i, "").replace(/^ths_/i, ""))
+    .filter((s) => /^\d{6}$/.test(s));
+}
+
+function ymd(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return y + "-" + m + "-" + day;
+}
+
+function buildDailySelections(codes, lookbackYears) {
+  const end = new Date();
+  end.setDate(end.getDate() - 1);
+  const start = new Date(end);
+  start.setFullYear(start.getFullYear() - Math.max(1, Number(lookbackYears) || 3));
+  const days = [];
+  const cur = new Date(start);
+  while (cur <= end) {
+    const wd = cur.getDay();
+    if (wd !== 0 && wd !== 6) {
+      days.push({ date: ymd(cur), codes: codes.slice() });
+    }
+    cur.setDate(cur.getDate() + 1);
+  }
+  return days;
+}
+
+function unwrap(json) {
+  if (!json || typeof json !== "object") return null;
+  if (json.data != null) return json.data;
+  return json;
+}
+
+function optionLabel(item) {
+  if (!item) return "";
+  if (typeof item === "string") return item;
+  return item.label || item.name || item.value || item.id || String(item);
+}
+
+function optionValue(item) {
+  if (!item) return "";
+  if (typeof item === "string") return item;
+  return item.value != null ? String(item.value) : item.id != null ? String(item.id) : String(item);
+}
+
+function mapOptions(list, fallback) {
+  if (!Array.isArray(list) || list.length === 0) return fallback;
+  return list.map((it) => ({ value: optionValue(it), label: optionLabel(it) || optionValue(it) }));
+}
+
+function EquityChart({ curve }) {
+  const pts = Array.isArray(curve) ? curve : [];
+  if (pts.length < 2) {
+    return <div className="qbt-empty">暂无净值曲线</div>;
+  }
+  const w = 640;
+  const h = 220;
+  const pad = { t: 12, r: 12, b: 28, l: 44 };
+  const innerW = w - pad.l - pad.r;
+  const innerH = h - pad.t - pad.b;
+  const init = Number(pts[0].equity) || 1;
+  const rets = pts.map((p) => Number(p.equity) / init - 1);
+  const benchRets = pts.map((p) => {
+    const b = Number(p.benchmarkEquity);
+    return b > 0 ? b / init - 1 : 0;
+  });
+  const all = rets.concat(benchRets);
+  let min = Math.min(...all);
+  let max = Math.max(...all);
+  if (min === max) {
+    min -= 0.01;
+    max += 0.01;
+  }
+  const xAt = (i) => pad.l + (i / (pts.length - 1)) * innerW;
+  const yAt = (v) => pad.t + ((max - v) / (max - min)) * innerH;
+  const pathOf = (arr) =>
+    arr
+      .map((v, i) => (i === 0 ? "M" : "L") + xAt(i).toFixed(1) + " " + yAt(v).toFixed(1))
+      .join(" ");
+  const zeroY = yAt(0);
+  const [hover, setHover] = useState(null);
+  return (
+    <div className="qbt-chart-wrap">
+      <svg
+        viewBox={"0 0 " + w + " " + h}
+        className="qbt-chart"
+        onMouseLeave={() => setHover(null)}
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * w;
+          let best = 0;
+          let bestDist = 1e9;
+          for (let i = 0; i < pts.length; i++) {
+            const d = Math.abs(xAt(i) - x);
+            if (d < bestDist) {
+              bestDist = d;
+              best = i;
+            }
+          }
+          setHover(best);
+        }}
+      >
+        <line x1={pad.l} y1={zeroY} x2={w - pad.r} y2={zeroY} className="qbt-axis-zero" />
+        <path d={pathOf(benchRets)} className="qbt-line-bench" fill="none" />
+        <path d={pathOf(rets)} className="qbt-line-strat" fill="none" />
+        {hover != null ? (
+          <g>
+            <line
+              x1={xAt(hover)}
+              y1={pad.t}
+              x2={xAt(hover)}
+              y2={h - pad.b}
+              className="qbt-cross"
+            />
+            <circle cx={xAt(hover)} cy={yAt(rets[hover])} r="3.5" className="qbt-dot-strat" />
+            <circle cx={xAt(hover)} cy={yAt(benchRets[hover])} r="3.5" className="qbt-dot-bench" />
+          </g>
+        ) : null}
+        <text x={pad.l} y={h - 8} className="qbt-axis-label">
+          {pts[0].date}
+        </text>
+        <text x={w - pad.r} y={h - 8} textAnchor="end" className="qbt-axis-label">
+          {pts[pts.length - 1].date}
+        </text>
+      </svg>
+      <div className="qbt-chart-legend">
+        <span className="qbt-leg strat">策略</span>
+        <span className="qbt-leg bench">基准</span>
+        {hover != null ? (
+          <span className="qbt-hover-tip">
+            {pts[hover].date} · 策略 {pct(rets[hover])} · 基准 {pct(benchRets[hover])}
+          </span>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+export function QuantBacktestWorkbench() {
+  const [apiBase, setApiBase] = useState(readStoredApiBase);
+  const [apiDraft, setApiDraft] = useState(readStoredApiBase);
+  const [showApi, setShowApi] = useState(false);
+  const [apiNote, setApiNote] = useState("");
+
+  const [codesText, setCodesText] = useState("600519,000001");
+  const [lookbackYears, setLookbackYears] = useState("3");
+  const [benchmarkCode, setBenchmarkCode] = useState("000300");
+  const [buyPriority, setBuyPriority] = useState("CHANGE_DESC");
+  const [sellOnIndicator, setSellOnIndicator] = useState(true);
+  const [sellSignal, setSellSignal] = useState("MA_DEATH");
+  const [useStop, setUseStop] = useState(true);
+  const [takeProfit, setTakeProfit] = useState("9");
+  const [takeProfitTrail, setTakeProfitTrail] = useState("1");
+  const [stopLoss, setStopLoss] = useState("5");
+  const [holdingPeriodDays, setHoldingPeriodDays] = useState("2");
+  const [initialCash, setInitialCash] = useState("1000000");
+  const [positionRatio, setPositionRatio] = useState("1");
+  const [maxStockWeight, setMaxStockWeight] = useState("0.1");
+  const [maxHoldings, setMaxHoldings] = useState("10");
+  const [maxDailyBuys, setMaxDailyBuys] = useState("2");
+  const [feeOn, setFeeOn] = useState(true);
+  const [feeRate, setFeeRate] = useState("0.00015");
+  const [slipOn, setSlipOn] = useState(false);
+  const [slippage, setSlippage] = useState("0.001");
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+
+  const [buyPriorityOpts, setBuyPriorityOpts] = useState(FALLBACK_BUY_PRIORITY);
+  const [sellOpts, setSellOpts] = useState(FALLBACK_SELL);
+  const [benchOpts, setBenchOpts] = useState(FALLBACK_BENCHMARK);
+
+  const [strategies, setStrategies] = useState([]);
+  const [activeId, setActiveId] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+  const [result, setResult] = useState(null);
+  const [saveName, setSaveName] = useState("");
+  const [showSave, setShowSave] = useState(false);
+  const [tab, setTab] = useState("metrics");
+
+  function applyApiBase(next, persist) {
+    const n = normalizeApiBase(next);
+    if (!n) {
+      setApiNote("请输入有效地址");
+      return;
+    }
+    setApiBase(n);
+    setApiDraft(n);
+    if (persist) {
+      try {
+        localStorage.setItem(API_BASE_KEY, n);
+      } catch (e) {}
+      setApiNote("已保存：" + n);
+    }
+  }
+
+  function resetApiBase() {
+    try {
+      localStorage.removeItem(API_BASE_KEY);
+    } catch (e) {}
+    const n = normalizeApiBase(DEFAULT_API_BASE);
+    setApiBase(n);
+    setApiDraft(n);
+    setApiNote("已恢复默认：" + n);
+  }
+
+  async function api(path, opts) {
+    const url = apiBase + path;
+    const resp = await fetch(url, opts);
+    const text = await resp.text();
+    let json = null;
+    try {
+      json = text ? JSON.parse(text) : null;
+    } catch (e) {
+      throw new Error("非 JSON 响应 HTTP " + resp.status);
+    }
+    if (!resp.ok) {
+      const msg =
+        (json && (json.message || json.error || json.msg)) || "HTTP " + resp.status;
+      throw new Error(msg);
+    }
+    if (json && json.success === false) {
+      throw new Error(json.message || "请求失败");
+    }
+    return unwrap(json);
+  }
+
+  async function loadMeta() {
+    try {
+      const meta = await api("/api/v1/portfolio/meta");
+      if (!meta) return;
+      const opts = meta.options || meta;
+      setBuyPriorityOpts(mapOptions(opts.buyPriority || meta.buyPriority, FALLBACK_BUY_PRIORITY));
+      setSellOpts(mapOptions(opts.sellSignal || meta.sellSignal, FALLBACK_SELL));
+      setBenchOpts(mapOptions(opts.benchmark || meta.benchmark, FALLBACK_BENCHMARK));
+      const d = meta.defaults || {};
+      if (d.buyPriority) setBuyPriority(String(d.buyPriority));
+      if (d.sellSignal) setSellSignal(String(d.sellSignal));
+      if (d.benchmarkCode) setBenchmarkCode(String(d.benchmarkCode));
+      if (d.lookbackYears) setLookbackYears(String(d.lookbackYears));
+      if (d.holdingPeriodDays) setHoldingPeriodDays(String(d.holdingPeriodDays));
+      if (d.initialCash) setInitialCash(String(d.initialCash));
+      if (d.maxHoldings) setMaxHoldings(String(d.maxHoldings));
+      if (d.maxDailyBuys) setMaxDailyBuys(String(d.maxDailyBuys));
+      if (d.positionRatio) setPositionRatio(String(d.positionRatio));
+      if (d.maxStockWeight) setMaxStockWeight(String(d.maxStockWeight));
+      if (d.stopLoss != null) setStopLoss(String(Number(d.stopLoss) * 100));
+      if (d.takeProfit != null) setTakeProfit(String(Number(d.takeProfit) * 100));
+      if (d.takeProfitTrail != null) setTakeProfitTrail(String(Number(d.takeProfitTrail) * 100));
+    } catch (e) {
+      setError("加载 meta 失败：" + (e.message || e) + "。请确认回测服务已经 cpolar 暴露。");
+    }
+  }
+
+  async function loadStrategies() {
+    try {
+      const list = await api("/api/v1/portfolio/strategies");
+      setStrategies(Array.isArray(list) ? list : []);
+    } catch (e) {
+      setStrategies([]);
+    }
+  }
+
+  useEffect(() => {
+    loadMeta();
+    loadStrategies();
+  }, [apiBase]);
+
+  function buildConfig() {
+    const codes = parseCodes(codesText);
+    if (codes.length === 0) {
+      throw new Error("请至少输入一只 6 位股票代码");
+    }
+    if (!sellOnIndicator && !useStop) {
+      throw new Error("请至少勾选「指标信号卖出」或「止盈止损」");
+    }
+    const years = Math.max(1, Number(lookbackYears) || 3);
+    const dailySelections = buildDailySelections(codes, years);
+    return {
+      lookbackYears: years,
+      benchmarkCode,
+      buyPriority,
+      buySignal: "SMA_GOLDEN",
+      sellOnIndicator: !!sellOnIndicator,
+      sellSignal: sellOnIndicator ? sellSignal : "HOLD_PERIOD",
+      holdingPeriodDays: Math.max(1, Number(holdingPeriodDays) || 2),
+      initialCash: Math.max(10000, Number(initialCash) || 1000000),
+      positionMode: "TRADE",
+      positionRatio: Number(positionRatio) || 1,
+      maxStockWeight: Number(maxStockWeight) || 0.1,
+      maxHoldings: Math.max(1, Number(maxHoldings) || 10),
+      maxDailyBuys: Math.max(1, Number(maxDailyBuys) || 2),
+      feeRate: feeOn ? Math.max(0, Number(feeRate) || 0) : 0,
+      slippage: slipOn ? Math.max(0, Number(slippage) || 0) : 0,
+      stopLoss: useStop ? Math.max(0, Number(stopLoss) || 0) / 100 : 0,
+      takeProfit: useStop ? Math.max(0, Number(takeProfit) || 0) / 100 : 0,
+      takeProfitTrail: useStop ? Math.max(0, Number(takeProfitTrail) || 0) / 100 : 0,
+      dailySelections,
+    };
+  }
+
+  async function runBacktest() {
+    setError("");
+    setStatus("数据加载中，请勿关闭页面…");
+    setBusy(true);
+    setResult(null);
+    try {
+      const cfg = buildConfig();
+      const data = await api("/api/v1/portfolio/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cfg),
+      });
+      setResult(data);
+      setTab("metrics");
+      setStatus(
+        "回测完成 · " +
+          (data.tradingDays || 0) +
+          " 日 · 撮合 " +
+          (data.computeMs != null ? data.computeMs + "ms" : "--")
+      );
+    } catch (e) {
+      setError(e.message || String(e));
+      setStatus("");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveStrategy() {
+    const name = String(saveName || "").trim();
+    if (!name) {
+      setError("请输入量化策略名称");
+      return;
+    }
+    if (name.length > 10) {
+      setError("策略名称不超过 10 个字");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const cfg = buildConfig();
+      await api("/api/v1/portfolio/strategies", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, config: cfg }),
+      });
+      setShowSave(false);
+      setSaveName("");
+      setStatus("量化策略保存成功");
+      await loadStrategies();
+    } catch (e) {
+      setError(e.message || String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function openStrategy(row) {
+    setActiveId(String(row.id || row.strategyId || ""));
+    const cfg = row.config || row.tradeConfig || {};
+    if (cfg.lookbackYears != null) setLookbackYears(String(cfg.lookbackYears));
+    if (cfg.benchmarkCode) setBenchmarkCode(String(cfg.benchmarkCode));
+    if (cfg.buyPriority) setBuyPriority(String(cfg.buyPriority));
+    if (cfg.sellSignal) setSellSignal(String(cfg.sellSignal));
+    if (cfg.sellOnIndicator != null) setSellOnIndicator(!!cfg.sellOnIndicator);
+    if (cfg.holdingPeriodDays != null) setHoldingPeriodDays(String(cfg.holdingPeriodDays));
+    if (cfg.initialCash != null) setInitialCash(String(cfg.initialCash));
+    if (cfg.positionRatio != null) setPositionRatio(String(cfg.positionRatio));
+    if (cfg.maxStockWeight != null) setMaxStockWeight(String(cfg.maxStockWeight));
+    if (cfg.maxHoldings != null) setMaxHoldings(String(cfg.maxHoldings));
+    if (cfg.maxDailyBuys != null) setMaxDailyBuys(String(cfg.maxDailyBuys));
+    if (cfg.stopLoss != null) {
+      setUseStop(Number(cfg.stopLoss) > 0 || Number(cfg.takeProfit) > 0);
+      setStopLoss(String(Number(cfg.stopLoss) * 100));
+    }
+    if (cfg.takeProfit != null) setTakeProfit(String(Number(cfg.takeProfit) * 100));
+    if (cfg.takeProfitTrail != null) setTakeProfitTrail(String(Number(cfg.takeProfitTrail) * 100));
+    const days = cfg.dailySelections;
+    if (Array.isArray(days) && days[0] && Array.isArray(days[0].codes)) {
+      setCodesText(days[0].codes.join(","));
+    }
+    if (row.totalReturn != null || row.result) {
+      setResult({
+        totalReturn: row.totalReturn,
+        annualizedReturn: row.annualizedReturn,
+        winRate: row.winRate,
+        maxDrawdown: row.maxDrawdown,
+        tradeCount: row.tradeCount,
+        equityCurve: row.equityCurve || (row.result && row.result.equityCurve) || [],
+        trades: row.trades || [],
+        holdingPeriodDays: cfg.holdingPeriodDays,
+      });
+    }
+  }
+
+  const trades = result && Array.isArray(result.trades) ? result.trades : [];
+  const sells = trades.filter((t) => String(t.side || t.type || "").toUpperCase().indexOf("SELL") >= 0 || t.pnl != null);
+
+  return (
+    <div className="qbt-shell not-prose">
+      <style>{`
+.qbt-shell { color: inherit; font-size: 13px; }
+.qbt-side, .qbt-main {
+  border: 1px solid rgba(127,127,127,.22);
+  border-radius: 14px;
+  background: rgba(127,127,127,.04);
+  padding: 12px;
+}
+.qbt-side-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+.qbt-title { font-weight:700; font-size:14px; }
+.qbt-gear, .qbt-btn {
+  border: 1px solid rgba(127,127,127,.28);
+  background: transparent;
+  color: inherit;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.qbt-btn.primary {
+  background: rgb(var(--primary));
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+html.dark .qbt-btn.primary {
+  background: rgb(var(--primary-light));
+  color: #0b1220;
+}
+.qbt-btn:disabled, .qbt-gear:disabled { opacity:.5; cursor:not-allowed; }
+.qbt-api-box {
+  border: 1px solid rgba(127,127,127,.22);
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 10px;
+  display: grid;
+  gap: 6px;
+}
+.qbt-input, .qbt-select, .qbt-textarea {
+  width: 100%;
+  border: 1px solid rgba(127,127,127,.28);
+  background: transparent;
+  color: inherit;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font: inherit;
+  box-sizing: border-box;
+}
+.qbt-textarea { min-height: 64px; resize: vertical; }
+.qbt-hist { display:grid; gap:6px; }
+.qbt-hist-item {
+  text-align:left;
+  border: 1px solid rgba(127,127,127,.18);
+  border-radius: 10px;
+  padding: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.qbt-hist-item.active { border-color: rgb(var(--primary)); background: rgba(59,130,246,.08); }
+.qbt-hist-name { font-weight:600; margin-bottom:2px; }
+.qbt-muted { opacity:.7; font-size:12px; }
+.qbt-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+.qbt-field { display:grid; gap:4px; }
+.qbt-label { font-size:12px; opacity:.8; }
+.qbt-section { margin-top: 14px; }
+.qbt-section-title {
+  font-weight:700;
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.qbt-check { display:flex; align-items:center; gap:6px; font-size:12px; }
+.qbt-actions {
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; position:sticky; bottom:0;
+  padding-top:10px; background: linear-gradient(transparent, rgba(0,0,0,.02));
+}
+.qbt-status { margin-top:10px; opacity:.8; }
+.qbt-error { margin-top:10px; color:#c8161d; }
+.qbt-metrics {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap:8px;
+  margin-top:8px;
+}
+.qbt-metric {
+  border: 1px solid rgba(127,127,127,.18);
+  border-radius: 10px;
+  padding: 8px;
+}
+.qbt-metric .k { font-size:11px; opacity:.7; }
+.qbt-metric .v { font-weight:700; margin-top:2px; }
+.qbt-metric .v.up { color:#c8161d; }
+.qbt-metric .v.down { color:#0f9d58; }
+.qbt-tabs { display:flex; gap:6px; margin:12px 0 8px; flex-wrap:wrap; }
+.qbt-tab {
+  border: 1px solid rgba(127,127,127,.25);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.qbt-tab.active { border-color: rgb(var(--primary)); background: rgba(59,130,246,.1); }
+.qbt-table-wrap { overflow:auto; max-height: 280px; }
+.qbt-table { width:100%; border-collapse: collapse; font-size:12px; }
+.qbt-table th, .qbt-table td {
+  border-bottom: 1px solid rgba(127,127,127,.16);
+  padding: 6px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+.qbt-empty { opacity:.65; padding: 18px 0; }
+.qbt-chart-wrap { margin-top: 4px; }
+.qbt-chart { width:100%; height:auto; display:block; }
+.qbt-line-strat { stroke:#3b82f6; stroke-width:2; }
+.qbt-line-bench { stroke:#f59e0b; stroke-width:1.6; }
+.qbt-axis-zero { stroke: rgba(127,127,127,.35); stroke-dasharray: 4 4; }
+.qbt-cross { stroke: rgba(127,127,127,.45); }
+.qbt-dot-strat { fill:#3b82f6; }
+.qbt-dot-bench { fill:#f59e0b; }
+.qbt-axis-label { fill: currentColor; font-size:10px; opacity:.7; }
+.qbt-chart-legend { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:6px; font-size:12px; }
+.qbt-leg::before {
+  content:"";
+  display:inline-block;
+  width:10px; height:2px; margin-right:5px; vertical-align:middle;
+}
+.qbt-leg.strat::before { background:#3b82f6; }
+.qbt-leg.bench::before { background:#f59e0b; }
+.qbt-hover-tip { opacity:.8; }
+.qbt-modal-backdrop {
+  position:absolute; inset:0; background:rgba(0,0,0,.35);
+  display:flex; align-items:center; justify-content:center; z-index:5;
+}
+.qbt-modal {
+  width: min(420px, 92%);
+  border-radius: 12px;
+  border: 1px solid rgba(127,127,127,.3);
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 14px;
+  display:grid; gap:10px;
+}
+html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
+.qbt-main { position:relative; }
+      `}</style>
+
+      <aside className="qbt-side">
+        <div className="qbt-side-head">
+          <div className="qbt-title">我的量化策略</div>
+          <button
+            type="button"
+            className="qbt-gear"
+            title="API 地址"
+            aria-label="API 地址"
+            onClick={() => {
+              setApiDraft(apiBase);
+              setApiNote("");
+              setShowApi(!showApi);
+            }}
+          >
+            ⚙
+          </button>
+        </div>
+        {showApi ? (
+          <div className="qbt-api-box">
+            <div className="qbt-label">回测 API（cpolar 日更时可临时覆盖）</div>
+            <input
+              className="qbt-input"
+              value={apiDraft}
+              placeholder="https://xxxx.r7.cpolar.top"
+              onChange={(e) => setApiDraft(e.target.value)}
+            />
+            <div style={{ display: "flex", gap: 6 }}>
+              <button type="button" className="qbt-btn primary" onClick={() => applyApiBase(apiDraft, true)}>
+                保存
+              </button>
+              <button type="button" className="qbt-btn" onClick={resetApiBase}>
+                恢复默认
+              </button>
+            </div>
+            <div className="qbt-muted">{apiNote || "当前：" + apiBase}</div>
+          </div>
+        ) : null}
+        <div className="qbt-hist">
+          {strategies.length === 0 ? (
+            <div className="qbt-empty">暂无已保存策略。配置参数后可保存。</div>
+          ) : (
+            strategies.map((s) => {
+              const id = String(s.id || s.strategyId || s.name || Math.random());
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  className={"qbt-hist-item" + (id === activeId ? " active" : "")}
+                  onClick={() => openStrategy(s)}
+                >
+                  <div className="qbt-hist-name">{s.name || "未命名策略"}</div>
+                  <div className={"qbt-muted" + toneClass(s.totalReturn)}>
+                    累计 {pct(s.totalReturn)} · 年化 {pct(s.annualizedReturn)}
+                  </div>
+                </button>
+              );
+            })
+          )}
+        </div>
+      </aside>
+
+      <main className="qbt-main">
+        <div className="qbt-section-title">
+          <span>定制量化策略</span>
+          <span className="qbt-muted">经 cpolar 访问本地回测服务</span>
+        </div>
+
+        <div className="qbt-section">
+          <div className="qbt-section-title">选股池</div>
+          <div className="qbt-field">
+            <label className="qbt-label">股票代码（逗号/空格分隔，调试用固定池按日展开）</label>
+            <textarea
+              className="qbt-textarea"
+              value={codesText}
+              onChange={(e) => setCodesText(e.target.value)}
+              placeholder="600519,000001"
+            />
+          </div>
+        </div>
+
+        <div className="qbt-section">
+          <div className="qbt-section-title">量化参数</div>
+          <div className="qbt-grid">
+            <div className="qbt-field">
+              <label className="qbt-label">回测周期</label>
+              <select className="qbt-select" value={lookbackYears} onChange={(e) => setLookbackYears(e.target.value)}>
+                {LOOKBACK_OPTS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">对比指数</label>
+              <select className="qbt-select" value={benchmarkCode} onChange={(e) => setBenchmarkCode(e.target.value)}>
+                {benchOpts.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">买入优先排序</label>
+              <select className="qbt-select" value={buyPriority} onChange={(e) => setBuyPriority(e.target.value)}>
+                {buyPriorityOpts.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">买入时机</label>
+              <input className="qbt-input" value="开盘买入（信号日收盘确认，次日开盘）" disabled />
+            </div>
+          </div>
+        </div>
+
+        <div className="qbt-section">
+          <div className="qbt-section-title">卖出时机</div>
+          <div className="qbt-grid">
+            <label className="qbt-check">
+              <input type="checkbox" checked={sellOnIndicator} onChange={(e) => setSellOnIndicator(e.target.checked)} />
+              指标信号卖出
+            </label>
+            <div className="qbt-field">
+              <label className="qbt-label">卖出条件</label>
+              <select
+                className="qbt-select"
+                value={sellSignal}
+                disabled={!sellOnIndicator}
+                onChange={(e) => setSellSignal(e.target.value)}
+              >
+                {sellOpts.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <label className="qbt-check">
+              <input type="checkbox" checked={useStop} onChange={(e) => setUseStop(e.target.checked)} />
+              止盈止损
+            </label>
+            <div className="qbt-field">
+              <label className="qbt-label">止盈 ≥ %</label>
+              <input className="qbt-input" value={takeProfit} disabled={!useStop} onChange={(e) => setTakeProfit(e.target.value)} />
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">最高收益回落 %</label>
+              <input className="qbt-input" value={takeProfitTrail} disabled={!useStop} onChange={(e) => setTakeProfitTrail(e.target.value)} />
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">止损 ≤ -%</label>
+              <input className="qbt-input" value={stopLoss} disabled={!useStop} onChange={(e) => setStopLoss(e.target.value)} />
+            </div>
+          </div>
+        </div>
+
+        <div className="qbt-section">
+          <div className="qbt-section-title">仓位控制</div>
+          <div className="qbt-grid">
+            <div className="qbt-field">
+              <label className="qbt-label">资金量</label>
+              <input className="qbt-input" value={initialCash} onChange={(e) => setInitialCash(e.target.value)} />
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">持股周期（天）</label>
+              <input className="qbt-input" value={holdingPeriodDays} onChange={(e) => setHoldingPeriodDays(e.target.value)} />
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">交易仓位</label>
+              <select className="qbt-select" value={positionRatio} onChange={(e) => setPositionRatio(e.target.value)}>
+                {[1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1].map((v) => (
+                  <option key={v} value={String(v)}>
+                    {v === 1 ? "满仓" : v * 10 + "成"}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">个股最大持仓</label>
+              <select className="qbt-select" value={maxStockWeight} onChange={(e) => setMaxStockWeight(e.target.value)}>
+                {[0.1, 0.2, 0.3, 0.5, 1].map((v) => (
+                  <option key={v} value={String(v)}>
+                    {v * 10}成
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">账户最大持股数</label>
+              <select className="qbt-select" value={maxHoldings} onChange={(e) => setMaxHoldings(e.target.value)}>
+                {[1, 2, 3, 5, 10, 20].map((v) => (
+                  <option key={v} value={String(v)}>
+                    {v}只
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="qbt-field">
+              <label className="qbt-label">单日最大买入数</label>
+              <select className="qbt-select" value={maxDailyBuys} onChange={(e) => setMaxDailyBuys(e.target.value)}>
+                {[1, 2, 3, 5, 10].map((v) => (
+                  <option key={v} value={String(v)}>
+                    {v}只
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div className="qbt-section">
+          <div className="qbt-section-title">
+            <button type="button" className="qbt-btn" onClick={() => setAdvancedOpen(!advancedOpen)}>
+              {advancedOpen ? "▾" : "▸"} 高级设置
+            </button>
+          </div>
+          {advancedOpen ? (
+            <div className="qbt-grid">
+              <label className="qbt-check">
+                <input type="checkbox" checked={feeOn} onChange={(e) => setFeeOn(e.target.checked)} />
+                手续费
+              </label>
+              <div className="qbt-field">
+                <label className="qbt-label">手续费率</label>
+                <input className="qbt-input" value={feeRate} disabled={!feeOn} onChange={(e) => setFeeRate(e.target.value)} />
+              </div>
+              <label className="qbt-check">
+                <input type="checkbox" checked={slipOn} onChange={(e) => setSlipOn(e.target.checked)} />
+                滑点
+              </label>
+              <div className="qbt-field">
+                <label className="qbt-label">滑点率</label>
+                <input className="qbt-input" value={slippage} disabled={!slipOn} onChange={(e) => setSlippage(e.target.value)} />
+              </div>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="qbt-actions">
+          <button type="button" className="qbt-btn primary" disabled={busy} onClick={runBacktest}>
+            {busy ? "回测中…" : "立即回测"}
+          </button>
+          <button type="button" className="qbt-btn" disabled={busy} onClick={() => setShowSave(true)}>
+            保存策略
+          </button>
+          <button type="button" className="qbt-btn" disabled={busy} onClick={loadStrategies}>
+            刷新列表
+          </button>
+        </div>
+        {status ? <div className="qbt-status">{status}</div> : null}
+        {error ? <div className="qbt-error">{error}</div> : null}
+
+        {result ? (
+          <div className="qbt-section">
+            <div className="qbt-section-title">回测结果</div>
+            <div className="qbt-tabs">
+              {[
+                ["metrics", "收益指标"],
+                ["curve", "收益分析"],
+                ["trades", "历史交易"],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={"qbt-tab" + (tab === id ? " active" : "")}
+                  onClick={() => setTab(id)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {tab === "metrics" ? (
+              <div className="qbt-metrics">
+                <div className="qbt-metric">
+                  <div className="k">持有期</div>
+                  <div className="v">{(result.holdingPeriodDays || holdingPeriodDays) + "天"}</div>
+                </div>
+                <div className="qbt-metric">
+                  <div className="k">策略累计收益率</div>
+                  <div className={"v" + toneClass(result.totalReturn)}>{pct(result.totalReturn)}</div>
+                </div>
+                <div className="qbt-metric">
+                  <div className="k">历史年化收益率</div>
+                  <div className={"v" + toneClass(result.annualizedReturn)}>{pct(result.annualizedReturn)}</div>
+                </div>
+                <div className="qbt-metric">
+                  <div className="k">成功率</div>
+                  <div className="v up">{pct(result.winRate)}</div>
+                </div>
+                <div className="qbt-metric">
+                  <div className="k">单次收益平均值</div>
+                  <div className={"v" + toneClass(result.avgTradeReturn)}>{pct(result.avgTradeReturn)}</div>
+                </div>
+                <div className="qbt-metric">
+                  <div className="k">盈亏比</div>
+                  <div className="v">{num(result.payoffRatio)}</div>
+                </div>
+                <div className="qbt-metric">
+                  <div className="k">最大回撤</div>
+                  <div className="v down">{pct(result.maxDrawdown)}</div>
+                </div>
+                <div className="qbt-metric">
+                  <div className="k">单次最大收益</div>
+                  <div className={"v" + toneClass(result.maxTradeReturn)}>{pct(result.maxTradeReturn)}</div>
+                </div>
+                <div className="qbt-metric">
+                  <div className="k">单次最小收益</div>
+                  <div className={"v" + toneClass(result.minTradeReturn)}>{pct(result.minTradeReturn)}</div>
+                </div>
+                <div className="qbt-metric">
+                  <div className="k">交易次数</div>
+                  <div className="v">{(result.tradeCount != null ? result.tradeCount : sells.length) + "次"}</div>
+                </div>
+              </div>
+            ) : null}
+
+            {tab === "curve" ? <EquityChart curve={result.equityCurve || []} /> : null}
+
+            {tab === "trades" ? (
+              <div className="qbt-table-wrap">
+                {trades.length === 0 ? (
+                  <div className="qbt-empty">暂无成交明细</div>
+                ) : (
+                  <table className="qbt-table">
+                    <thead>
+                      <tr>
+                        <th>序号</th>
+                        <th>代码</th>
+                        <th>方向</th>
+                        <th>时间</th>
+                        <th>价格</th>
+                        <th>数量</th>
+                        <th>收益率</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {trades.slice(0, 200).map((t, i) => (
+                        <tr key={i}>
+                          <td>{t.index != null ? t.index : i + 1}</td>
+                          <td>{t.code || t.secCode || "--"}</td>
+                          <td>{t.side || t.type || "--"}</td>
+                          <td>{t.date || t.time || "--"}</td>
+                          <td>{num(t.price)}</td>
+                          <td>{t.shares != null ? t.shares : "--"}</td>
+                          <td className={toneClass(t.returnPct)}>{t.returnPct == null ? "--" : pct(t.returnPct)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {showSave ? (
+          <div className="qbt-modal-backdrop" onClick={() => setShowSave(false)}>
+            <div className="qbt-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="qbt-title">保存量化策略</div>
+              <div className="qbt-field">
+                <label className="qbt-label">策略名称（≤10 字）</label>
+                <input
+                  className="qbt-input"
+                  value={saveName}
+                  maxLength={10}
+                  onChange={(e) => setSaveName(e.target.value)}
+                  placeholder="请输入合规的名称"
+                />
+              </div>
+              <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
+                <button type="button" className="qbt-btn" onClick={() => setShowSave(false)}>
+                  取消
+                </button>
+                <button type="button" className="qbt-btn primary" disabled={busy} onClick={saveStrategy}>
+                  保存量化策略
+                </button>
+              </div>
+            </div>
+          </div>
+        ) : null}
+      </main>
+    </div>
+  );
+}
