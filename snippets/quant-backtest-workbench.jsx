@@ -1,10 +1,11 @@
 import {
   QUANT_API_BASE_CPOLAR,
   QUANT_API_BASE_LOCAL,
+  isLocalDocsHost,
   resolveQuantApiBase,
 } from "/snippets/quant-backtest-config.jsx";
 
-const API_BASE_KEY = "gn-quant-api-base-v3";
+const API_BASE_KEY = "gn-quant-api-base-v4";
 
 const FALLBACK_BUY_PRIORITY = [
   { value: "CHANGE_DESC", label: "涨幅由大到小" },
@@ -48,17 +49,22 @@ function defaultApiBase() {
 }
 
 function readStoredApiBase() {
+  // 本地 Mintlify 预览：永远直连本机回测，忽略任何已保存的 cpolar/覆盖。
+  if (isLocalDocsHost()) {
+    try {
+      localStorage.removeItem(API_BASE_KEY);
+      localStorage.removeItem("gn-quant-api-base-v3");
+      localStorage.removeItem("gn-quant-api-base-v2");
+      localStorage.removeItem("gn-quant-api-base");
+    } catch (e) {}
+    return QUANT_API_BASE_LOCAL;
+  }
   const fallback = defaultApiBase();
   try {
     const saved = normalizeApiBase(localStorage.getItem(API_BASE_KEY));
     if (!saved) return fallback;
-    // localhost 预览绝不能误用线上 cpolar；否则 /run 会 404。
-    if (isLocalDocsHost() && looksLikeCpolar(saved)) {
-      localStorage.removeItem(API_BASE_KEY);
-      return fallback;
-    }
     // 线上站点若误存了 localhost，浏览器也访问不到开发机。
-    if (!isLocalDocsHost() && /^(http:\/\/)?(127\.0\.0\.1|localhost)(:|\/|$)/i.test(saved)) {
+    if (/^(http:\/\/)?(127\.0\.0\.1|localhost)(:|\/|$)/i.test(saved)) {
       localStorage.removeItem(API_BASE_KEY);
       return fallback;
     }
@@ -135,20 +141,6 @@ function optionValue(item) {
   if (item.id != null) return String(item.id);
   if (item.code != null) return String(item.code);
   return "";
-}
-
-function isLocalDocsHost() {
-  try {
-    const host = String(window.location.hostname || "").toLowerCase();
-    return host === "localhost" || host === "127.0.0.1";
-  } catch (e) {
-    return false;
-  }
-}
-
-function looksLikeCpolar(url) {
-  const u = String(url || "").toLowerCase();
-  return u.indexOf("cpolar.") >= 0 || u.indexOf("ngrok.") >= 0;
 }
 
 function mapOptions(list, fallback) {
@@ -287,6 +279,17 @@ export function QuantBacktestWorkbench() {
   const [tab, setTab] = useState("metrics");
 
   function applyApiBase(next, persist) {
+    // 本地预览不允许改成 cpolar / 其它远程地址。
+    if (isLocalDocsHost()) {
+      const n = QUANT_API_BASE_LOCAL;
+      setApiBase(n);
+      setApiDraft(n);
+      try {
+        localStorage.removeItem(API_BASE_KEY);
+      } catch (e) {}
+      setApiNote("本地预览固定：" + n);
+      return;
+    }
     const n = normalizeApiBase(next);
     if (!n) {
       setApiNote("请输入有效地址");
@@ -311,6 +314,14 @@ export function QuantBacktestWorkbench() {
     setApiDraft(n);
     setApiNote("已恢复默认：" + n);
   }
+
+  useEffect(() => {
+    if (!isLocalDocsHost()) return;
+    if (apiBase !== QUANT_API_BASE_LOCAL) {
+      setApiBase(QUANT_API_BASE_LOCAL);
+      setApiDraft(QUANT_API_BASE_LOCAL);
+    }
+  }, [apiBase]);
 
   async function api(path, opts) {
     const url = apiBase + path;
@@ -708,36 +719,41 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
         {showApi ? (
           <div className="qbt-api-box">
             <div className="qbt-label">
-              回测 API：localhost → {QUANT_API_BASE_LOCAL}；gaoneng.mintlify.site → cpolar
+              {isLocalDocsHost()
+                ? "本地 Mintlify 固定直连本机回测（不走 cpolar）"
+                : "线上站点默认 cpolar；可临时覆盖"}
             </div>
-            <input
-              className="qbt-input"
-              value={apiDraft}
-              placeholder={QUANT_API_BASE_CPOLAR}
-              onChange={(e) => setApiDraft(e.target.value)}
-            />
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-              <button type="button" className="qbt-btn primary" onClick={() => applyApiBase(apiDraft, true)}>
-                保存
-              </button>
-              <button type="button" className="qbt-btn" onClick={resetApiBase}>
-                恢复默认
-              </button>
-              <button
-                type="button"
-                className="qbt-btn"
-                onClick={() => applyApiBase(QUANT_API_BASE_LOCAL, true)}
-              >
-                本机 8080
-              </button>
-              <button
-                type="button"
-                className="qbt-btn"
-                onClick={() => applyApiBase(QUANT_API_BASE_CPOLAR, true)}
-              >
-                cpolar
-              </button>
-            </div>
+            {isLocalDocsHost() ? (
+              <div className="qbt-muted">固定地址：{QUANT_API_BASE_LOCAL}</div>
+            ) : (
+              <>
+                <input
+                  className="qbt-input"
+                  value={apiDraft}
+                  placeholder={QUANT_API_BASE_CPOLAR}
+                  onChange={(e) => setApiDraft(e.target.value)}
+                />
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    className="qbt-btn primary"
+                    onClick={() => applyApiBase(apiDraft, true)}
+                  >
+                    保存
+                  </button>
+                  <button type="button" className="qbt-btn" onClick={resetApiBase}>
+                    恢复默认
+                  </button>
+                  <button
+                    type="button"
+                    className="qbt-btn"
+                    onClick={() => applyApiBase(QUANT_API_BASE_CPOLAR, true)}
+                  >
+                    cpolar
+                  </button>
+                </div>
+              </>
+            )}
             <div className="qbt-muted">{apiNote || "当前：" + apiBase}</div>
           </div>
         ) : null}
