@@ -1,6 +1,10 @@
-import { QUANT_API_BASE as DEFAULT_API_BASE } from "/snippets/quant-backtest-config.jsx";
+import {
+  QUANT_API_BASE_CPOLAR,
+  QUANT_API_BASE_LOCAL,
+  resolveQuantApiBase,
+} from "/snippets/quant-backtest-config.jsx";
 
-const API_BASE_KEY = "gn-quant-api-base-v2";
+const API_BASE_KEY = "gn-quant-api-base-v3";
 
 const FALLBACK_BUY_PRIORITY = [
   { value: "CHANGE_DESC", label: "涨幅由大到小" },
@@ -39,12 +43,16 @@ function normalizeApiBase(url) {
     .replace(/\/+$/, "");
 }
 
+function defaultApiBase() {
+  return normalizeApiBase(resolveQuantApiBase());
+}
+
 function readStoredApiBase() {
   try {
     const saved = localStorage.getItem(API_BASE_KEY);
     if (saved) return normalizeApiBase(saved);
   } catch (e) {}
-  return normalizeApiBase(DEFAULT_API_BASE);
+  return defaultApiBase();
 }
 
 function pct(v, digits) {
@@ -269,7 +277,7 @@ export function QuantBacktestWorkbench() {
     try {
       localStorage.removeItem(API_BASE_KEY);
     } catch (e) {}
-    const n = normalizeApiBase(DEFAULT_API_BASE);
+    const n = defaultApiBase();
     setApiBase(n);
     setApiDraft(n);
     setApiNote("已恢复默认：" + n);
@@ -328,7 +336,12 @@ export function QuantBacktestWorkbench() {
         setTakeProfitTrail(String(Number(d.takeProfitTrail) * 100));
       }
     } catch (e) {
-      setError("加载 meta 失败：" + (e.message || e) + "。请确认回测服务已经 cpolar 暴露。");
+      setError(
+        "加载 meta 失败：" +
+          (e.message || e) +
+          "。请确认 D:\\project\\gn_quant\\gaoneng-quant-backtest 已在 8080 启动；当前 API：" +
+          apiBase
+      );
     }
   }
 
@@ -654,19 +667,35 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
         </div>
         {showApi ? (
           <div className="qbt-api-box">
-            <div className="qbt-label">回测 API（cpolar 日更时可临时覆盖）</div>
+            <div className="qbt-label">
+              回测 API：localhost → {QUANT_API_BASE_LOCAL}；gaoneng.mintlify.site → cpolar
+            </div>
             <input
               className="qbt-input"
               value={apiDraft}
-              placeholder="https://xxxx.r7.cpolar.top"
+              placeholder={QUANT_API_BASE_CPOLAR}
               onChange={(e) => setApiDraft(e.target.value)}
             />
-            <div style={{ display: "flex", gap: 6 }}>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
               <button type="button" className="qbt-btn primary" onClick={() => applyApiBase(apiDraft, true)}>
                 保存
               </button>
               <button type="button" className="qbt-btn" onClick={resetApiBase}>
                 恢复默认
+              </button>
+              <button
+                type="button"
+                className="qbt-btn"
+                onClick={() => applyApiBase(QUANT_API_BASE_LOCAL, true)}
+              >
+                本机 8080
+              </button>
+              <button
+                type="button"
+                className="qbt-btn"
+                onClick={() => applyApiBase(QUANT_API_BASE_CPOLAR, true)}
+              >
+                cpolar
               </button>
             </div>
             <div className="qbt-muted">{apiNote || "当前：" + apiBase}</div>
@@ -699,7 +728,9 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
       <main className="qbt-main">
         <div className="qbt-section-title">
           <span>定制量化策略</span>
-          <span className="qbt-muted">经 cpolar 访问本地回测服务</span>
+          <span className="qbt-muted">
+            localhost 直连 8080；线上站点走 cpolar
+          </span>
         </div>
 
         <div className="qbt-section">
