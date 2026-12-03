@@ -228,35 +228,82 @@ function mapNumericOptions(list, fallback, labelFn) {
   });
 }
 
+function menuCoordsFor(el) {
+  const rect = el.getBoundingClientRect();
+  const gap = 6;
+  const maxH = 260;
+  const spaceBelow = window.innerHeight - rect.bottom - 12;
+  const spaceAbove = rect.top - 12;
+  // 优先贴在触发器下方；仅当下方不足约两行时才上翻。
+  const openUp = spaceBelow < 72 && spaceAbove > spaceBelow;
+  const avail = openUp ? spaceAbove : spaceBelow;
+  const height = Math.min(maxH, Math.max(72, avail));
+  return {
+    left: Math.round(rect.left),
+    width: Math.round(rect.width),
+    top: openUp
+      ? Math.max(8, Math.round(rect.top - gap - height))
+      : Math.round(rect.bottom + gap),
+    maxHeight: height,
+  };
+}
+
+function applyMenuBox(node, box) {
+  node.style.position = "fixed";
+  node.style.left = box.left + "px";
+  node.style.top = box.top + "px";
+  node.style.width = box.width + "px";
+  node.style.maxHeight = box.maxHeight + "px";
+  node.style.zIndex = "9999";
+  node.style.right = "auto";
+  node.style.bottom = "auto";
+}
+
 function QbtSelect({ value, options, onChange, disabled, placeholder }) {
   const [open, setOpen] = useState(false);
-  const [menuStyle, setMenuStyle] = useState(null);
   const rootRef = useRef(null);
   const menuRef = useRef(null);
+  const onChangeRef = useRef(onChange);
+  const optsRef = useRef([]);
   const opts = Array.isArray(options) ? options : [];
   const current = opts.find((o) => String(o.value) === String(value));
-
-  function placeMenu() {
-    const el = rootRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const maxH = 260;
-    const spaceBelow = window.innerHeight - rect.bottom - 12;
-    const openUp = spaceBelow < 160 && rect.top > spaceBelow;
-    const height = Math.min(maxH, openUp ? rect.top - 12 : spaceBelow);
-    setMenuStyle({
-      position: "fixed",
-      left: rect.left + "px",
-      width: rect.width + "px",
-      top: openUp ? "auto" : rect.bottom + 6 + "px",
-      bottom: openUp ? window.innerHeight - rect.top + 6 + "px" : "auto",
-      maxHeight: Math.max(120, height) + "px",
-    });
-  }
+  onChangeRef.current = onChange;
+  optsRef.current = opts;
 
   useEffect(() => {
     if (!open) return undefined;
-    placeMenu();
+    const anchor = rootRef.current;
+    if (!anchor || typeof document === "undefined") return undefined;
+
+    const menu = document.createElement("div");
+    menu.className = "qbt-dd-menu";
+    menu.setAttribute("role", "listbox");
+    applyMenuBox(menu, menuCoordsFor(anchor));
+
+    optsRef.current.forEach((o) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className =
+        "qbt-dd-item" + (String(o.value) === String(value) ? " active" : "");
+      btn.setAttribute("role", "option");
+      btn.textContent = o.label;
+      btn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onChangeRef.current(String(o.value));
+        setOpen(false);
+      });
+      menu.appendChild(btn);
+    });
+
+    document.body.appendChild(menu);
+    menuRef.current = menu;
+
+    function reposition() {
+      if (rootRef.current && menuRef.current) {
+        applyMenuBox(menuRef.current, menuCoordsFor(rootRef.current));
+      }
+    }
     function onDoc(e) {
       const inRoot = rootRef.current && rootRef.current.contains(e.target);
       const inMenu = menuRef.current && menuRef.current.contains(e.target);
@@ -265,20 +312,21 @@ function QbtSelect({ value, options, onChange, disabled, placeholder }) {
     function onKey(e) {
       if (e.key === "Escape") setOpen(false);
     }
-    function onReposition() {
-      placeMenu();
-    }
+
     document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
-    window.addEventListener("resize", onReposition);
-    window.addEventListener("scroll", onReposition, true);
+    window.addEventListener("resize", reposition);
+    window.addEventListener("scroll", reposition, true);
+
     return () => {
       document.removeEventListener("mousedown", onDoc);
       document.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", onReposition);
-      window.removeEventListener("scroll", onReposition, true);
+      window.removeEventListener("resize", reposition);
+      window.removeEventListener("scroll", reposition, true);
+      if (menu.parentNode) menu.parentNode.removeChild(menu);
+      menuRef.current = null;
     };
-  }, [open]);
+  }, [open, value]);
 
   return (
     <div
@@ -293,7 +341,8 @@ function QbtSelect({ value, options, onChange, disabled, placeholder }) {
         disabled={!!disabled}
         aria-expanded={open}
         onClick={() => {
-          if (!disabled) setOpen(!open);
+          if (disabled) return;
+          setOpen(!open);
         }}
       >
         <span className="qbt-dd-value">
@@ -303,33 +352,6 @@ function QbtSelect({ value, options, onChange, disabled, placeholder }) {
           ▾
         </span>
       </button>
-      {open ? (
-        <div
-          className="qbt-dd-menu"
-          role="listbox"
-          ref={menuRef}
-          style={menuStyle || undefined}
-        >
-          {opts.map((o) => (
-            <button
-              key={String(o.value)}
-              type="button"
-              role="option"
-              aria-selected={String(o.value) === String(value)}
-              className={
-                "qbt-dd-item" +
-                (String(o.value) === String(value) ? " active" : "")
-              }
-              onClick={() => {
-                onChange(String(o.value));
-                setOpen(false);
-              }}
-            >
-              {o.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
     </div>
   );
 }
