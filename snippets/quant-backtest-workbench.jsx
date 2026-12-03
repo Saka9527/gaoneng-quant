@@ -48,11 +48,23 @@ function defaultApiBase() {
 }
 
 function readStoredApiBase() {
+  const fallback = defaultApiBase();
   try {
-    const saved = localStorage.getItem(API_BASE_KEY);
-    if (saved) return normalizeApiBase(saved);
+    const saved = normalizeApiBase(localStorage.getItem(API_BASE_KEY));
+    if (!saved) return fallback;
+    // localhost 预览绝不能误用线上 cpolar；否则 /run 会 404。
+    if (isLocalDocsHost() && looksLikeCpolar(saved)) {
+      localStorage.removeItem(API_BASE_KEY);
+      return fallback;
+    }
+    // 线上站点若误存了 localhost，浏览器也访问不到开发机。
+    if (!isLocalDocsHost() && /^(http:\/\/)?(127\.0\.0\.1|localhost)(:|\/|$)/i.test(saved)) {
+      localStorage.removeItem(API_BASE_KEY);
+      return fallback;
+    }
+    return saved;
   } catch (e) {}
-  return defaultApiBase();
+  return fallback;
 }
 
 function pct(v, digits) {
@@ -113,13 +125,30 @@ function unwrap(json) {
 function optionLabel(item) {
   if (!item) return "";
   if (typeof item === "string") return item;
-  return item.label || item.name || item.value || item.id || String(item);
+  return item.label || item.name || item.value || item.id || item.code || String(item);
 }
 
 function optionValue(item) {
   if (!item) return "";
   if (typeof item === "string") return item;
-  return item.value != null ? String(item.value) : item.id != null ? String(item.id) : String(item);
+  if (item.value != null) return String(item.value);
+  if (item.id != null) return String(item.id);
+  if (item.code != null) return String(item.code);
+  return "";
+}
+
+function isLocalDocsHost() {
+  try {
+    const host = String(window.location.hostname || "").toLowerCase();
+    return host === "localhost" || host === "127.0.0.1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function looksLikeCpolar(url) {
+  const u = String(url || "").toLowerCase();
+  return u.indexOf("cpolar.") >= 0 || u.indexOf("ngrok.") >= 0;
 }
 
 function mapOptions(list, fallback) {
@@ -285,21 +314,32 @@ export function QuantBacktestWorkbench() {
 
   async function api(path, opts) {
     const url = apiBase + path;
-    const resp = await fetch(url, opts);
+    let resp;
+    try {
+      resp = await fetch(url, opts);
+    } catch (e) {
+      throw new Error("无法连接 " + url + "（" + (e.message || e) + "）");
+    }
     const text = await resp.text();
     let json = null;
     try {
       json = text ? JSON.parse(text) : null;
     } catch (e) {
-      throw new Error("非 JSON 响应 HTTP " + resp.status);
+      throw new Error("非 JSON 响应 HTTP " + resp.status + " @ " + url);
     }
     if (!resp.ok) {
-      const msg =
-        (json && (json.message || json.error || json.msg)) || "HTTP " + resp.status;
+      const gateway404 =
+        resp.status === 404 && json && json.path && !json.success && json.error;
+      const msg = gateway404
+        ? "Not Found @ " +
+          url +
+          "（当前地址不是回测服务。localhost 请用 http://127.0.0.1:8080；线上站点才用 cpolar）"
+        : (json && (json.message || json.error || json.msg)) ||
+          "HTTP " + resp.status + " @ " + url;
       throw new Error(msg);
     }
     if (json && json.success === false) {
-      throw new Error(json.message || "请求失败");
+      throw new Error((json.message || "请求失败") + " @ " + url);
     }
     return unwrap(json);
   }
@@ -451,7 +491,7 @@ export function QuantBacktestWorkbench() {
   }
 
   async function openStrategy(row) {
-    setActiveId(String(row.id || row.strategyId || ""));
+    setActiveId(String(row.strategyId || row.id || ""));
     const cfg = row.config || row.tradeConfig || {};
     if (cfg.lookbackYears != null) setLookbackYears(String(cfg.lookbackYears));
     if (cfg.benchmarkCode) setBenchmarkCode(String(cfg.benchmarkCode));
@@ -706,7 +746,7 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
             <div className="qbt-empty">暂无已保存策略。配置参数后可保存。</div>
           ) : (
             strategies.map((s) => {
-              const id = String(s.id || s.strategyId || s.name || Math.random());
+              const id = String(s.strategyId || s.id || s.name || Math.random());
               return (
                 <button
                   key={id}
@@ -728,8 +768,8 @@ html:not(.dark) .qbt-modal { background:#fff; color:inherit; }
       <main className="qbt-main">
         <div className="qbt-section-title">
           <span>定制量化策略</span>
-          <span className="qbt-muted">
-            localhost 直连 8080；线上站点走 cpolar
+          <span className="qbt-muted" title={apiBase}>
+            当前 API：{apiBase}
           </span>
         </div>
 
