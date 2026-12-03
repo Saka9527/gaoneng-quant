@@ -157,13 +157,6 @@ function toneClass(v) {
   return Number(v) > 0 ? " up" : " down";
 }
 
-function parseCodes(text) {
-  return String(text || "")
-    .split(/[\s,，;；]+/)
-    .map((s) => s.trim().replace(/\.(SH|SZ)$/i, "").replace(/^ths_/i, ""))
-    .filter((s) => /^\d{6}$/.test(s));
-}
-
 function ymd(d) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -171,21 +164,126 @@ function ymd(d) {
   return y + "-" + m + "-" + day;
 }
 
-function buildDailySelections(codes, lookbackYears) {
+function lookbackRange(lookbackYears) {
   const end = new Date();
   end.setDate(end.getDate() - 1);
   const start = new Date(end);
   start.setFullYear(start.getFullYear() - Math.max(1, Number(lookbackYears) || 3));
-  const days = [];
-  const cur = new Date(start);
-  while (cur <= end) {
-    const wd = cur.getDay();
-    if (wd !== 0 && wd !== 6) {
-      days.push({ date: ymd(cur), codes: codes.slice() });
-    }
-    cur.setDate(cur.getDate() + 1);
+  return { from: ymd(start), to: ymd(end) };
+}
+
+const FACTOR_L1 = ["推荐", "独家", "板块"];
+const FACTOR_L2_FALLBACK = {
+  推荐: ["热门因子"],
+  独家: ["资金", "主力", "趋势", "时机", "战法", "游资", "竞价题材", "私募擒龙", "机构增持", "高管增持", "大宗交易"],
+  板块: ["行业"],
+};
+
+function opLabel(f) {
+  const op = String((f && f.op) || "HIT").toUpperCase();
+  if (op === "HIT") return "命中";
+  if (op === "LT") return "小于" + (f.max != null ? f.max : "");
+  if (op === "GT") return "大于" + (f.min != null ? f.min : "");
+  if (op === "BETWEEN") return (f.min != null ? f.min : "") + "~" + (f.max != null ? f.max : "");
+  if (op === "PERCENTILE") {
+    return "分位" + (f.percentileLow != null ? f.percentileLow : 0) + "-" + (f.percentileHigh != null ? f.percentileHigh : 100);
   }
-  return days;
+  return op;
+}
+
+function fmtChangePct(v) {
+  if (v == null || Number.isNaN(Number(v))) return "--";
+  const n = Number(v);
+  const s = n.toFixed(2) + "%";
+  return n > 0 ? "+" + s : s;
+}
+
+function tradeName(t) {
+  if (!t) return "--";
+  const n = t.name || t.secName || t.stockName;
+  return n && String(n).trim() ? String(n).trim() : "--";
+}
+
+/** 单笔成交时刻 → YYYY-MM-DD HH:mm。 */
+function fillDateTime(t) {
+  if (!t) return "";
+  if (t.dateTime && String(t.dateTime).trim()) return String(t.dateTime).trim();
+  const d = t.date ? String(t.date).trim() : "";
+  const tm = t.time ? String(t.time).trim() : "";
+  if (d && tm) return d + " " + tm;
+  return d || tm || "";
+}
+
+function isSellFill(t) {
+  const side = String((t && (t.side || t.type)) || "").toUpperCase();
+  return side.indexOf("SELL") === 0;
+}
+
+/**
+ * 与后端 TradeRounds 一致：FIFO 配成买入/卖出回合，带 buyTime、sellTime 两列。
+ */
+function pairTradeRounds(fills) {
+  if (!Array.isArray(fills) || fills.length === 0) return [];
+  // 已是配对结果（含 buyTime/sellTime）则直接用。
+  if (fills[0] && (fills[0].buyTime != null || fills[0].sellTime != null) && !fills[0].side) {
+    return fills;
+  }
+  if (fills[0] && fills[0].buyTime != null && fills[0].sellTime != null &&
+      (fills[0].side === "CLOSED" || fills[0].side === "OPEN")) {
+    return fills;
+  }
+  const open = {};
+  const closed = [];
+  for (let i = 0; i < fills.length; i++) {
+    const t = fills[i];
+    if (!t || !(t.code || t.secCode)) continue;
+    const code = String(t.code || t.secCode);
+    if (!isSellFill(t)) {
+      if (!open[code]) open[code] = [];
+      open[code].push(t);
+      continue;
+    }
+    const q = open[code];
+    const buy = q && q.length ? q.shift() : null;
+    closed.push({
+      code: code,
+      name: tradeName(t) !== "--" ? tradeName(t) : tradeName(buy),
+      buyTime: fillDateTime(buy),
+      sellTime: fillDateTime(t),
+      buyPrice: buy ? buy.price : null,
+      sellPrice: t.price,
+      shares: t.shares != null ? t.shares : buy ? buy.shares : null,
+      returnPct: t.returnPct,
+      pnl: t.pnl,
+      holdDays: t.holdDays,
+      reason: t.reason,
+      side: "CLOSED",
+    });
+  }
+  Object.keys(open).forEach((code) => {
+    (open[code] || []).forEach((buy) => {
+      closed.push({
+        code: code,
+        name: tradeName(buy),
+        buyTime: fillDateTime(buy),
+        sellTime: "",
+        buyPrice: buy.price,
+        sellPrice: null,
+        shares: buy.shares,
+        returnPct: null,
+        pnl: null,
+        holdDays: buy.holdDays || 0,
+        reason: "OPEN",
+        side: "OPEN",
+      });
+    });
+  });
+  closed.sort((a, b) => {
+    const ta = a.sellTime || a.buyTime || "";
+    const tb = b.sellTime || b.buyTime || "";
+    return tb.localeCompare(ta);
+  });
+  return closed.map((row, i) => Object.assign({}, row, { index: i + 1 }));
 }
 
 function unwrap(json) {
@@ -360,7 +458,12 @@ function QbtSelect({ value, options, onChange, disabled, placeholder }) {
           {current ? current.label : placeholder || "请选择"}
         </span>
         <span className="qbt-dd-caret" aria-hidden="true">
-          ▾
+          <svg viewBox="0 0 20 20" width="18" height="18" focusable="false">
+            <path
+              d="M5.2 7.6a1 1 0 0 1 1.4 0L10 11l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 9a1 1 0 0 1 0-1.4z"
+              fill="currentColor"
+            />
+          </svg>
         </span>
       </button>
     </div>
@@ -464,7 +567,15 @@ export function QuantBacktestWorkbench() {
   const [showApi, setShowApi] = useState(false);
   const [apiNote, setApiNote] = useState("");
 
-  const [codesText, setCodesText] = useState("600519,000001");
+  const [factorL1, setFactorL1] = useState("推荐");
+  const [factorL2, setFactorL2] = useState("热门因子");
+  const [factorL2Opts, setFactorL2Opts] = useState(FACTOR_L2_FALLBACK["推荐"]);
+  const [factorQ, setFactorQ] = useState("");
+  const [factors, setFactors] = useState([]);
+  const [factorPool, setFactorPool] = useState([]);
+  const [combineMode, setCombineMode] = useState("INTERSECT");
+  const [comboPreview, setComboPreview] = useState(null);
+  const [comboHint, setComboHint] = useState("点选因子后预览今日估选");
   const [lookbackYears, setLookbackYears] = useState("3");
   const [benchmarkCode, setBenchmarkCode] = useState("000300");
   const [buyPriority, setBuyPriority] = useState("CHANGE_DESC");
@@ -565,9 +676,15 @@ export function QuantBacktestWorkbench() {
     // 最终防线：本地 hostname 时忽略 state，永远打本机回测。
     const root = isLocalDocsHost() ? localFixed : apiBase;
     const url = root + path;
+    const nextOpts = Object.assign({}, opts || {});
+    const headers = Object.assign(
+      { "X-User-Id": "demo_user" },
+      nextOpts.headers || {}
+    );
+    nextOpts.headers = headers;
     let resp;
     try {
-      resp = await fetch(url, opts);
+      resp = await fetch(url, nextOpts);
     } catch (e) {
       throw new Error("无法连接 " + url + "（" + (e.message || e) + "）");
     }
@@ -704,21 +821,160 @@ export function QuantBacktestWorkbench() {
     }
   }
 
+  async function loadFactorCategories() {
+    try {
+      const data = await api("/api/v1/product/factors/categories");
+      const tree = (data && data.categories) || [];
+      const node = tree.find((c) => c.l1 === factorL1);
+      const l2 = node && Array.isArray(node.l2) && node.l2.length
+        ? node.l2
+        : FACTOR_L2_FALLBACK[factorL1] || ["热门因子"];
+      setFactorL2Opts(l2);
+      if (l2.indexOf(factorL2) < 0) {
+        setFactorL2(l2[0]);
+      }
+    } catch (e) {
+      const l2 = FACTOR_L2_FALLBACK[factorL1] || ["热门因子"];
+      setFactorL2Opts(l2);
+    }
+  }
+
+  async function loadFactors() {
+    try {
+      const qs =
+        "?l1=" +
+        encodeURIComponent(factorL1) +
+        "&l2=" +
+        encodeURIComponent(factorL2 || "") +
+        "&sort=change" +
+        (factorQ ? "&q=" + encodeURIComponent(factorQ) : "");
+      const data = await api("/api/v1/product/factors" + qs);
+      setFactors(Array.isArray(data && data.items) ? data.items : []);
+    } catch (e) {
+      setFactors([]);
+      setComboHint("加载因子失败：" + (e.message || e));
+    }
+  }
+
   useEffect(() => {
     loadMeta();
     loadStrategies();
+    loadFactorCategories();
   }, [apiBase]);
 
-  function buildConfig() {
-    const codes = parseCodes(codesText);
-    if (codes.length === 0) {
-      throw new Error("请至少输入一只 6 位股票代码");
+  useEffect(() => {
+    const l2 = FACTOR_L2_FALLBACK[factorL1] || ["热门因子"];
+    setFactorL2Opts(l2);
+    setFactorL2(l2[0]);
+    loadFactorCategories();
+  }, [factorL1]);
+
+  useEffect(() => {
+    loadFactors();
+  }, [apiBase, factorL1, factorL2, factorQ]);
+
+  function buildFactorComboPayload() {
+    return {
+      baseUniverseId: "all_a",
+      combineMode: combineMode || "INTERSECT",
+      factors: factorPool.map((f) => ({
+        factorId: f.factorId,
+        op: f.op || "HIT",
+        field: (f.op || "HIT") === "HIT" ? null : f.field || "change_pct",
+        min: f.min,
+        max: f.max,
+        percentileLow: f.percentileLow,
+        percentileHigh: f.percentileHigh,
+      })),
+    };
+  }
+
+  function toggleFactor(item) {
+    const id = item.factorId || item.factor_id;
+    if (!id) return;
+    setFactorPool((prev) => {
+      if (prev.some((x) => x.factorId === id)) {
+        return prev.filter((x) => x.factorId !== id);
+      }
+      if (prev.length >= 10) {
+        setError("最多支持 10 个因子组合");
+        return prev;
+      }
+      setError("");
+      return prev.concat([
+        {
+          factorId: id,
+          name: item.name || id,
+          op: "HIT",
+          field: null,
+          min: null,
+          max: null,
+          percentileLow: null,
+          percentileHigh: null,
+        },
+      ]);
+    });
+    setComboPreview(null);
+  }
+
+  function removeFactor(factorId) {
+    setFactorPool((prev) => prev.filter((x) => x.factorId !== factorId));
+    setComboPreview(null);
+  }
+
+  async function previewCombo() {
+    if (!factorPool.length) {
+      setError("请先选择因子");
+      return;
     }
+    setBusy(true);
+    setError("");
+    try {
+      const data = await api("/api/v1/product/factor-combo/preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildFactorComboPayload()),
+      });
+      setComboPreview(data);
+      setComboHint(
+        (data && data.hint) ||
+          "今日估选 " +
+            ((data && data.count) || 0) +
+            " 只" +
+            (data && data.asOf ? " · " + data.asOf : "")
+      );
+    } catch (e) {
+      setError(e.message || String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function loadDailySelections(years) {
+    const range = lookbackRange(years);
+    const data = await api("/api/v1/product/factor-combo/constituents", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: range.from,
+        to: range.to,
+        config: buildFactorComboPayload(),
+      }),
+    });
+    const days = Array.isArray(data && data.days) ? data.days : [];
+    if (!days.length) {
+      throw new Error("选股服务未返回成分，请检查 8081 factor-service 与 membership 快照");
+    }
+    if (data && data.source && data.source !== "factor-service") {
+      throw new Error("成分必须来自选股服务（8081），当前 source=" + data.source);
+    }
+    return { days: days, from: data.from, to: data.to, codeCount: (data.codes || []).length };
+  }
+
+  function buildTradeConfig(years, dailySelections) {
     if (!sellOnIndicator && !useStop && !usePeakTrail) {
       throw new Error("请至少勾选「指标卖出」「止盈止损」或「回落卖出」");
     }
-    const years = Math.max(1, Number(lookbackYears) || 3);
-    const dailySelections = buildDailySelections(codes, years);
     return {
       lookbackYears: years,
       benchmarkCode,
@@ -749,12 +1005,25 @@ export function QuantBacktestWorkbench() {
   }
 
   async function runBacktest() {
+    if (!factorPool.length) {
+      setError("请至少选择 1 个因子组成选股池");
+      return;
+    }
     setError("");
-    setStatus("回测中…");
     setBusy(true);
     setResult(null);
     try {
-      const cfg = buildConfig();
+      const years = Math.max(1, Number(lookbackYears) || 3);
+      setStatus("① 经 8081 拉取每日成分…");
+      const sel = await loadDailySelections(years);
+      setStatus(
+        "② 回测中… · 成分 " +
+          sel.days.length +
+          " 日 · 标的约 " +
+          (sel.codeCount || 0) +
+          " 只"
+      );
+      const cfg = buildTradeConfig(years, sel.days);
       const data = await api("/api/v1/portfolio/run", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -766,7 +1035,8 @@ export function QuantBacktestWorkbench() {
         "完成 · " +
           (data.tradingDays || 0) +
           " 日 · " +
-          (data.computeMs != null ? data.computeMs + "ms" : "--")
+          (data.computeMs != null ? data.computeMs + "ms" : "--") +
+          " · 成分来自 8081"
       );
     } catch (e) {
       setError(e.message || String(e));
@@ -786,10 +1056,18 @@ export function QuantBacktestWorkbench() {
       setError("策略名称不超过 10 个字");
       return;
     }
+    if (!factorPool.length) {
+      setError("请至少选择 1 个因子组成选股池");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
-      const cfg = buildConfig();
+      const years = Math.max(1, Number(lookbackYears) || 3);
+      setStatus("① 经 8081 拉取每日成分…");
+      const sel = await loadDailySelections(years);
+      setStatus("② 保存策略并回测…");
+      const cfg = buildTradeConfig(years, sel.days);
       await api("/api/v1/portfolio/strategies", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -801,6 +1079,7 @@ export function QuantBacktestWorkbench() {
       await loadStrategies();
     } catch (e) {
       setError(e.message || String(e));
+      setStatus("");
     } finally {
       setBusy(false);
     }
@@ -846,8 +1125,9 @@ export function QuantBacktestWorkbench() {
       setUsePeakTrail(false);
     }
     const days = cfg.dailySelections;
-    if (Array.isArray(days) && days[0] && Array.isArray(days[0].codes)) {
-      setCodesText(days[0].codes.join(","));
+    if (Array.isArray(days) && days.length) {
+      const n = days[0] && Array.isArray(days[0].codes) ? days[0].codes.length : 0;
+      setComboHint("已载入策略选股 · " + days.length + " 日" + (n ? " · 首日 " + n + " 只" : "") + "（可重新点选因子）");
     }
     if (row.totalReturn != null || row.result) {
       setResult({
@@ -863,8 +1143,9 @@ export function QuantBacktestWorkbench() {
     }
   }
 
-  const trades = result && Array.isArray(result.trades) ? result.trades : [];
-  const sells = trades.filter((t) => String(t.side || t.type || "").toUpperCase().indexOf("SELL") >= 0 || t.pnl != null);
+  const rawTrades = result && Array.isArray(result.trades) ? result.trades : [];
+  const trades = pairTradeRounds(rawTrades);
+  const sells = trades.filter((t) => t.side === "CLOSED" || (t.sellTime && String(t.sellTime).trim()));
 
   const apiTitle = isLocalDocsHost() ? localFixed : apiBase;
 
@@ -971,15 +1252,16 @@ html.dark .qbt-btn:not(.primary):hover {
 .qbt-dd { position: relative; width: 100%; }
 .qbt-dd-trigger {
   width: 100%;
+  min-height: 42px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   border: 1px solid var(--qbt-line-strong);
   background: color-mix(in srgb, currentColor 2.5%, transparent);
   color: inherit;
   border-radius: 10px;
-  padding: 11px 12px;
+  padding: 10px 10px 10px 12px;
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -998,16 +1280,33 @@ html.dark .qbt-btn:not(.primary):hover {
 }
 .qbt-dd-value {
   min-width: 0;
+  flex: 1 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  line-height: 1.35;
 }
 .qbt-dd-caret {
-  flex: 0 0 auto;
-  opacity: .55;
-  font-size: 11px;
-  transform: translateY(-1px);
-  transition: transform .15s ease;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  opacity: .78;
+  line-height: 0;
+  transition: transform .15s ease, opacity .15s ease, background .15s ease;
+}
+.qbt-dd-caret svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.qbt-dd-trigger:hover .qbt-dd-caret {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 10%, transparent);
 }
 .qbt-dd.open .qbt-dd-caret { transform: rotate(180deg); }
 .qbt-dd-menu {
@@ -1090,6 +1389,156 @@ html.dark .qbt-dd-menu {
   align-items:center;
   justify-content:space-between;
   gap:10px;
+}
+.qbt-chip-row { display:flex; flex-wrap:wrap; gap:6px; }
+.qbt-chip {
+  border: 1px solid var(--qbt-line-strong);
+  background: var(--qbt-fill-2);
+  color: inherit;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.qbt-chip.on {
+  border-color: color-mix(in srgb, var(--qbt-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--qbt-accent) 14%, transparent);
+  font-weight: 600;
+}
+.qbt-fc-layout {
+  display:grid;
+  grid-template-columns: 112px minmax(0, 1.1fr) minmax(220px, 0.9fr);
+  gap: 14px;
+  align-items: start;
+}
+.qbt-fc-nav { display:flex; flex-direction:column; gap:6px; }
+.qbt-fc-l1 {
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+  opacity: .78;
+}
+.qbt-fc-l1.on {
+  opacity: 1;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--qbt-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--qbt-accent) 35%, transparent);
+}
+.qbt-fc-l2 { display:flex; flex-direction:column; gap:4px; margin-top: 8px; }
+.qbt-fc-browse { min-width:0; }
+.qbt-fc-search { width:100%; margin-bottom: 10px; box-sizing:border-box; }
+.qbt-fc-cards {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px;
+  max-height: 280px;
+  overflow: auto;
+  padding-right: 2px;
+}
+.qbt-fc-card {
+  border: 1px solid var(--qbt-line);
+  background: var(--qbt-fill-2);
+  color: inherit;
+  border-radius: 10px;
+  padding: 10px 10px 8px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.qbt-fc-card:hover { border-color: var(--qbt-line-strong); }
+.qbt-fc-card.on {
+  border-color: color-mix(in srgb, var(--qbt-accent) 55%, transparent);
+  background: color-mix(in srgb, var(--qbt-accent) 12%, transparent);
+}
+.qbt-fc-card-name {
+  font-weight: 600;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qbt-fc-card-meta {
+  margin-top: 8px;
+  display:flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  opacity: .72;
+  font-variant-numeric: tabular-nums;
+}
+.qbt-fc-card-meta .up { color:#ef4444; opacity:1; }
+.qbt-fc-card-meta .down { color:#10b981; opacity:1; }
+.qbt-fc-pool-pane {
+  border: 1px solid var(--qbt-line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--qbt-fill);
+  min-width: 0;
+}
+.qbt-fc-pool-head {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  margin-bottom: 10px; font-weight: 600; font-size: 12.5px;
+}
+.qbt-fc-pool-wrap { display:flex; gap:8px; align-items:stretch; margin-bottom: 10px; }
+.qbt-fc-and {
+  width: 22px;
+  flex: 0 0 22px;
+  border-radius: 6px;
+  background: color-mix(in srgb, #ef4444 85%, #991b1b);
+  color: #fff;
+  display:flex; align-items:center; justify-content:center;
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+.qbt-fc-and.union { background: color-mix(in srgb, #3b82f6 85%, #1d4ed8); }
+.qbt-fc-pool {
+  flex:1; min-width:0;
+  display:flex; flex-wrap:wrap; gap:6px;
+  min-height: 72px;
+  align-content: flex-start;
+  border: 1px dashed var(--qbt-line-strong);
+  border-radius: 10px;
+  padding: 8px;
+}
+.qbt-fc-chip {
+  display:inline-flex; align-items:center; gap:6px;
+  max-width: 100%;
+  border-radius: 999px;
+  padding: 4px 8px 4px 10px;
+  background: var(--qbt-fill-2);
+  border: 1px solid var(--qbt-line);
+  font-size: 12px;
+}
+.qbt-fc-chip-name {
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width: 110px;
+}
+.qbt-fc-chip-op { opacity:.62; font-size:11px; }
+.qbt-fc-chip button {
+  border:0; background:transparent; color:inherit; opacity:.55; cursor:pointer; padding:0 2px;
+  font-size: 14px; line-height:1;
+}
+.qbt-fc-chip button:hover { opacity:1; }
+.qbt-fc-actions { display:flex; gap:8px; }
+.qbt-fc-preview {
+  margin-top: 10px;
+  max-height: 180px;
+  overflow: auto;
+  border: 1px solid var(--qbt-line);
+  border-radius: 10px;
+}
+.qbt-fc-preview .qbt-table { font-size: 12px; }
+.qbt-fc-preview th, .qbt-fc-preview td { padding: 7px 10px; }
+@media (max-width: 980px) {
+  .qbt-fc-layout { grid-template-columns: 1fr; }
+  .qbt-fc-l2 { flex-direction: row; flex-wrap: wrap; }
+  .qbt-fc-cards { max-height: 220px; }
 }
 .qbt-row {
   display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center;
@@ -1302,19 +1751,167 @@ html.dark .qbt-modal {
         </div>
 
         <div className="qbt-section">
-          <div className="qbt-section-title">选股池</div>
-          <div className="qbt-field">
-            <textarea
-              className="qbt-textarea"
-              value={codesText}
-              onChange={(e) => setCodesText(e.target.value)}
-              placeholder="600519,000001"
-            />
+          <div className="qbt-section-title">
+            <span>因子组合选股</span>
+            <span className="qbt-muted">{factorPool.length}/10</span>
+          </div>
+
+          <div className="qbt-fc-layout">
+            <div className="qbt-fc-nav">
+              {FACTOR_L1.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className={"qbt-fc-l1" + (factorL1 === name ? " on" : "")}
+                  onClick={() => setFactorL1(name)}
+                >
+                  {name}
+                </button>
+              ))}
+              <div className="qbt-fc-l2">
+                {factorL2Opts.map((name) => (
+                  <button
+                    key={name}
+                    type="button"
+                    className={"qbt-chip" + (factorL2 === name ? " on" : "")}
+                    onClick={() => setFactorL2(name)}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="qbt-fc-browse">
+              <input
+                className="qbt-input qbt-fc-search"
+                value={factorQ}
+                onChange={(e) => setFactorQ(e.target.value)}
+                placeholder="搜索因子"
+              />
+              <div className="qbt-fc-cards">
+                {factors.length === 0 ? (
+                  <div className="qbt-empty">该分类暂无因子</div>
+                ) : (
+                  factors.map((f) => {
+                    const id = f.factorId;
+                    const on = factorPool.some((x) => x.factorId === id);
+                    const chg = Number(f.dayChangePct);
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        className={"qbt-fc-card" + (on ? " on" : "")}
+                        onClick={() => toggleFactor(f)}
+                        title={f.description || id}
+                      >
+                        <div className="qbt-fc-card-name">{f.name || id}</div>
+                        <div className="qbt-fc-card-meta">
+                          <span>{f.signalCount != null ? f.signalCount + "只" : "--"}</span>
+                          <span className={chg > 0 ? "up" : chg < 0 ? "down" : ""}>
+                            {fmtChangePct(f.dayChangePct)}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+
+            <div className="qbt-fc-pool-pane">
+              <div className="qbt-fc-pool-head">
+                <span>添加因子</span>
+                <div className="qbt-chip-row">
+                  <button
+                    type="button"
+                    className={"qbt-chip" + (combineMode === "INTERSECT" ? " on" : "")}
+                    onClick={() => setCombineMode("INTERSECT")}
+                  >
+                    交集
+                  </button>
+                  <button
+                    type="button"
+                    className={"qbt-chip" + (combineMode === "UNION" ? " on" : "")}
+                    onClick={() => setCombineMode("UNION")}
+                  >
+                    并集
+                  </button>
+                </div>
+              </div>
+              <div className="qbt-fc-pool-wrap">
+                <div className={"qbt-fc-and" + (combineMode === "INTERSECT" ? "" : " union")}>
+                  {combineMode === "INTERSECT" ? "且" : "或"}
+                </div>
+                <div className="qbt-fc-pool">
+                  {factorPool.length === 0 ? (
+                    <div className="qbt-muted">将左侧因子点选到此，最多 10 个</div>
+                  ) : (
+                    factorPool.map((f) => (
+                      <div key={f.factorId} className="qbt-fc-chip">
+                        <span className="qbt-fc-chip-name" title={f.factorId}>
+                          {f.name}
+                        </span>
+                        <span className="qbt-fc-chip-op">{opLabel(f)}</span>
+                        <button type="button" onClick={() => removeFactor(f.factorId)}>
+                          ×
+                        </button>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+              <div className="qbt-fc-actions">
+                <button
+                  type="button"
+                  className="qbt-btn"
+                  disabled={busy || !factorPool.length}
+                  onClick={previewCombo}
+                >
+                  预览选股
+                </button>
+              </div>
+              <div className="qbt-muted" style={{ marginTop: 8 }}>
+                {comboHint}
+              </div>
+              <div className="qbt-fc-preview">
+                <table className="qbt-table">
+                  <thead>
+                    <tr>
+                      <th>代码</th>
+                      <th>名称</th>
+                      <th>现价</th>
+                      <th>涨跌幅</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {!(comboPreview && comboPreview.preview && comboPreview.preview.length) ? (
+                      <tr>
+                        <td colSpan={4} className="qbt-muted">
+                          点选因子后预览
+                        </td>
+                      </tr>
+                    ) : (
+                      comboPreview.preview.slice(0, 60).map((r, i) => (
+                        <tr key={(r.secCode || "") + "-" + i}>
+                          <td>{r.secCode || ""}</td>
+                          <td>{r.secName || "—"}</td>
+                          <td>{r.lastPrice != null ? Number(r.lastPrice).toFixed(2) : "—"}</td>
+                          <td className={toneClass(r.changePct != null ? Number(r.changePct) / 100 : null)}>
+                            {fmtChangePct(r.changePct)}
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
 
         <div className="qbt-section">
-          <div className="qbt-section-title">参数</div>
+          <div className="qbt-section-title">回测</div>
           <div className="qbt-grid">
             <div className="qbt-field">
               <label className="qbt-label">回测周期</label>
@@ -1332,6 +1929,12 @@ html.dark .qbt-modal {
                 onChange={setBenchmarkCode}
               />
             </div>
+          </div>
+        </div>
+
+        <div className="qbt-section">
+          <div className="qbt-section-title">买入</div>
+          <div className="qbt-grid">
             <div className="qbt-field">
               <label className="qbt-label">买入排序</label>
               <QbtSelect
@@ -1513,12 +2116,6 @@ html.dark .qbt-modal {
           <button type="button" className="qbt-btn primary" disabled={busy} onClick={runBacktest}>
             {busy ? "回测中…" : "立即回测"}
           </button>
-          <button type="button" className="qbt-btn" disabled={busy} onClick={() => setShowSave(true)}>
-            保存
-          </button>
-          <button type="button" className="qbt-btn" disabled={busy} onClick={loadStrategies}>
-            刷新
-          </button>
         </div>
         {status ? <div className="qbt-status">{status}</div> : null}
         {error ? <div className="qbt-error">{error}</div> : null}
@@ -1600,9 +2197,9 @@ html.dark .qbt-modal {
                       <tr>
                         <th>#</th>
                         <th>代码</th>
-                        <th>方向</th>
-                        <th>时间</th>
-                        <th>价格</th>
+                        <th>名称</th>
+                        <th>买入时间</th>
+                        <th>卖出时间</th>
                         <th>数量</th>
                         <th>收益</th>
                       </tr>
@@ -1612,9 +2209,9 @@ html.dark .qbt-modal {
                         <tr key={i}>
                           <td>{t.index != null ? t.index : i + 1}</td>
                           <td>{t.code || t.secCode || "--"}</td>
-                          <td>{t.side || t.type || "--"}</td>
-                          <td>{t.date || t.time || "--"}</td>
-                          <td>{num(t.price)}</td>
+                          <td>{tradeName(t)}</td>
+                          <td>{t.buyTime && String(t.buyTime).trim() ? t.buyTime : "--"}</td>
+                          <td>{t.sellTime && String(t.sellTime).trim() ? t.sellTime : "--"}</td>
                           <td>{t.shares != null ? t.shares : "--"}</td>
                           <td className={toneClass(t.returnPct)}>{t.returnPct == null ? "--" : pct(t.returnPct)}</td>
                         </tr>
