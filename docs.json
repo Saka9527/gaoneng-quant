@@ -290,14 +290,18 @@
                 ]
               },
               {
-                "group": "盘中模拟",
+                "group": "策略运行",
                 "expanded": false,
                 "openapi": "api/external.openapi.json",
                 "pages": [
-                  "GET /api/gnquant/paper",
-                  "POST /api/gnquant/paper/strategies/{strategyId}/start",
-                  "POST /api/gnquant/paper/strategies/{strategyId}/stop",
-                  "GET /api/gnquant/paper/strategies/{strategyId}"
+                  "GET /api/gnquant/strategy-run/quant",
+                  "POST /api/gnquant/strategy-run/quant/strategies/{strategyId}/start",
+                  "POST /api/gnquant/strategy-run/quant/strategies/{strategyId}/stop",
+                  "GET /api/gnquant/strategy-run/quant/strategies/{strategyId}",
+                  "GET /api/gnquant/strategy-run/cycle",
+                  "POST /api/gnquant/strategy-run/cycle/strategies/{strategyId}/start",
+                  "POST /api/gnquant/strategy-run/cycle/strategies/{strategyId}/stop",
+                  "GET /api/gnquant/strategy-run/cycle/strategies/{strategyId}"
                 ]
               }
             ]
@@ -334,11 +338,11 @@
                 ]
               },
               {
-                "group": "盘中模拟行情",
+                "group": "策略运行行情",
                 "expanded": false,
                 "openapi": "api/internal.openapi.json",
                 "pages": [
-                  "POST /api/internal/paper/quotes"
+                  "POST /api/internal/strategy-run/quotes"
                 ]
               },
               {

@@ -29,9 +29,9 @@ description: "量化策略热门股、领涨股、热门排行、榜单、回测
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | POST | `/quant/strategies` | 保存量化策略。请求体为 `name`、`description`、`publicFlag`、`shareFlag`、`config`，选股条件为 `calcType`、`gltFactorGroupItemList`、`start` |
-| GET | `/quant/strategies?ids=` | 按策略编号读取量化策略 |
+| GET | `/quant/strategies?ids=` | 按策略编号读取量化策略。保存了因子分组时返回 `stockSet`，较早记录返回 `factorCombo` |
 | GET | `/quant/plaza` | 策略广场中的量化策略 |
-| GET | `/quant/strategies/{id}` | 量化策略详情 |
+| GET | `/quant/strategies/{id}` | 量化策略详情。保存了因子分组时返回 `stockSet`，较早记录返回 `factorCombo` |
 | PUT | `/quant/strategies/{id}` | 更新量化策略。选股条件同样使用 `calcType`、`gltFactorGroupItemList`、`start` |
 | POST | `/quant/strategies/{id}/public?enabled=` | 公开或撤销公开量化策略 |
 | POST | `/quant/strategies/{id}/share?enabled=` | 分享或撤销分享量化策略 |

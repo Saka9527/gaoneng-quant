@@ -1,0 +1,11 @@
+---
+title: "策略运行内部行情"
+sidebarTitle: "策略运行行情"
+description: "外部产品接口不接收行情写入。"
+---
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/api/internal/strategy-run/quotes` | 向默认行情板推送最新价快照。请求体为行情列表 |
+
+会话的启动、停止和查询由 [策略运行外部接口](/api/external/strategy-run) 提供。行情快照保存在进程内存中。

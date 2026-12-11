@@ -18,7 +18,7 @@ description: "周期策略热门股、领涨股、热门排行、回测记录、
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| POST | `/cycle/backtests` | 保存周期策略回测。请求体为 `name`、`config` |
+| POST | `/cycle/backtests` | 保存周期策略回测。请求体为 `name`、`config`，选股条件为 `calcType`、`gltFactorGroupItemList`、`start` |
 | GET | `/cycle/backtests?ids=` | 按回测编号读取周期策略回测列表 |
 | GET | `/cycle/backtests/{id}` | 周期策略回测详情 |
 | PUT | `/cycle/backtests/{id}` | 更新周期策略回测，覆盖原记录 |
@@ -28,7 +28,7 @@ description: "周期策略热门股、领涨股、热门排行、回测记录、
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| POST | `/cycle/strategies` | 保存周期策略。请求体为 `name`、`description`、`publicFlag`、`shareFlag`、`config` |
+| POST | `/cycle/strategies` | 保存周期策略。请求体为 `name`、`description`、`publicFlag`、`shareFlag`、`config`，选股条件写在 `config` 的 `calcType`、`gltFactorGroupItemList`、`start` |
 | GET | `/cycle/strategies?ids=` | 按策略编号读取周期策略 |
 | GET | `/cycle/plaza` | 策略广场中的周期策略 |
 | GET | `/cycle/strategies/{id}` | 周期策略详情 |

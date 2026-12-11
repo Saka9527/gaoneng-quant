@@ -1,0 +1,35 @@
+---
+title: "策略运行外部接口"
+sidebarTitle: "策略运行"
+description: "量化策略和周期策略分开运行。行情写入只放在内部接口。"
+---
+
+会话保存在进程内存中，不落业务表。量化策略和周期策略分开启动、停止和查询，返回结构也分开。
+
+## 量化策略
+
+基础路径：`/api/gnquant/strategy-run/quant`。
+
+启动时读取已保存量化策略的当前持仓和交易设置，之后按交易设置评估卖出。`strategyType` 为 `quant`。返回卖出信号、是否按指标卖出、持股周期、止损和止盈，持仓带待卖出原因，成交记录为卖出。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/` | 进行中的量化策略运行会话 |
+| POST | `/strategies/{strategyId}/start` | 按量化策略持仓与交易设置启动策略运行 |
+| POST | `/strategies/{strategyId}/stop` | 停止量化策略运行。`data` 返回 `strategyId`、`strategyType`、`stopped` 和 `running` |
+| GET | `/strategies/{strategyId}` | 量化策略运行持仓、待卖原因与已成交记录 |
+
+## 周期策略
+
+基础路径：`/api/gnquant/strategy-run/cycle`。
+
+启动时读取已保存周期策略的未平仓交易和持股周期。上一信号日的股票在开盘按每个持股周期买入，持有到期后在开盘卖出。周期策略运行不使用指标卖出、止损和止盈。`strategyType` 为 `cycle`。返回 `holdingPeriods` 和 `pendingBuyCount`，持仓带持股天数和买入日期，成交记录包含买入和卖出。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/` | 进行中的周期策略运行会话 |
+| POST | `/strategies/{strategyId}/start` | 按周期策略持仓与持股周期启动策略运行 |
+| POST | `/strategies/{strategyId}/stop` | 停止周期策略运行。`data` 返回 `strategyId`、`strategyType`、`stopped` 和 `running` |
+| GET | `/strategies/{strategyId}` | 周期策略运行持仓、待买入信号与已成交记录 |
+
+行情快照由 [内部策略运行接口](/api/internal/strategy-run) 写入。

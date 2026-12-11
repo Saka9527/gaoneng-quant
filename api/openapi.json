@@ -28,8 +28,8 @@
       "description": "产品内部刷新接口"
     },
     {
-      "name": "Internal Paper",
-      "description": "盘中模拟内部行情写入"
+      "name": "Internal Strategy Run",
+      "description": "策略运行内部行情写入"
     },
     {
       "name": "Internal Factor Combo",
@@ -48,8 +48,8 @@
       "description": "内部运维接口"
     },
     {
-      "name": "External Paper Trading",
-      "description": "盘中模拟：复用策略交易设置，按间隔评估卖出"
+      "name": "External Strategy Run",
+      "description": "策略运行：复用策略交易设置，按间隔评估卖出"
     }
   ],
   "paths": {
@@ -593,10 +593,10 @@
         }
       }
     },
-    "/api/internal/paper/quotes": {
+    "/api/internal/strategy-run/quotes": {
       "post": {
         "tags": [
-          "Internal Paper"
+          "Internal Strategy Run"
         ],
         "summary": "向默认行情板推送最新价快照",
         "operationId": "quotes",
@@ -851,68 +851,6 @@
           },
           "required": true
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/gnquant/paper/strategies/{strategyId}/stop": {
-      "post": {
-        "tags": [
-          "External Paper Trading"
-        ],
-        "summary": "停止盘中模拟",
-        "operationId": "stop",
-        "parameters": [
-          {
-            "name": "strategyId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/gnquant/paper/strategies/{strategyId}/start": {
-      "post": {
-        "tags": [
-          "External Paper Trading"
-        ],
-        "summary": "按策略持仓与交易设置启动盘中模拟",
-        "operationId": "start",
-        "parameters": [
-          {
-            "name": "strategyId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -1685,58 +1623,6 @@
         }
       }
     },
-    "/api/gnquant/paper": {
-      "get": {
-        "tags": [
-          "External Paper Trading"
-        ],
-        "summary": "进行中的盘中模拟会话",
-        "operationId": "list_1",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/gnquant/paper/strategies/{strategyId}": {
-      "get": {
-        "tags": [
-          "External Paper Trading"
-        ],
-        "summary": "盘中模拟持仓、待卖原因与已成交卖出",
-        "operationId": "status",
-        "parameters": [
-          {
-            "name": "strategyId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/gnquant/overview/quant-leading-stocks": {
       "get": {
         "tags": [
@@ -2279,6 +2165,242 @@
             }
           }
         }
+      }
+    },
+    "/api/gnquant/strategy-run/quant": {
+      "get": {
+        "tags": [
+          "External Strategy Run"
+        ],
+        "summary": "进行中的量化策略运行会话",
+        "operationId": "listQuantStrategyRun",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        },
+        "description": "进行中的量化策略运行会话"
+      }
+    },
+    "/api/gnquant/strategy-run/quant/strategies/{strategyId}/start": {
+      "post": {
+        "tags": [
+          "External Strategy Run"
+        ],
+        "summary": "按量化策略持仓与交易设置启动策略运行",
+        "operationId": "startQuantStrategyRun",
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        },
+        "description": "按量化策略持仓与交易设置启动策略运行"
+      }
+    },
+    "/api/gnquant/strategy-run/quant/strategies/{strategyId}/stop": {
+      "post": {
+        "tags": [
+          "External Strategy Run"
+        ],
+        "summary": "停止量化策略运行",
+        "operationId": "stopQuantStrategyRun",
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        },
+        "description": "停止量化策略运行"
+      }
+    },
+    "/api/gnquant/strategy-run/quant/strategies/{strategyId}": {
+      "get": {
+        "tags": [
+          "External Strategy Run"
+        ],
+        "summary": "量化策略运行持仓、待卖原因与已成交记录",
+        "operationId": "quantStrategyRunStatus",
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        },
+        "description": "量化策略运行持仓、待卖原因与已成交记录"
+      }
+    },
+    "/api/gnquant/strategy-run/cycle": {
+      "get": {
+        "tags": [
+          "External Strategy Run"
+        ],
+        "summary": "进行中的周期策略运行会话",
+        "operationId": "listCycleStrategyRun",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        },
+        "description": "进行中的周期策略运行会话"
+      }
+    },
+    "/api/gnquant/strategy-run/cycle/strategies/{strategyId}/start": {
+      "post": {
+        "tags": [
+          "External Strategy Run"
+        ],
+        "summary": "按周期策略持仓与持股周期启动策略运行",
+        "operationId": "startCycleStrategyRun",
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        },
+        "description": "按周期策略持仓与持股周期启动策略运行"
+      }
+    },
+    "/api/gnquant/strategy-run/cycle/strategies/{strategyId}/stop": {
+      "post": {
+        "tags": [
+          "External Strategy Run"
+        ],
+        "summary": "停止周期策略运行",
+        "operationId": "stopCycleStrategyRun",
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        },
+        "description": "停止周期策略运行"
+      }
+    },
+    "/api/gnquant/strategy-run/cycle/strategies/{strategyId}": {
+      "get": {
+        "tags": [
+          "External Strategy Run"
+        ],
+        "summary": "周期策略运行持仓、待买入信号与已成交记录",
+        "operationId": "cycleStrategyRunStatus",
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        },
+        "description": "周期策略运行持仓、待买入信号与已成交记录"
       }
     }
   },

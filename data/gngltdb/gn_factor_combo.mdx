@@ -10,9 +10,9 @@ description: "内部保存动态组合。外部接口：动态组合列表、详
 | `combo_id` | varchar(64) PK | 组合 ID |
 | `user_id` | varchar(64) | 用户标识。用户关系由其他项目维护 |
 | `name` | varchar(128) | 显示名 |
-| `config_json` | mediumtext | 因子组合 JSON（baseUniverseId / combineMode / factors） |
+| `config_json` | mediumtext | 因子分组选股 JSON（calcType / gltFactorGroupItemList / start）。较早记录仍可能是 baseUniverseId / combineMode / factors |
 | `created_at` | datetime(3) | 创建时间 |
 
 部署时建好的列：`public_flag`、`share_flag`（默认 1）、`description`、`signal_count`（默认 0）、`day_change_pct`、`ret_5d`、`ret_10d`。
 
-组合回测请求体可带 `factorCombo`，解析股票时优先使用。
+保存时写入因子分组选股条件。组合详情的 `config` 按保存内容返回。

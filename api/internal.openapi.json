@@ -21,8 +21,8 @@
       "x-group": "产品刷新"
     },
     {
-      "name": "Internal Paper",
-      "x-group": "盘中模拟行情"
+      "name": "Internal Strategy Run",
+      "x-group": "策略运行行情"
     },
     {
       "name": "Internal Factors",
@@ -143,26 +143,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -266,26 +440,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -413,26 +761,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -518,26 +1040,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -629,26 +1325,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -910,26 +1780,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -1191,26 +2235,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -1362,26 +2580,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -1533,26 +2925,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -1680,26 +3246,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -1892,26 +3632,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -2046,26 +3960,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -2163,26 +4251,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -2197,10 +4459,10 @@
         }
       }
     },
-    "/api/internal/paper/quotes": {
+    "/api/internal/strategy-run/quotes": {
       "post": {
         "tags": [
-          "Internal Paper"
+          "Internal Strategy Run"
         ],
         "summary": "向默认行情板推送最新价快照",
         "description": "向默认行情板推送最新价快照",
@@ -2269,41 +4531,215 @@
             }
           },
           "400": {
-            "description": "参数错误",
+            "description": "请求体为空时说明为「请提供行情快照」；当前行情源不接受手工推送时说明为「当前行情源不接受手工推送」",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "请提供行情快照"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
           }
         },
         "x-mint": {
-          "href": "/api-reference/internal-paper/publishQuotes",
+          "href": "/api-reference/internal-strategy-run/publishQuotes",
           "metadata": {
-            "title": "推送模拟行情",
-            "sidebarTitle": "推送模拟行情"
+            "title": "推送策略运行行情",
+            "sidebarTitle": "推送策略运行行情"
           }
         },
         "requestBody": {
@@ -2477,26 +4913,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -2652,26 +5262,200 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -2720,48 +5504,32 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "因子组合今日估选",
+                      "description": "最近信号日的成分股详情",
                       "properties": {
+                        "start": {
+                          "type": "integer",
+                          "description": "成分股详情起始下标"
+                        },
+                        "asOf": {
+                          "type": "string",
+                          "description": "最近一个有成分的信号日"
+                        },
                         "count": {
                           "type": "integer",
                           "description": "选出的股票数量"
                         },
-                        "asOf": {
-                          "type": "string",
-                          "description": "信号日期"
-                        },
-                        "combineMode": {
-                          "type": "string",
-                          "description": "组合方式"
-                        },
-                        "baseUniverseId": {
-                          "type": "string",
-                          "description": "基础股票池"
-                        },
-                        "factorCount": {
-                          "type": "integer",
-                          "description": "参与筛选的因子数量"
-                        },
-                        "codes": {
+                        "items": {
                           "type": "array",
-                          "description": "选出的证券代码",
-                          "items": {
-                            "type": "string",
-                            "description": "证券代码"
-                          }
-                        },
-                        "preview": {
-                          "type": "array",
-                          "description": "预览股票",
+                          "description": "成分股详情",
                           "items": {
                             "type": "object",
-                            "description": "一只预览股票",
+                            "description": "一只成分股",
                             "properties": {
-                              "secCode": {
+                              "code": {
                                 "type": "string",
                                 "description": "证券代码"
                               },
-                              "secName": {
+                              "name": {
                                 "type": "string",
                                 "description": "证券名称"
                               },
@@ -2776,13 +5544,13 @@
                             }
                           }
                         },
-                        "source": {
-                          "type": "string",
-                          "description": "结果来源"
-                        },
-                        "hint": {
-                          "type": "string",
-                          "description": "补充说明"
+                        "codes": {
+                          "type": "array",
+                          "description": "从 start 起的证券代码",
+                          "items": {
+                            "type": "string",
+                            "description": "证券代码"
+                          }
                         }
                       }
                     }
@@ -2793,24 +5561,20 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "count": 0,
+                      "start": 0,
                       "asOf": "",
-                      "combineMode": "",
-                      "baseUniverseId": "",
-                      "factorCount": 0,
-                      "codes": [
-                        ""
-                      ],
-                      "preview": [
+                      "count": 0,
+                      "items": [
                         {
-                          "secCode": "",
-                          "secName": "",
+                          "code": "",
+                          "name": "",
                           "lastPrice": 0,
                           "changePct": 0
                         }
                       ],
-                      "source": "",
-                      "hint": ""
+                      "codes": [
+                        ""
+                      ]
                     }
                   }
                 },
@@ -2820,55 +5584,225 @@
                     "msg": "查询成功"
                   },
                   "data": {
-                    "count": 0,
+                    "start": 0,
                     "asOf": "",
-                    "combineMode": "",
-                    "baseUniverseId": "",
-                    "factorCount": 0,
-                    "codes": [
-                      ""
-                    ],
-                    "preview": [
+                    "count": 0,
+                    "items": [
                       {
-                        "secCode": "",
-                        "secName": "",
+                        "code": "",
+                        "name": "",
                         "lastPrice": 0,
                         "changePct": 0
                       }
                     ],
-                    "source": "",
-                    "hint": ""
+                    "codes": [
+                      ""
+                    ]
                   }
                 }
               }
             }
           },
           "400": {
-            "description": "参数错误",
+            "description": "缺少因子分组时说明为「请提供因子组合」；未选择因子时说明为「请至少选择 1 个因子」",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "请提供因子组合"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -2940,29 +5874,49 @@
                         },
                         "config": {
                           "type": "object",
-                          "description": "组合配置",
+                          "description": "保存的因子分组选股条件",
                           "properties": {
-                            "combineMode": {
+                            "calcType": {
                               "type": "string",
-                              "description": "组合方式"
+                              "description": "组间计算方式。0 为交集，1 为并集"
                             },
-                            "factors": {
+                            "gltFactorGroupItemList": {
                               "type": "array",
-                              "description": "因子条件",
+                              "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
                               "items": {
                                 "type": "object",
-                                "description": "一个因子条件",
                                 "properties": {
-                                  "factorId": {
+                                  "calcType": {
                                     "type": "string",
-                                    "description": "因子编号"
+                                    "description": "组内计算方式。0 为交集，1 为并集"
                                   },
-                                  "op": {
-                                    "type": "string",
-                                    "description": "比较方式"
+                                  "gltFactorGroupDetailList": {
+                                    "type": "array",
+                                    "description": "分组内的因子",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "factorId": {
+                                          "description": "因子编号"
+                                        },
+                                        "factorName": {
+                                          "type": "string",
+                                          "description": "因子名称"
+                                        },
+                                        "isExclude": {
+                                          "type": "string",
+                                          "description": "1 表示排除该因子命中的股票，其余为纳入"
+                                        }
+                                      }
+                                    }
                                   }
                                 }
                               }
+                            },
+                            "start": {
+                              "type": "integer",
+                              "description": "成分股详情起始下标，缺省从 0 开始",
+                              "format": "int32"
                             }
                           }
                         }
@@ -2978,13 +5932,20 @@
                       "comboId": "",
                       "name": "",
                       "config": {
-                        "combineMode": "",
-                        "factors": [
+                        "calcType": "0",
+                        "gltFactorGroupItemList": [
                           {
-                            "factorId": "",
-                            "op": ""
+                            "calcType": "0",
+                            "gltFactorGroupDetailList": [
+                              {
+                                "factorId": "",
+                                "factorName": "",
+                                "isExclude": "0"
+                              }
+                            ]
                           }
-                        ]
+                        ],
+                        "start": 0
                       }
                     }
                   }
@@ -2998,13 +5959,20 @@
                     "comboId": "",
                     "name": "",
                     "config": {
-                      "combineMode": "",
-                      "factors": [
+                      "calcType": "0",
+                      "gltFactorGroupItemList": [
                         {
-                          "factorId": "",
-                          "op": ""
+                          "calcType": "0",
+                          "gltFactorGroupDetailList": [
+                            {
+                              "factorId": "",
+                              "factorName": "",
+                              "isExclude": "0"
+                            }
+                          ]
                         }
-                      ]
+                      ],
+                      "start": 0
                     }
                   }
                 }
@@ -3012,31 +5980,205 @@
             }
           },
           "400": {
-            "description": "参数错误",
+            "description": "筛选结果为空时说明为「因子组合筛选结果为空，请调整条件」；组合为空时说明为「因子组合不能为空」",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "因子组合筛选结果为空，请调整条件"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -3051,7 +6193,7 @@
         },
         "requestBody": {
           "required": true,
-          "description": "组合名称和配置",
+          "description": "组合名称和因子分组选股条件",
           "content": {
             "application/json": {
               "schema": {
@@ -3096,8 +6238,54 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "按日成分",
+                      "description": "成分股详情和按日成分",
                       "properties": {
+                        "start": {
+                          "type": "integer",
+                          "description": "成分股详情起始下标"
+                        },
+                        "asOf": {
+                          "type": "string",
+                          "description": "最近一个有成分的信号日"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "description": "选出的股票数量"
+                        },
+                        "items": {
+                          "type": "array",
+                          "description": "成分股详情",
+                          "items": {
+                            "type": "object",
+                            "description": "一只成分股",
+                            "properties": {
+                              "code": {
+                                "type": "string",
+                                "description": "证券代码"
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "证券名称"
+                              },
+                              "lastPrice": {
+                                "type": "number",
+                                "description": "最新价"
+                              },
+                              "changePct": {
+                                "type": "number",
+                                "description": "涨跌幅"
+                              }
+                            }
+                          }
+                        },
+                        "codes": {
+                          "type": "array",
+                          "description": "从 start 起的证券代码",
+                          "items": {
+                            "type": "string",
+                            "description": "证券代码"
+                          }
+                        },
                         "from": {
                           "type": "string",
                           "description": "开始日期"
@@ -3128,17 +6316,9 @@
                             }
                           }
                         },
-                        "codes": {
-                          "type": "array",
-                          "description": "区间内出现过的证券代码",
-                          "items": {
-                            "type": "string",
-                            "description": "证券代码"
-                          }
-                        },
                         "source": {
                           "type": "string",
-                          "description": "结果来源"
+                          "description": "结果来源，factor-service"
                         }
                       }
                     }
@@ -3149,6 +6329,20 @@
                       "msg": "查询成功"
                     },
                     "data": {
+                      "start": 0,
+                      "asOf": "",
+                      "count": 0,
+                      "items": [
+                        {
+                          "code": "",
+                          "name": "",
+                          "lastPrice": 0,
+                          "changePct": 0
+                        }
+                      ],
+                      "codes": [
+                        ""
+                      ],
                       "from": "",
                       "to": "",
                       "days": [
@@ -3159,10 +6353,7 @@
                           ]
                         }
                       ],
-                      "codes": [
-                        ""
-                      ],
-                      "source": ""
+                      "source": "factor-service"
                     }
                   }
                 },
@@ -3172,6 +6363,20 @@
                     "msg": "查询成功"
                   },
                   "data": {
+                    "start": 0,
+                    "asOf": "",
+                    "count": 0,
+                    "items": [
+                      {
+                        "code": "",
+                        "name": "",
+                        "lastPrice": 0,
+                        "changePct": 0
+                      }
+                    ],
+                    "codes": [
+                      ""
+                    ],
                     "from": "",
                     "to": "",
                     "days": [
@@ -3182,41 +6387,212 @@
                         ]
                       }
                     ],
-                    "codes": [
-                      ""
-                    ],
-                    "source": ""
+                    "source": "factor-service"
                   }
                 }
               }
             }
           },
           "400": {
-            "description": "参数错误",
+            "description": "缺少因子分组时说明为「请提供因子组合」；结束日期早于开始日期时说明为「to 不能早于 from」",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "请提供因子组合"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "404": {
-            "description": "接口不存在",
+            "description": "资源不存在",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "资源不存在"
+                  },
+                  "data": null
                 }
               }
             }
           },
           "500": {
-            "description": "未预期错误",
+            "description": "服务错误",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "未授权"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "数据冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 409,
+                    "msg": "数据冲突，本次写入未生效"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "请求内容过大",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 413,
+                    "msg": "请求内容过大"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "请求内容类型不支持",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 415,
+                    "msg": "请求内容类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 429,
+                    "msg": "请求过于频繁"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "服务暂时不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
                 }
               }
             }
@@ -3231,7 +6607,7 @@
         },
         "requestBody": {
           "required": true,
-          "description": "区间和因子组合",
+          "description": "区间和因子分组选股条件",
           "content": {
             "application/json": {
               "schema": {
@@ -3442,7 +6818,7 @@
       },
       "CycleTradeConfig": {
         "type": "object",
-        "description": "周期策略回测配置。须提供 factorCombo 或 dailySelections",
+        "description": "周期策略回测配置。须提供 calcType、gltFactorGroupItemList、start，或 factorCombo、dailySelections",
         "properties": {
           "startDate": {
             "type": "string",
@@ -3479,6 +6855,48 @@
             "items": {
               "$ref": "#/components/schemas/DailySelection"
             }
+          },
+          "calcType": {
+            "type": "string",
+            "description": "组间计算方式。0 为交集，1 为并集"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+            "items": {
+              "type": "object",
+              "properties": {
+                "calcType": {
+                  "type": "string",
+                  "description": "组内计算方式。0 为交集，1 为并集"
+                },
+                "gltFactorGroupDetailList": {
+                  "type": "array",
+                  "description": "分组内的因子",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "factorId": {
+                        "description": "因子编号"
+                      },
+                      "factorName": {
+                        "type": "string",
+                        "description": "因子名称"
+                      },
+                      "isExclude": {
+                        "type": "string",
+                        "description": "1 表示排除该因子命中的股票，其余为纳入"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "start": {
+            "type": "integer",
+            "description": "成分股详情起始下标，缺省从 0 开始",
+            "format": "int32"
           }
         }
       },
@@ -3550,6 +6968,48 @@
                 "$ref": "#/components/schemas/FactorCombo"
               }
             ]
+          },
+          "calcType": {
+            "type": "string",
+            "description": "组间计算方式。0 为交集，1 为并集"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+            "items": {
+              "type": "object",
+              "properties": {
+                "calcType": {
+                  "type": "string",
+                  "description": "组内计算方式。0 为交集，1 为并集"
+                },
+                "gltFactorGroupDetailList": {
+                  "type": "array",
+                  "description": "分组内的因子",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "factorId": {
+                        "description": "因子编号"
+                      },
+                      "factorName": {
+                        "type": "string",
+                        "description": "因子名称"
+                      },
+                      "isExclude": {
+                        "type": "string",
+                        "description": "1 表示排除该因子命中的股票，其余为纳入"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "start": {
+            "type": "integer",
+            "description": "成分股详情起始下标，缺省从 0 开始",
+            "format": "int32"
           }
         }
       },
@@ -3587,6 +7047,48 @@
                 "$ref": "#/components/schemas/FactorCombo"
               }
             ]
+          },
+          "calcType": {
+            "type": "string",
+            "description": "组间计算方式。0 为交集，1 为并集"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+            "items": {
+              "type": "object",
+              "properties": {
+                "calcType": {
+                  "type": "string",
+                  "description": "组内计算方式。0 为交集，1 为并集"
+                },
+                "gltFactorGroupDetailList": {
+                  "type": "array",
+                  "description": "分组内的因子",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "factorId": {
+                        "description": "因子编号"
+                      },
+                      "factorName": {
+                        "type": "string",
+                        "description": "因子名称"
+                      },
+                      "isExclude": {
+                        "type": "string",
+                        "description": "1 表示排除该因子命中的股票，其余为纳入"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "start": {
+            "type": "integer",
+            "description": "成分股详情起始下标，缺省从 0 开始",
+            "format": "int32"
           }
         }
       },
@@ -3866,7 +7368,7 @@
             "properties": {
               "code": {
                 "type": "integer",
-                "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                "description": "业务状态码。成功为 0；参数错误 400，未授权 401，资源不存在 404，方法不支持 405，响应类型不支持 406，数据冲突 409，内容过大 413，内容类型不支持 415，限流 429，服务暂时不可用 503，超时 504，未预期错误 500，其他失败 1",
                 "format": "int32"
               },
               "msg": {
@@ -3898,7 +7400,7 @@
             "properties": {
               "code": {
                 "type": "integer",
-                "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                "description": "业务状态码。成功为 0；参数错误 400，未授权 401，资源不存在 404，方法不支持 405，响应类型不支持 406，数据冲突 409，内容过大 413，内容类型不支持 415，限流 429，服务暂时不可用 503，超时 504，未预期错误 500，其他失败 1",
                 "format": "int32"
               },
               "msg": {
