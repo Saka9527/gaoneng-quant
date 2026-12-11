@@ -13,11 +13,19 @@ function isLegacyTunnel(url) {
   return /cpolar\./i.test(String(url || ""));
 }
 
+function isPreviousServerBase(url) {
+  return /^https?:\/\/118\.196\.8\.10:8863$/i.test(normalizeApiBase(url));
+}
+
 function readStoredApiBase() {
   try {
     const saved = localStorage.getItem(API_BASE_KEY);
-    if (saved && !isLegacyTunnel(saved)) return normalizeApiBase(saved);
-    if (saved && isLegacyTunnel(saved)) localStorage.removeItem(API_BASE_KEY);
+    if (saved && !isLegacyTunnel(saved) && !isPreviousServerBase(saved)) {
+      return normalizeApiBase(saved);
+    }
+    if (saved && (isLegacyTunnel(saved) || isPreviousServerBase(saved))) {
+      localStorage.removeItem(API_BASE_KEY);
+    }
   } catch (e) {}
   return normalizeApiBase(DEFAULT_API_BASE);
 }
@@ -1250,7 +1258,7 @@ html.dark .aic-send {
               <input
                 className="aic-api-input"
                 value={apiDraft}
-                placeholder="http://118.196.8.10:8863"
+                placeholder="http://127.0.0.1:8863"
                 onChange={(e) => setApiDraft(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
