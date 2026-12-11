@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "http://118.196.8.10:8861",
-      "description": "线上"
+      "url": "http://127.0.0.1:8861",
+      "description": "本地"
     }
   ],
   "tags": [

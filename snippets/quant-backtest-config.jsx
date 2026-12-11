@@ -1,8 +1,7 @@
 // Local Mintlify (localhost / 127.0.0.1) → always direct local backtest.
-// Published docs (*.mintlify.site / *.mintlify.app) → online server.
+// Published docs (*.mintlify.site / *.mintlify.app) → cpolar tunnel.
 export const QUANT_API_BASE_LOCAL = "http://127.0.0.1:8861";
-export const QUANT_API_BASE_ONLINE = "http://118.196.8.10:8861";
-export const QUANT_API_BASE_CPOLAR = QUANT_API_BASE_ONLINE;
+export const QUANT_API_BASE_CPOLAR = "https://442ea055.r7.cpolar.top";
 
 export function isLocalDocsHost() {
   try {
@@ -27,10 +26,10 @@ export function isPublishedDocsHost() {
   }
 }
 
-/** Pick API by where the docs page is opened. Local preview never uses the online server. */
+/** Pick API by where the docs page is opened. Local preview never uses cpolar. */
 export function resolveQuantApiBase() {
   if (isLocalDocsHost()) return QUANT_API_BASE_LOCAL;
-  if (isPublishedDocsHost()) return QUANT_API_BASE_ONLINE;
+  if (isPublishedDocsHost()) return QUANT_API_BASE_CPOLAR;
   return QUANT_API_BASE_LOCAL;
 }
 
