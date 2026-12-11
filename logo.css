@@ -1,0 +1,37 @@
+/* Navbar brand: icon plus Quant wordmark, transparent background. */
+#navbar a[href="/"] img,
+#navbar img[alt],
+header a img[src*="/logo/"] {
+  height: 28px !important;
+  width: 28px !important;
+  max-width: 28px !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#navbar a[href="/"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: transparent !important;
+  text-decoration: none !important;
+}
+
+#navbar a[href="/"] > span,
+#navbar a[href="/"] > p {
+  display: none !important;
+}
+
+#navbar a[href="/"]::after {
+  content: "Quant";
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: #111827;
+}
+
+html.dark #navbar a[href="/"]::after {
+  color: #f4f4f5;
+}

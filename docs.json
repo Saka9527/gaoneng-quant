@@ -3,6 +3,12 @@
   "theme": "mint",
   "name": "GN Quant",
   "description": "高能量化回测、因子研究与数据字典。",
+  "logo": {
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png",
+    "href": "/"
+  },
+  "favicon": "/logo/favicon.png",
   "colors": {
     "primary": "#1B4D89",
     "light": "#3B82F6",
