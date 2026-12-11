@@ -1,5 +1,5 @@
 import {
-  QUANT_API_BASE_CPOLAR,
+  QUANT_API_BASE_ONLINE,
   QUANT_API_BASE_LOCAL,
   isLocalDocsHost,
   resolveQuantApiBase,
@@ -130,7 +130,7 @@ function readStoredApiBase() {
     const saved = normalizeApiBase(localStorage.getItem(API_BASE_KEY));
     if (!saved) return fallback;
     // 线上站点若误存了 localhost，浏览器也访问不到开发机。
-    if (/^(http:\/\/)?(127\.0\.0\.1|localhost)(:|\/|$)/i.test(saved)) {
+    if (/^(http:\/\/)?(127\.0\.0\.1|localhost)(:|\/|$)/i.test(saved) || /cpolar\./i.test(saved)) {
       localStorage.removeItem(API_BASE_KEY);
       return fallback;
     }
@@ -698,7 +698,7 @@ export function QuantBacktestWorkbench() {
       const msg = gateway404
         ? "Not Found @ " +
           url +
-          "（当前地址不是回测服务。localhost 请用 http://127.0.0.1:8861；线上站点才用 cpolar）"
+          "（当前地址不是回测服务。localhost 请用 http://127.0.0.1:8861；线上站点请用 http://118.196.8.10:8861）"
         : (json && ((json.result && json.result.msg) || json.message || json.error || json.msg)) ||
           "HTTP " + resp.status + " @ " + url;
       throw new Error(msg);
@@ -1713,7 +1713,7 @@ html.dark .qbt-modal {
                 <input
                   className="qbt-input"
                   value={apiDraft}
-                  placeholder={QUANT_API_BASE_CPOLAR}
+                  placeholder={QUANT_API_BASE_ONLINE}
                   onChange={(e) => setApiDraft(e.target.value)}
                 />
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -1730,9 +1730,9 @@ html.dark .qbt-modal {
                   <button
                     type="button"
                     className="qbt-btn"
-                    onClick={() => applyApiBase(QUANT_API_BASE_CPOLAR, true)}
+                    onClick={() => applyApiBase(QUANT_API_BASE_ONLINE, true)}
                   >
-                    cpolar
+                    线上
                   </button>
                 </div>
               </>
