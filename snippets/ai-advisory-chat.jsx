@@ -9,10 +9,15 @@ function normalizeApiBase(url) {
     .replace(/\/+$/, "");
 }
 
+function isLegacyTunnel(url) {
+  return /cpolar\./i.test(String(url || ""));
+}
+
 function readStoredApiBase() {
   try {
     const saved = localStorage.getItem(API_BASE_KEY);
-    if (saved) return normalizeApiBase(saved);
+    if (saved && !isLegacyTunnel(saved)) return normalizeApiBase(saved);
+    if (saved && isLegacyTunnel(saved)) localStorage.removeItem(API_BASE_KEY);
   } catch (e) {}
   return normalizeApiBase(DEFAULT_API_BASE);
 }
@@ -530,7 +535,7 @@ export const AiAdvisoryChat = () => {
                 text:
                   "服务暂不可用：" +
                   (e && e.message ? e.message : String(e)) +
-                  "。请确认 AI 服务与 cpolar 隧道已启动。",
+                  "。请确认 AI 服务已启动，且当前地址可以访问。",
                 streaming: false,
                 source: "error",
               })
@@ -1241,11 +1246,11 @@ html.dark .aic-send {
           </div>
           {showApiSettings ? (
             <div className="aic-api-box">
-              <div className="aic-api-label">AI API（cpolar 日更时可临时覆盖）</div>
+              <div className="aic-api-label">AI API 地址</div>
               <input
                 className="aic-api-input"
                 value={apiDraft}
-                placeholder="https://xxxx.r9.cpolar.cn"
+                placeholder="http://118.196.8.10:8863"
                 onChange={(e) => setApiDraft(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {

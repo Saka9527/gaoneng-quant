@@ -1,2 +1,2 @@
-// Updated by scripts/sync-cpolar-ai-url.ps1 when the free cpolar URL changes.
-export const AI_CHAT_API_BASE = "https://442ea055.r7.cpolar.top";
+// Online AI advisory API on the deployed server.
+export const AI_CHAT_API_BASE = "http://118.196.8.10:8863";
