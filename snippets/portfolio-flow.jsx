@@ -36,7 +36,7 @@ const { ReactFlow, Background, Handle, Position, MarkerType } = window.ReactFlow
 
 const steps = ["config", "run", "engine", "result", "screen", "trades"];
 const meta = {
-  config: { kicker: "1", title: "工作台配置", sub: "候选池 + 交易模型", body: "配置候选池和交易模型，然后提交同步回测。" },
+  config: { kicker: "1", title: "回测配置", sub: "候选池 + 交易模型", body: "配置候选池和交易模型，然后提交同步回测。" },
   run: { kicker: "2", title: "同步回测", sub: "", body: "在当前请求里跑完同步回测。" },
   engine: { kicker: "3", title: "组合撮合引擎", sub: "", body: "日频撮合。净值、成交和期末持仓留在进程内存，任务表只写摘要。" },
   result: { kicker: "4", title: "结果页", sub: "", body: "撮合完成后打开结果页。首屏展示指标和净值，成交表再按页从内存读取。" },

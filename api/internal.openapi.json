@@ -1,0 +1,3973 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "内部接口",
+    "description": "刷新、预热、板块同步和行情装载。路径以 /api/internal 开头。统一响应为 result.code、result.msg、data。成功时 result.code 为 0，result.msg 为查询成功。",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8861",
+      "description": "本地"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Internal Ops",
+      "x-group": "运维"
+    },
+    {
+      "name": "Internal Product",
+      "x-group": "产品刷新"
+    },
+    {
+      "name": "Internal Paper",
+      "x-group": "盘中模拟行情"
+    },
+    {
+      "name": "Internal Factors",
+      "x-group": "因子"
+    }
+  ],
+  "paths": {
+    "/api/internal/health": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "健康检查",
+        "description": "健康检查",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "健康检查结果",
+                      "properties": {
+                        "ok": {
+                          "type": "boolean",
+                          "description": "服务是否正常"
+                        },
+                        "service": {
+                          "type": "string",
+                          "description": "服务名称"
+                        },
+                        "mode": {
+                          "type": "string",
+                          "description": "运行模式"
+                        },
+                        "version": {
+                          "type": "string",
+                          "description": "接口版本"
+                        },
+                        "marketData": {
+                          "type": "string",
+                          "description": "行情数据来源"
+                        },
+                        "thsMode": {
+                          "type": "string",
+                          "description": "行情读取模式"
+                        },
+                        "thsEnabled": {
+                          "type": "boolean",
+                          "description": "行情源是否可用"
+                        },
+                        "appDbPersistence": {
+                          "type": "boolean",
+                          "description": "任务是否写入业务库"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "ok": true,
+                      "service": "",
+                      "mode": "",
+                      "version": "",
+                      "marketData": "",
+                      "thsMode": "",
+                      "thsEnabled": true,
+                      "appDbPersistence": true
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "ok": true,
+                    "service": "",
+                    "mode": "",
+                    "version": "",
+                    "marketData": "",
+                    "thsMode": "",
+                    "thsEnabled": true,
+                    "appDbPersistence": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/health",
+          "metadata": {
+            "title": "健康检查",
+            "sidebarTitle": "健康检查"
+          }
+        }
+      }
+    },
+    "/api/internal/ths/status": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "同花顺数据源状态",
+        "description": "同花顺数据源状态",
+        "operationId": "thsStatus",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "行情源状态",
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "行情源是否可用"
+                        },
+                        "readMode": {
+                          "type": "string",
+                          "description": "读取模式"
+                        },
+                        "writeDb": {
+                          "type": "string",
+                          "description": "写入的数据库"
+                        },
+                        "persistence": {
+                          "type": "boolean",
+                          "description": "任务是否落库"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "enabled": true,
+                      "readMode": "",
+                      "writeDb": "",
+                      "persistence": true
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "enabled": true,
+                    "readMode": "",
+                    "writeDb": "",
+                    "persistence": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/thsStatus",
+          "metadata": {
+            "title": "同花顺数据源状态",
+            "sidebarTitle": "同花顺数据源状态"
+          }
+        }
+      }
+    },
+    "/api/internal/cache/stats": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "行情缓存统计",
+        "description": "行情缓存统计",
+        "operationId": "cacheStats",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "行情缓存统计。缓存未启用时只有 enabled",
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "缓存是否启用，未启用时返回 false"
+                        },
+                        "hits": {
+                          "type": "integer",
+                          "description": "命中次数"
+                        },
+                        "misses": {
+                          "type": "integer",
+                          "description": "未命中次数"
+                        },
+                        "localEntries": {
+                          "type": "integer",
+                          "description": "本地缓存条数"
+                        },
+                        "localBytesEstimate": {
+                          "type": "integer",
+                          "description": "本地缓存占用估计，字节"
+                        },
+                        "redisConnected": {
+                          "type": "boolean",
+                          "description": "Redis 是否连通"
+                        },
+                        "redisWriteBytesAccum": {
+                          "type": "integer",
+                          "description": "累计写入 Redis 的字节数"
+                        },
+                        "ttlHours": {
+                          "type": "integer",
+                          "description": "缓存有效期，小时"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "enabled": true,
+                      "hits": 0,
+                      "misses": 0,
+                      "localEntries": 0,
+                      "localBytesEstimate": 0,
+                      "redisConnected": true,
+                      "redisWriteBytesAccum": 0,
+                      "ttlHours": 0
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "enabled": true,
+                    "hits": 0,
+                    "misses": 0,
+                    "localEntries": 0,
+                    "localBytesEstimate": 0,
+                    "redisConnected": true,
+                    "redisWriteBytesAccum": 0,
+                    "ttlHours": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/cacheStats",
+          "metadata": {
+            "title": "行情缓存统计",
+            "sidebarTitle": "行情缓存统计"
+          }
+        }
+      }
+    },
+    "/api/internal/portfolio/strategies/refresh": {
+      "post": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "刷新全部量化策略的收益、持仓、调仓和选股",
+        "description": "刷新全部量化策略的收益、持仓、调仓和选股",
+        "operationId": "refreshStrategies",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "策略刷新结果",
+                      "properties": {
+                        "refreshed": {
+                          "type": "integer",
+                          "description": "刷新的量化策略数量"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "refreshed": 0
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "refreshed": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/refreshStrategies",
+          "metadata": {
+            "title": "刷新量化策略",
+            "sidebarTitle": "刷新量化策略"
+          }
+        }
+      }
+    },
+    "/api/internal/portfolio/warm-hot": {
+      "post": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "预热组合回测热数据",
+        "description": "预热组合回测热数据",
+        "operationId": "warmHot",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "预热结果",
+                      "properties": {
+                        "ok": {
+                          "type": "boolean",
+                          "description": "是否完成"
+                        },
+                        "ms": {
+                          "type": "integer",
+                          "description": "预热耗时，毫秒"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "ok": true,
+                      "ms": 0
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "ok": true,
+                    "ms": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/warmHot",
+          "metadata": {
+            "title": "预热回测热数据",
+            "sidebarTitle": "预热回测热数据"
+          }
+        }
+      }
+    },
+    "/api/internal/portfolio/hot-path-stats": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "热路径命中率",
+        "description": "热路径命中率",
+        "operationId": "hotPathStats",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "热路径统计",
+                      "properties": {
+                        "runs": {
+                          "type": "integer",
+                          "description": "回测次数"
+                        },
+                        "warmRuns": {
+                          "type": "integer",
+                          "description": "热路径次数"
+                        },
+                        "coldRuns": {
+                          "type": "integer",
+                          "description": "冷路径次数"
+                        },
+                        "avgLoadMs": {
+                          "type": "number",
+                          "description": "平均加载耗时，毫秒"
+                        },
+                        "avgComputeMs": {
+                          "type": "number",
+                          "description": "平均计算耗时，毫秒"
+                        },
+                        "avgWarmComputeMs": {
+                          "type": "number",
+                          "description": "热路径平均计算耗时，毫秒"
+                        },
+                        "avgColdComputeMs": {
+                          "type": "number",
+                          "description": "冷路径平均计算耗时，毫秒"
+                        },
+                        "panel": {
+                          "type": "object",
+                          "description": "命中统计",
+                          "properties": {
+                            "hit": {
+                              "type": "integer",
+                              "description": "命中次数"
+                            },
+                            "miss": {
+                              "type": "integer",
+                              "description": "未命中次数"
+                            },
+                            "hitRate": {
+                              "type": "number",
+                              "description": "命中率"
+                            }
+                          }
+                        },
+                        "constituent": {
+                          "type": "object",
+                          "description": "命中统计",
+                          "properties": {
+                            "hit": {
+                              "type": "integer",
+                              "description": "命中次数"
+                            },
+                            "miss": {
+                              "type": "integer",
+                              "description": "未命中次数"
+                            },
+                            "hitRate": {
+                              "type": "number",
+                              "description": "命中率"
+                            }
+                          }
+                        },
+                        "avgConstituentMissMs": {
+                          "type": "number",
+                          "description": "成分未命中时的平均耗时，毫秒"
+                        },
+                        "factorLane": {
+                          "type": "object",
+                          "description": "命中统计",
+                          "properties": {
+                            "hit": {
+                              "type": "integer",
+                              "description": "命中次数"
+                            },
+                            "miss": {
+                              "type": "integer",
+                              "description": "未命中次数"
+                            },
+                            "hitRate": {
+                              "type": "number",
+                              "description": "命中率"
+                            }
+                          }
+                        },
+                        "avgLaneMissMs": {
+                          "type": "number",
+                          "description": "因子通道未命中时的平均耗时，毫秒"
+                        },
+                        "signal": {
+                          "type": "object",
+                          "description": "命中统计",
+                          "properties": {
+                            "hit": {
+                              "type": "integer",
+                              "description": "命中次数"
+                            },
+                            "miss": {
+                              "type": "integer",
+                              "description": "未命中次数"
+                            },
+                            "hitRate": {
+                              "type": "number",
+                              "description": "命中率"
+                            }
+                          }
+                        },
+                        "resultFingerprint": {
+                          "type": "object",
+                          "description": "结果指纹缓存",
+                          "properties": {
+                            "marketGeneration": {
+                              "type": "integer",
+                              "description": "行情代数"
+                            },
+                            "size": {
+                              "type": "integer",
+                              "description": "缓存条数"
+                            },
+                            "hit": {
+                              "type": "integer",
+                              "description": "命中次数"
+                            },
+                            "miss": {
+                              "type": "integer",
+                              "description": "未命中次数"
+                            },
+                            "hitRate": {
+                              "type": "number",
+                              "description": "命中率"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "runs": 0,
+                      "warmRuns": 0,
+                      "coldRuns": 0,
+                      "avgLoadMs": 0,
+                      "avgComputeMs": 0,
+                      "avgWarmComputeMs": 0,
+                      "avgColdComputeMs": 0,
+                      "panel": {
+                        "hit": 0,
+                        "miss": 0,
+                        "hitRate": 0
+                      },
+                      "constituent": {
+                        "hit": 0,
+                        "miss": 0,
+                        "hitRate": 0
+                      },
+                      "avgConstituentMissMs": 0,
+                      "factorLane": {
+                        "hit": 0,
+                        "miss": 0,
+                        "hitRate": 0
+                      },
+                      "avgLaneMissMs": 0
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "runs": 0,
+                    "warmRuns": 0,
+                    "coldRuns": 0,
+                    "avgLoadMs": 0,
+                    "avgComputeMs": 0,
+                    "avgWarmComputeMs": 0,
+                    "avgColdComputeMs": 0,
+                    "panel": {
+                      "hit": 0,
+                      "miss": 0,
+                      "hitRate": 0
+                    },
+                    "constituent": {
+                      "hit": 0,
+                      "miss": 0,
+                      "hitRate": 0
+                    },
+                    "avgConstituentMissMs": 0,
+                    "factorLane": {
+                      "hit": 0,
+                      "miss": 0,
+                      "hitRate": 0
+                    },
+                    "avgLaneMissMs": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/hotPathStats",
+          "metadata": {
+            "title": "热路径命中率",
+            "sidebarTitle": "热路径命中率"
+          }
+        }
+      }
+    },
+    "/api/internal/portfolio/hot-path-stats/reset": {
+      "post": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "清零热路径累计，并返回当前统计",
+        "description": "清零热路径累计，并返回当前统计",
+        "operationId": "resetHotPathStats",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "热路径统计",
+                      "properties": {
+                        "runs": {
+                          "type": "integer",
+                          "description": "回测次数"
+                        },
+                        "warmRuns": {
+                          "type": "integer",
+                          "description": "热路径次数"
+                        },
+                        "coldRuns": {
+                          "type": "integer",
+                          "description": "冷路径次数"
+                        },
+                        "avgLoadMs": {
+                          "type": "number",
+                          "description": "平均加载耗时，毫秒"
+                        },
+                        "avgComputeMs": {
+                          "type": "number",
+                          "description": "平均计算耗时，毫秒"
+                        },
+                        "avgWarmComputeMs": {
+                          "type": "number",
+                          "description": "热路径平均计算耗时，毫秒"
+                        },
+                        "avgColdComputeMs": {
+                          "type": "number",
+                          "description": "冷路径平均计算耗时，毫秒"
+                        },
+                        "panel": {
+                          "type": "object",
+                          "description": "命中统计",
+                          "properties": {
+                            "hit": {
+                              "type": "integer",
+                              "description": "命中次数"
+                            },
+                            "miss": {
+                              "type": "integer",
+                              "description": "未命中次数"
+                            },
+                            "hitRate": {
+                              "type": "number",
+                              "description": "命中率"
+                            }
+                          }
+                        },
+                        "constituent": {
+                          "type": "object",
+                          "description": "命中统计",
+                          "properties": {
+                            "hit": {
+                              "type": "integer",
+                              "description": "命中次数"
+                            },
+                            "miss": {
+                              "type": "integer",
+                              "description": "未命中次数"
+                            },
+                            "hitRate": {
+                              "type": "number",
+                              "description": "命中率"
+                            }
+                          }
+                        },
+                        "avgConstituentMissMs": {
+                          "type": "number",
+                          "description": "成分未命中时的平均耗时，毫秒"
+                        },
+                        "factorLane": {
+                          "type": "object",
+                          "description": "命中统计",
+                          "properties": {
+                            "hit": {
+                              "type": "integer",
+                              "description": "命中次数"
+                            },
+                            "miss": {
+                              "type": "integer",
+                              "description": "未命中次数"
+                            },
+                            "hitRate": {
+                              "type": "number",
+                              "description": "命中率"
+                            }
+                          }
+                        },
+                        "avgLaneMissMs": {
+                          "type": "number",
+                          "description": "因子通道未命中时的平均耗时，毫秒"
+                        },
+                        "signal": {
+                          "type": "object",
+                          "description": "命中统计",
+                          "properties": {
+                            "hit": {
+                              "type": "integer",
+                              "description": "命中次数"
+                            },
+                            "miss": {
+                              "type": "integer",
+                              "description": "未命中次数"
+                            },
+                            "hitRate": {
+                              "type": "number",
+                              "description": "命中率"
+                            }
+                          }
+                        },
+                        "resultFingerprint": {
+                          "type": "object",
+                          "description": "结果指纹缓存",
+                          "properties": {
+                            "marketGeneration": {
+                              "type": "integer",
+                              "description": "行情代数"
+                            },
+                            "size": {
+                              "type": "integer",
+                              "description": "缓存条数"
+                            },
+                            "hit": {
+                              "type": "integer",
+                              "description": "命中次数"
+                            },
+                            "miss": {
+                              "type": "integer",
+                              "description": "未命中次数"
+                            },
+                            "hitRate": {
+                              "type": "number",
+                              "description": "命中率"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "runs": 0,
+                      "warmRuns": 0,
+                      "coldRuns": 0,
+                      "avgLoadMs": 0,
+                      "avgComputeMs": 0,
+                      "avgWarmComputeMs": 0,
+                      "avgColdComputeMs": 0,
+                      "panel": {
+                        "hit": 0,
+                        "miss": 0,
+                        "hitRate": 0
+                      },
+                      "constituent": {
+                        "hit": 0,
+                        "miss": 0,
+                        "hitRate": 0
+                      },
+                      "avgConstituentMissMs": 0,
+                      "factorLane": {
+                        "hit": 0,
+                        "miss": 0,
+                        "hitRate": 0
+                      },
+                      "avgLaneMissMs": 0
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "runs": 0,
+                    "warmRuns": 0,
+                    "coldRuns": 0,
+                    "avgLoadMs": 0,
+                    "avgComputeMs": 0,
+                    "avgWarmComputeMs": 0,
+                    "avgColdComputeMs": 0,
+                    "panel": {
+                      "hit": 0,
+                      "miss": 0,
+                      "hitRate": 0
+                    },
+                    "constituent": {
+                      "hit": 0,
+                      "miss": 0,
+                      "hitRate": 0
+                    },
+                    "avgConstituentMissMs": 0,
+                    "factorLane": {
+                      "hit": 0,
+                      "miss": 0,
+                      "hitRate": 0
+                    },
+                    "avgLaneMissMs": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/resetHotPathStats",
+          "metadata": {
+            "title": "清零热路径统计",
+            "sidebarTitle": "清零热路径统计"
+          }
+        }
+      }
+    },
+    "/api/internal/portfolio/submit-limit-stats": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "回测提交限流快照",
+        "description": "回测提交限流快照",
+        "operationId": "submitLimitStats",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "回测提交限流快照",
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "限流未启用时为 false"
+                        },
+                        "qps": {
+                          "type": "number",
+                          "description": "每秒允许的提交次数"
+                        },
+                        "concurrency": {
+                          "type": "integer",
+                          "description": "同时运行的回测上限"
+                        },
+                        "queueCapacity": {
+                          "type": "integer",
+                          "description": "排队容量"
+                        },
+                        "admissionPermits": {
+                          "type": "integer",
+                          "description": "当前可用的准入名额"
+                        },
+                        "runnerPermits": {
+                          "type": "integer",
+                          "description": "当前可用的运行名额"
+                        },
+                        "active": {
+                          "type": "integer",
+                          "description": "正在处理的请求数"
+                        },
+                        "queued": {
+                          "type": "integer",
+                          "description": "排队中的请求数"
+                        },
+                        "running": {
+                          "type": "integer",
+                          "description": "正在运行的回测数"
+                        },
+                        "accepted": {
+                          "type": "integer",
+                          "description": "已接受的提交数"
+                        },
+                        "rejectedRateLimit": {
+                          "type": "integer",
+                          "description": "因频率限制被拒绝的次数"
+                        },
+                        "rejectedQueueFull": {
+                          "type": "integer",
+                          "description": "因队列已满被拒绝的次数"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "enabled": true,
+                      "qps": 0,
+                      "concurrency": 0,
+                      "queueCapacity": 0,
+                      "admissionPermits": 0,
+                      "runnerPermits": 0,
+                      "active": 0,
+                      "queued": 0,
+                      "running": 0,
+                      "accepted": 0,
+                      "rejectedRateLimit": 0,
+                      "rejectedQueueFull": 0
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "enabled": true,
+                    "qps": 0,
+                    "concurrency": 0,
+                    "queueCapacity": 0,
+                    "admissionPermits": 0,
+                    "runnerPermits": 0,
+                    "active": 0,
+                    "queued": 0,
+                    "running": 0,
+                    "accepted": 0,
+                    "rejectedRateLimit": 0,
+                    "rejectedQueueFull": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/submitLimitStats",
+          "metadata": {
+            "title": "提交限流快照",
+            "sidebarTitle": "提交限流快照"
+          }
+        }
+      }
+    },
+    "/api/internal/universe/market-panel": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "已预热面板状态",
+        "description": "已预热面板状态",
+        "operationId": "marketPanelStatus",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "已预热面板状态",
+                      "properties": {
+                        "panels": {
+                          "type": "integer",
+                          "description": "内存中的面板数量"
+                        },
+                        "items": {
+                          "type": "array",
+                          "description": "面板列表",
+                          "items": {
+                            "type": "object",
+                            "description": "一个已预热面板",
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "description": "面板键"
+                              },
+                              "universeId": {
+                                "type": "string",
+                                "description": "股票池编号"
+                              },
+                              "from": {
+                                "type": "string",
+                                "description": "开始日期"
+                              },
+                              "to": {
+                                "type": "string",
+                                "description": "结束日期"
+                              },
+                              "loaded": {
+                                "type": "integer",
+                                "description": "成功加载的股票数"
+                              },
+                              "failed": {
+                                "type": "integer",
+                                "description": "加载失败的股票数"
+                              },
+                              "loadMs": {
+                                "type": "integer",
+                                "description": "加载耗时，毫秒"
+                              },
+                              "closeBytes": {
+                                "type": "integer",
+                                "description": "收盘价占用估计，字节"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "panels": 0,
+                      "items": [
+                        {
+                          "key": "",
+                          "universeId": "",
+                          "from": "",
+                          "to": "",
+                          "loaded": 0,
+                          "failed": 0,
+                          "loadMs": 0,
+                          "closeBytes": 0
+                        }
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "panels": 0,
+                    "items": [
+                      {
+                        "key": "",
+                        "universeId": "",
+                        "from": "",
+                        "to": "",
+                        "loaded": 0,
+                        "failed": 0,
+                        "loadMs": 0,
+                        "closeBytes": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/marketPanelStatus",
+          "metadata": {
+            "title": "面板状态",
+            "sidebarTitle": "面板状态"
+          }
+        }
+      }
+    },
+    "/api/internal/universe/market-warmup": {
+      "post": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "预热全市场面板",
+        "description": "预热全市场面板",
+        "operationId": "marketWarmup",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "面板预热结果",
+                      "properties": {
+                        "universeId": {
+                          "type": "string",
+                          "description": "股票池编号"
+                        },
+                        "from": {
+                          "type": "string",
+                          "description": "开始日期"
+                        },
+                        "to": {
+                          "type": "string",
+                          "description": "结束日期"
+                        },
+                        "requested": {
+                          "type": "integer",
+                          "description": "请求加载的股票数"
+                        },
+                        "loaded": {
+                          "type": "integer",
+                          "description": "成功加载的股票数"
+                        },
+                        "failed": {
+                          "type": "integer",
+                          "description": "加载失败的股票数"
+                        },
+                        "loadMs": {
+                          "type": "integer",
+                          "description": "加载耗时，毫秒"
+                        },
+                        "closeBytes": {
+                          "type": "integer",
+                          "description": "收盘价占用估计，字节"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "universeId": "",
+                      "from": "",
+                      "to": "",
+                      "requested": 0,
+                      "loaded": 0,
+                      "failed": 0,
+                      "loadMs": 0,
+                      "closeBytes": 0
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "universeId": "",
+                    "from": "",
+                    "to": "",
+                    "requested": 0,
+                    "loaded": 0,
+                    "failed": 0,
+                    "loadMs": 0,
+                    "closeBytes": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/marketWarmup",
+          "metadata": {
+            "title": "预热全市场面板",
+            "sidebarTitle": "预热全市场面板"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "description": "面板预热请求",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketWarmupRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/universe/market-backtest": {
+      "post": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "面板向量回测，需先预热",
+        "description": "面板向量回测，需先预热",
+        "operationId": "marketBacktest",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "面板向量回测结果",
+                      "properties": {
+                        "universeId": {
+                          "type": "string",
+                          "description": "股票池编号"
+                        },
+                        "ran": {
+                          "type": "integer",
+                          "description": "实际计算的股票数"
+                        },
+                        "ok": {
+                          "type": "integer",
+                          "description": "计算成功的股票数"
+                        },
+                        "fail": {
+                          "type": "integer",
+                          "description": "计算失败的股票数"
+                        },
+                        "computeMs": {
+                          "type": "integer",
+                          "description": "计算耗时，毫秒"
+                        },
+                        "avgReturn": {
+                          "type": "number",
+                          "description": "平均收益"
+                        },
+                        "medianReturn": {
+                          "type": "number",
+                          "description": "收益中位数"
+                        },
+                        "top": {
+                          "type": "array",
+                          "description": "收益最高的结果",
+                          "items": {
+                            "type": "object",
+                            "description": "一只股票的回测结果",
+                            "properties": {
+                              "code": {
+                                "type": "string",
+                                "description": "证券代码"
+                              },
+                              "returnPct": {
+                                "type": "number",
+                                "description": "收益率"
+                              }
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "type": "array",
+                          "description": "收益最低的结果",
+                          "items": {
+                            "type": "object",
+                            "description": "一只股票的回测结果",
+                            "properties": {
+                              "code": {
+                                "type": "string",
+                                "description": "证券代码"
+                              },
+                              "returnPct": {
+                                "type": "number",
+                                "description": "收益率"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "universeId": "",
+                      "ran": 0,
+                      "ok": 0,
+                      "fail": 0,
+                      "computeMs": 0,
+                      "avgReturn": 0,
+                      "medianReturn": 0,
+                      "top": [
+                        {
+                          "code": "",
+                          "returnPct": 0
+                        }
+                      ],
+                      "bottom": [
+                        {
+                          "code": "",
+                          "returnPct": 0
+                        }
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "universeId": "",
+                    "ran": 0,
+                    "ok": 0,
+                    "fail": 0,
+                    "computeMs": 0,
+                    "avgReturn": 0,
+                    "medianReturn": 0,
+                    "top": [
+                      {
+                        "code": "",
+                        "returnPct": 0
+                      }
+                    ],
+                    "bottom": [
+                      {
+                        "code": "",
+                        "returnPct": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/marketBacktest",
+          "metadata": {
+            "title": "面板向量回测",
+            "sidebarTitle": "面板向量回测"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "description": "向量回测请求",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketBacktestRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/sectors/refresh": {
+      "post": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "从同花顺 stk_corp_ic 刷新板块行业成分到 gn_factor 和 gn_factor_signal",
+        "description": "从同花顺 stk_corp_ic 刷新板块行业成分到 gn_factor 和 gn_factor_signal",
+        "operationId": "refreshSectors",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "板块成分刷新结果",
+                      "properties": {
+                        "asOf": {
+                          "type": "string",
+                          "description": "成分日期"
+                        },
+                        "industries": {
+                          "type": "integer",
+                          "description": "写入的行业数量"
+                        },
+                        "signalRows": {
+                          "type": "integer",
+                          "description": "写入的信号行数"
+                        },
+                        "legacyAliased": {
+                          "type": "integer",
+                          "description": "兼容别名数量"
+                        },
+                        "samples": {
+                          "type": "array",
+                          "description": "样例行业",
+                          "items": {
+                            "type": "string",
+                            "description": "行业名称"
+                          }
+                        },
+                        "source": {
+                          "type": "string",
+                          "description": "成分来源"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "asOf": "",
+                      "industries": 0,
+                      "signalRows": 0,
+                      "legacyAliased": 0,
+                      "samples": [
+                        ""
+                      ],
+                      "source": ""
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "asOf": "",
+                    "industries": 0,
+                    "signalRows": 0,
+                    "legacyAliased": 0,
+                    "samples": [
+                      ""
+                    ],
+                    "source": ""
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-ops/refreshSectors",
+          "metadata": {
+            "title": "刷新板块成分",
+            "sidebarTitle": "刷新板块成分"
+          }
+        }
+      }
+    },
+    "/api/internal/product/refresh": {
+      "post": {
+        "tags": [
+          "Internal Product"
+        ],
+        "summary": "刷新动态组合、周期策略和量化策略快照",
+        "description": "刷新动态组合、周期策略和量化策略快照",
+        "operationId": "refreshProduct",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "产品快照刷新结果",
+                      "properties": {
+                        "combos": {
+                          "type": "integer",
+                          "description": "刷新的动态组合数量"
+                        },
+                        "cycles": {
+                          "type": "integer",
+                          "description": "刷新的周期策略数量"
+                        },
+                        "quant": {
+                          "type": "integer",
+                          "description": "刷新的量化策略数量"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "combos": 0,
+                      "cycles": 0,
+                      "quant": 0
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "combos": 0,
+                    "cycles": 0,
+                    "quant": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-product/refreshProduct",
+          "metadata": {
+            "title": "刷新产品快照",
+            "sidebarTitle": "刷新产品快照"
+          }
+        }
+      }
+    },
+    "/api/internal/paper/quotes": {
+      "post": {
+        "tags": [
+          "Internal Paper"
+        ],
+        "summary": "向默认行情板推送最新价快照",
+        "description": "向默认行情板推送最新价快照",
+        "operationId": "publishQuotes",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "行情推送结果",
+                      "properties": {
+                        "accepted": {
+                          "type": "integer",
+                          "description": "接收的行情条数"
+                        },
+                        "available": {
+                          "type": "boolean",
+                          "description": "行情板是否可用"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "accepted": 0,
+                      "available": true
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "accepted": 0,
+                    "available": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-paper/publishQuotes",
+          "metadata": {
+            "title": "推送模拟行情",
+            "sidebarTitle": "推送模拟行情"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "description": "行情快照列表",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/RealtimeQuote"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/product/factors": {
+      "get": {
+        "tags": [
+          "Internal Factors"
+        ],
+        "summary": "列出在线选股因子",
+        "description": "列出在线选股因子",
+        "operationId": "listFactors",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "因子目录",
+                      "properties": {
+                        "l1": {
+                          "type": "string",
+                          "description": "一级分类"
+                        },
+                        "l2": {
+                          "type": "string",
+                          "description": "二级分类"
+                        },
+                        "sort": {
+                          "type": "string",
+                          "description": "排序方式"
+                        },
+                        "count": {
+                          "type": "integer",
+                          "description": "返回的因子数量"
+                        },
+                        "items": {
+                          "type": "array",
+                          "description": "因子列表",
+                          "items": {
+                            "type": "object",
+                            "description": "一个因子",
+                            "properties": {
+                              "factorId": {
+                                "type": "string",
+                                "description": "因子编号"
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "因子名称"
+                              },
+                              "description": {
+                                "type": "string",
+                                "description": "因子说明"
+                              },
+                              "categoryL1": {
+                                "type": "string",
+                                "description": "一级分类"
+                              },
+                              "categoryL2": {
+                                "type": "string",
+                                "description": "二级分类"
+                              },
+                              "signalCount": {
+                                "type": "integer",
+                                "description": "今日信号数"
+                              },
+                              "dayChangePct": {
+                                "type": "number",
+                                "description": "日涨幅"
+                              },
+                              "hotRank": {
+                                "type": "integer",
+                                "description": "热门排名"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "l1": "",
+                      "l2": "",
+                      "sort": "",
+                      "count": 0,
+                      "items": [
+                        {
+                          "factorId": "",
+                          "name": "",
+                          "description": "",
+                          "categoryL1": "",
+                          "categoryL2": "",
+                          "signalCount": 0,
+                          "dayChangePct": 0,
+                          "hotRank": 0
+                        }
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "l1": "",
+                    "l2": "",
+                    "sort": "",
+                    "count": 0,
+                    "items": [
+                      {
+                        "factorId": "",
+                        "name": "",
+                        "description": "",
+                        "categoryL1": "",
+                        "categoryL2": "",
+                        "signalCount": 0,
+                        "dayChangePct": 0,
+                        "hotRank": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-factors/listFactors",
+          "metadata": {
+            "title": "因子目录",
+            "sidebarTitle": "因子目录"
+          }
+        },
+        "parameters": [
+          {
+            "name": "l1",
+            "in": "query",
+            "required": false,
+            "description": "一级分类：推荐、独家、板块。缺省按推荐处理",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "l2",
+            "in": "query",
+            "required": false,
+            "description": "二级分类。推荐且未传时默认为热门因子",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "排序，默认 change",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "按因子编号、名称和说明过滤",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/internal/product/factors/categories": {
+      "get": {
+        "tags": [
+          "Internal Factors"
+        ],
+        "summary": "因子分类，含一级和二级分类",
+        "description": "因子分类，含一级和二级分类",
+        "operationId": "factorCategories",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "因子分类",
+                      "properties": {
+                        "categories": {
+                          "type": "array",
+                          "description": "分类树",
+                          "items": {
+                            "type": "object",
+                            "description": "一个一级分类",
+                            "properties": {
+                              "l1": {
+                                "type": "string",
+                                "description": "一级分类名称"
+                              },
+                              "l2": {
+                                "type": "array",
+                                "description": "二级分类",
+                                "items": {
+                                  "type": "string",
+                                  "description": "二级分类名称"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "categories": [
+                        {
+                          "l1": "",
+                          "l2": [
+                            ""
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "categories": [
+                      {
+                        "l1": "",
+                        "l2": [
+                          ""
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-factors/factorCategories",
+          "metadata": {
+            "title": "因子分类",
+            "sidebarTitle": "因子分类"
+          }
+        }
+      }
+    },
+    "/api/internal/product/factor-combo/preview": {
+      "post": {
+        "tags": [
+          "Internal Factors"
+        ],
+        "summary": "预览因子组合今日估选，经选股服务计算",
+        "description": "预览因子组合今日估选，经选股服务计算",
+        "operationId": "previewFactorCombo",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "因子组合今日估选",
+                      "properties": {
+                        "count": {
+                          "type": "integer",
+                          "description": "选出的股票数量"
+                        },
+                        "asOf": {
+                          "type": "string",
+                          "description": "信号日期"
+                        },
+                        "combineMode": {
+                          "type": "string",
+                          "description": "组合方式"
+                        },
+                        "baseUniverseId": {
+                          "type": "string",
+                          "description": "基础股票池"
+                        },
+                        "factorCount": {
+                          "type": "integer",
+                          "description": "参与筛选的因子数量"
+                        },
+                        "codes": {
+                          "type": "array",
+                          "description": "选出的证券代码",
+                          "items": {
+                            "type": "string",
+                            "description": "证券代码"
+                          }
+                        },
+                        "preview": {
+                          "type": "array",
+                          "description": "预览股票",
+                          "items": {
+                            "type": "object",
+                            "description": "一只预览股票",
+                            "properties": {
+                              "secCode": {
+                                "type": "string",
+                                "description": "证券代码"
+                              },
+                              "secName": {
+                                "type": "string",
+                                "description": "证券名称"
+                              },
+                              "lastPrice": {
+                                "type": "number",
+                                "description": "最新价"
+                              },
+                              "changePct": {
+                                "type": "number",
+                                "description": "涨跌幅"
+                              }
+                            }
+                          }
+                        },
+                        "source": {
+                          "type": "string",
+                          "description": "结果来源"
+                        },
+                        "hint": {
+                          "type": "string",
+                          "description": "补充说明"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "count": 0,
+                      "asOf": "",
+                      "combineMode": "",
+                      "baseUniverseId": "",
+                      "factorCount": 0,
+                      "codes": [
+                        ""
+                      ],
+                      "preview": [
+                        {
+                          "secCode": "",
+                          "secName": "",
+                          "lastPrice": 0,
+                          "changePct": 0
+                        }
+                      ],
+                      "source": "",
+                      "hint": ""
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "count": 0,
+                    "asOf": "",
+                    "combineMode": "",
+                    "baseUniverseId": "",
+                    "factorCount": 0,
+                    "codes": [
+                      ""
+                    ],
+                    "preview": [
+                      {
+                        "secCode": "",
+                        "secName": "",
+                        "lastPrice": 0,
+                        "changePct": 0
+                      }
+                    ],
+                    "source": "",
+                    "hint": ""
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-factors/previewFactorCombo",
+          "metadata": {
+            "title": "预览因子组合",
+            "sidebarTitle": "预览因子组合"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "description": "多因子组合选股条件",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockSet"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/product/factor-combo/save": {
+      "post": {
+        "tags": [
+          "Internal Factors"
+        ],
+        "summary": "保存动态因子组合。保存前预览，筛选结果数量必须大于 0",
+        "description": "保存动态因子组合。保存前预览，筛选结果数量必须大于 0",
+        "operationId": "saveFactorCombo",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "已保存的动态组合",
+                      "properties": {
+                        "comboId": {
+                          "type": "string",
+                          "description": "组合编号"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "组合名称"
+                        },
+                        "config": {
+                          "type": "object",
+                          "description": "组合配置",
+                          "properties": {
+                            "combineMode": {
+                              "type": "string",
+                              "description": "组合方式"
+                            },
+                            "factors": {
+                              "type": "array",
+                              "description": "因子条件",
+                              "items": {
+                                "type": "object",
+                                "description": "一个因子条件",
+                                "properties": {
+                                  "factorId": {
+                                    "type": "string",
+                                    "description": "因子编号"
+                                  },
+                                  "op": {
+                                    "type": "string",
+                                    "description": "比较方式"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "comboId": "",
+                      "name": "",
+                      "config": {
+                        "combineMode": "",
+                        "factors": [
+                          {
+                            "factorId": "",
+                            "op": ""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "comboId": "",
+                    "name": "",
+                    "config": {
+                      "combineMode": "",
+                      "factors": [
+                        {
+                          "factorId": "",
+                          "op": ""
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-factors/saveFactorCombo",
+          "metadata": {
+            "title": "保存因子组合",
+            "sidebarTitle": "保存因子组合"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "description": "组合名称和配置",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FactorComboSaveBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/product/factor-combo/constituents": {
+      "post": {
+        "tags": [
+          "Internal Factors"
+        ],
+        "summary": "按日取因子组合成分，供回测 dailySelections 使用",
+        "description": "按日取因子组合成分，供回测 dailySelections 使用",
+        "operationId": "factorConstituents",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "按日成分",
+                      "properties": {
+                        "from": {
+                          "type": "string",
+                          "description": "开始日期"
+                        },
+                        "to": {
+                          "type": "string",
+                          "description": "结束日期"
+                        },
+                        "days": {
+                          "type": "array",
+                          "description": "每日选股",
+                          "items": {
+                            "type": "object",
+                            "description": "一天的选股",
+                            "properties": {
+                              "date": {
+                                "type": "string",
+                                "description": "信号日期"
+                              },
+                              "codes": {
+                                "type": "array",
+                                "description": "当日成分股",
+                                "items": {
+                                  "type": "string",
+                                  "description": "证券代码"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "codes": {
+                          "type": "array",
+                          "description": "区间内出现过的证券代码",
+                          "items": {
+                            "type": "string",
+                            "description": "证券代码"
+                          }
+                        },
+                        "source": {
+                          "type": "string",
+                          "description": "结果来源"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "from": "",
+                      "to": "",
+                      "days": [
+                        {
+                          "date": "",
+                          "codes": [
+                            ""
+                          ]
+                        }
+                      ],
+                      "codes": [
+                        ""
+                      ],
+                      "source": ""
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "from": "",
+                    "to": "",
+                    "days": [
+                      {
+                        "date": "",
+                        "codes": [
+                          ""
+                        ]
+                      }
+                    ],
+                    "codes": [
+                      ""
+                    ],
+                    "source": ""
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "接口不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-factors/factorConstituents",
+          "metadata": {
+            "title": "按日取组合成分",
+            "sidebarTitle": "按日取组合成分"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "description": "区间和因子组合",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConstituentsBody"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "FactorCondition": {
+        "type": "object",
+        "required": [
+          "factorId"
+        ],
+        "properties": {
+          "factorId": {
+            "type": "string",
+            "description": "因子编号"
+          },
+          "op": {
+            "type": "string",
+            "description": "HIT、LT、GT、BETWEEN 或 PERCENTILE。缺省为 HIT"
+          },
+          "field": {
+            "type": "string",
+            "description": "取值字段。HIT 以外的算子使用，缺省为 change_pct"
+          },
+          "min": {
+            "type": "number",
+            "description": "下限",
+            "format": "double"
+          },
+          "max": {
+            "type": "number",
+            "description": "上限",
+            "format": "double"
+          },
+          "percentileLow": {
+            "type": "number",
+            "description": "分位下限",
+            "format": "double"
+          },
+          "percentileHigh": {
+            "type": "number",
+            "description": "分位上限",
+            "format": "double"
+          }
+        }
+      },
+      "FactorCombo": {
+        "type": "object",
+        "properties": {
+          "baseUniverseId": {
+            "type": "string",
+            "description": "股票池。缺省为 all_a"
+          },
+          "combineMode": {
+            "type": "string",
+            "description": "INTERSECT 为交集，UNION 为并集。缺省为 INTERSECT"
+          },
+          "factors": {
+            "type": "array",
+            "maxItems": 10,
+            "description": "因子条件，最多 10 条",
+            "items": {
+              "$ref": "#/components/schemas/FactorCondition"
+            }
+          }
+        }
+      },
+      "DailySelection": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "信号日，YYYY-MM-DD"
+          },
+          "codes": {
+            "type": "array",
+            "description": "当日证券代码",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PortfolioTradeConfig": {
+        "type": "object",
+        "description": "交易配置",
+        "properties": {
+          "lookbackYears": {
+            "type": "integer",
+            "description": "回看年数",
+            "format": "int32"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "开始日期"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "结束日期"
+          },
+          "benchmarkCode": {
+            "type": "string",
+            "description": "对比指数代码"
+          },
+          "buyDate": {
+            "type": "string",
+            "description": "指定买入日 YYYY-MM-DD。空表示不限制日期；非交易日顺延到之后第一个交易日"
+          },
+          "buyTime": {
+            "type": "string",
+            "description": "指定买入钟点 HH:mm。非空时取该分钟 K 收盘价成交；空则开盘价"
+          },
+          "buyPriority": {
+            "type": "string",
+            "description": "买入排序"
+          },
+          "buySignal": {
+            "type": "string",
+            "description": "买入信号"
+          },
+          "sellOnIndicator": {
+            "type": "boolean",
+            "description": "是否按指标卖出"
+          },
+          "sellSignal": {
+            "type": "string",
+            "description": "卖出信号"
+          },
+          "holdingPeriodDays": {
+            "type": "integer",
+            "description": "持股天数",
+            "format": "int32"
+          },
+          "initialCash": {
+            "type": "number",
+            "description": "初始资金",
+            "format": "double"
+          },
+          "feeRate": {
+            "type": "number",
+            "description": "佣金率",
+            "format": "double"
+          },
+          "slippage": {
+            "type": "number",
+            "description": "滑点",
+            "format": "double"
+          },
+          "positionMode": {
+            "type": "string",
+            "description": "仓位模式"
+          },
+          "positionRatio": {
+            "type": "number",
+            "description": "仓位比例",
+            "format": "double"
+          },
+          "maxStockWeight": {
+            "type": "number",
+            "description": "单票权重上限",
+            "format": "double"
+          },
+          "maxHoldings": {
+            "type": "integer",
+            "description": "最大持仓数",
+            "format": "int32"
+          },
+          "maxDailyBuys": {
+            "type": "integer",
+            "description": "每日最多买入",
+            "format": "int32"
+          },
+          "dailySelections": {
+            "type": "array",
+            "description": "回测区间内按日选股结果",
+            "items": {
+              "$ref": "#/components/schemas/DailySelection"
+            }
+          },
+          "stopLoss": {
+            "type": "number",
+            "description": "止损：成本价收益率小于等于负该比例时卖出。0 关闭",
+            "format": "double"
+          },
+          "takeProfit": {
+            "type": "number",
+            "description": "止盈门槛：成本价收益率达到该比例后武装回落。0 关闭",
+            "format": "double"
+          },
+          "takeProfitTrail": {
+            "type": "number",
+            "description": "止盈回落：武装后相对持仓期最高收益回落该比例则卖出。0 表示触及门槛即卖",
+            "format": "double"
+          },
+          "peakTrail": {
+            "type": "number",
+            "description": "回落卖出：买入后即以持仓最高收益为基准回落该比例则卖出，无止盈门槛。0 关闭",
+            "format": "double"
+          }
+        }
+      },
+      "CycleTradeConfig": {
+        "type": "object",
+        "description": "周期策略回测配置。须提供 factorCombo 或 dailySelections",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "description": "开始日期"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "结束日期"
+          },
+          "lookbackYears": {
+            "type": "integer",
+            "description": "回看年数。缺省为 1",
+            "format": "int32"
+          },
+          "holdingPeriods": {
+            "type": "array",
+            "description": "持股周期，单位为交易日，最少 1，最多 99。最多同时 8 个",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "factorCombo": {
+            "description": "因子组合",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FactorCombo"
+              }
+            ]
+          },
+          "dailySelections": {
+            "type": "array",
+            "description": "按日选股结果",
+            "items": {
+              "$ref": "#/components/schemas/DailySelection"
+            }
+          }
+        }
+      },
+      "CycleSaveRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "config": {
+            "description": "周期配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CycleTradeConfig"
+              }
+            ]
+          }
+        }
+      },
+      "CycleStrategyRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "description": {
+            "type": "string",
+            "description": "描述"
+          },
+          "publicFlag": {
+            "type": "boolean",
+            "description": "是否公开"
+          },
+          "shareFlag": {
+            "type": "boolean",
+            "description": "是否分享到策略广场"
+          },
+          "config": {
+            "description": "周期配置",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CycleTradeConfig"
+              }
+            ]
+          }
+        }
+      },
+      "QuantSaveRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "名称"
+          },
+          "config": {
+            "description": "交易模型",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PortfolioTradeConfig"
+              }
+            ]
+          },
+          "factorCombo": {
+            "description": "因子组合",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FactorCombo"
+              }
+            ]
+          }
+        }
+      },
+      "QuantStrategyRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "策略名称，最多 10 字"
+          },
+          "description": {
+            "type": "string",
+            "description": "策略描述，最多 50 字"
+          },
+          "publicFlag": {
+            "type": "boolean",
+            "description": "是否公开"
+          },
+          "shareFlag": {
+            "type": "boolean",
+            "description": "是否分享到策略广场"
+          },
+          "config": {
+            "description": "交易模型",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PortfolioTradeConfig"
+              }
+            ]
+          },
+          "factorCombo": {
+            "description": "因子组合。刷新时按日拉取成分",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FactorCombo"
+              }
+            ]
+          }
+        }
+      },
+      "FactorComboSaveBody": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "组合名称"
+          },
+          "calcType": {
+            "type": "string",
+            "description": "组间计算方式。0 为交集，1 为并集"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+            "items": {
+              "type": "object",
+              "properties": {
+                "calcType": {
+                  "type": "string",
+                  "description": "组内计算方式。0 为交集，1 为并集"
+                },
+                "gltFactorGroupDetailList": {
+                  "type": "array",
+                  "description": "分组内的因子",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "factorId": {
+                        "description": "因子编号"
+                      },
+                      "factorName": {
+                        "type": "string",
+                        "description": "因子名称"
+                      },
+                      "isExclude": {
+                        "type": "string",
+                        "description": "1 表示排除该因子命中的股票，其余为纳入"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "start": {
+            "type": "integer",
+            "description": "成分股详情起始下标，缺省从 0 开始",
+            "format": "int32"
+          }
+        }
+      },
+      "ConstituentsBody": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "开始日期，缺省为一年前"
+          },
+          "to": {
+            "type": "string",
+            "description": "结束日期，缺省为今天"
+          },
+          "calcType": {
+            "type": "string",
+            "description": "组间计算方式。0 为交集，1 为并集"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+            "items": {
+              "type": "object",
+              "properties": {
+                "calcType": {
+                  "type": "string",
+                  "description": "组内计算方式。0 为交集，1 为并集"
+                },
+                "gltFactorGroupDetailList": {
+                  "type": "array",
+                  "description": "分组内的因子",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "factorId": {
+                        "description": "因子编号"
+                      },
+                      "factorName": {
+                        "type": "string",
+                        "description": "因子名称"
+                      },
+                      "isExclude": {
+                        "type": "string",
+                        "description": "1 表示排除该因子命中的股票，其余为纳入"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "start": {
+            "type": "integer",
+            "description": "成分股详情起始下标，缺省从 0 开始",
+            "format": "int32"
+          }
+        }
+      },
+      "MarketWarmupRequest": {
+        "type": "object",
+        "properties": {
+          "universeId": {
+            "type": "string",
+            "description": "股票池编号"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "仅调试截断",
+            "format": "int32"
+          },
+          "lookbackYears": {
+            "type": "integer",
+            "description": "回看年数",
+            "format": "int32"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "开始日期"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "结束日期"
+          },
+          "forwardAdjust": {
+            "type": "boolean",
+            "description": "是否前复权，默认开启"
+          }
+        }
+      },
+      "MarketBacktestRequest": {
+        "type": "object",
+        "properties": {
+          "universeId": {
+            "type": "string",
+            "description": "股票池编号，空则使用 all_a"
+          },
+          "shortMa": {
+            "type": "integer",
+            "description": "短均线天数",
+            "format": "int32"
+          },
+          "longMa": {
+            "type": "integer",
+            "description": "长均线天数",
+            "format": "int32"
+          },
+          "feeRate": {
+            "type": "number",
+            "description": "佣金率",
+            "format": "double"
+          },
+          "slippage": {
+            "type": "number",
+            "description": "滑点",
+            "format": "double"
+          },
+          "parallel": {
+            "type": "boolean",
+            "description": "是否并行"
+          },
+          "keepAll": {
+            "type": "boolean",
+            "description": "是否保留全部结果"
+          }
+        }
+      },
+      "RealtimeQuote": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "证券代码"
+          },
+          "lastPrice": {
+            "type": "number",
+            "description": "最新价，未复权",
+            "format": "double"
+          },
+          "open": {
+            "type": "number",
+            "description": "今日开盘，可空",
+            "format": "double"
+          },
+          "high": {
+            "type": "number",
+            "description": "今日迄今最高，可空",
+            "format": "double"
+          },
+          "low": {
+            "type": "number",
+            "description": "今日迄今最低，可空",
+            "format": "double"
+          },
+          "prevClose": {
+            "type": "number",
+            "description": "昨收，可空",
+            "format": "double"
+          },
+          "limitDown": {
+            "type": "number",
+            "description": "跌停价，可空。有值且最新价触及则暂不卖",
+            "format": "double"
+          },
+          "suspended": {
+            "type": "boolean",
+            "description": "停牌或不可交易"
+          },
+          "epochMs": {
+            "type": "integer",
+            "description": "快照时间",
+            "format": "int64"
+          }
+        }
+      },
+      "BacktestJobView": {
+        "type": "object",
+        "properties": {
+          "jobId": {
+            "type": "string",
+            "description": "任务 ID"
+          },
+          "status": {
+            "type": "string",
+            "description": "PENDING、RUNNING、SUCCESS 或 FAILED"
+          },
+          "clientRequestId": {
+            "type": "string",
+            "description": "客户端透传请求 ID"
+          },
+          "createdAt": {
+            "type": "integer",
+            "description": "创建时间",
+            "format": "int64"
+          },
+          "finishedAt": {
+            "type": "integer",
+            "description": "结束时间",
+            "format": "int64"
+          },
+          "error": {
+            "type": "string",
+            "description": "失败原因"
+          },
+          "result": {
+            "type": "object",
+            "description": "任务结果",
+            "additionalProperties": true
+          },
+          "stage": {
+            "type": "string",
+            "description": "LOADING、COMPUTING 或 DONE"
+          },
+          "progressPct": {
+            "type": "integer",
+            "description": "进度，0 到 100",
+            "format": "int32"
+          }
+        }
+      },
+      "ApiResponse": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "description": "业务结果",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                "format": "int32"
+              },
+              "msg": {
+                "type": "string",
+                "description": "说明。成功时为查询成功"
+              }
+            }
+          },
+          "data": {
+            "type": "object",
+            "description": "业务数据",
+            "additionalProperties": true
+          }
+        },
+        "example": {
+          "result": {
+            "code": 0,
+            "msg": "查询成功"
+          },
+          "data": {}
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "description": "业务结果",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                "format": "int32"
+              },
+              "msg": {
+                "type": "string",
+                "description": "说明。成功时为查询成功"
+              }
+            }
+          },
+          "data": {
+            "nullable": true,
+            "description": "失败时为空"
+          }
+        },
+        "example": {
+          "result": {
+            "code": 400,
+            "msg": "参数错误"
+          },
+          "data": null
+        }
+      },
+      "StockSet": {
+        "type": "object",
+        "description": "多因子组合选股条件",
+        "properties": {
+          "calcType": {
+            "type": "string",
+            "description": "组间计算方式。0 为交集，1 为并集"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+            "items": {
+              "type": "object",
+              "properties": {
+                "calcType": {
+                  "type": "string",
+                  "description": "组内计算方式。0 为交集，1 为并集"
+                },
+                "gltFactorGroupDetailList": {
+                  "type": "array",
+                  "description": "分组内的因子",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "factorId": {
+                        "description": "因子编号"
+                      },
+                      "factorName": {
+                        "type": "string",
+                        "description": "因子名称"
+                      },
+                      "isExclude": {
+                        "type": "string",
+                        "description": "1 表示排除该因子命中的股票，其余为纳入"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "start": {
+            "type": "integer",
+            "description": "成分股详情起始下标，缺省从 0 开始",
+            "format": "int32"
+          }
+        }
+      }
+    }
+  }
+}

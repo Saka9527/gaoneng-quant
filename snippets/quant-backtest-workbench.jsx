@@ -7,7 +7,7 @@ import {
 
 const API_BASE_KEY = "gn-quant-api-base-v4";
 // 字面量双保险：即使 config snippet 缓存未刷新，本地也绝不走 cpolar。
-const LOCAL_BACKTEST_URL = "http://127.0.0.1:8080";
+const LOCAL_BACKTEST_URL = "http://127.0.0.1:8861";
 
 const FALLBACK_BUY_PRIORITY = [
   { value: "CHANGE_DESC", label: "涨幅由大到小" },
@@ -677,10 +677,7 @@ export function QuantBacktestWorkbench() {
     const root = isLocalDocsHost() ? localFixed : apiBase;
     const url = root + path;
     const nextOpts = Object.assign({}, opts || {});
-    const headers = Object.assign(
-      { "X-User-Id": "demo_user" },
-      nextOpts.headers || {}
-    );
+    const headers = Object.assign({}, nextOpts.headers || {});
     nextOpts.headers = headers;
     let resp;
     try {
@@ -697,24 +694,24 @@ export function QuantBacktestWorkbench() {
     }
     if (!resp.ok) {
       const gateway404 =
-        resp.status === 404 && json && json.path && !json.success && json.error;
+        resp.status === 404 && json && json.path && !json.result && json.error;
       const msg = gateway404
         ? "Not Found @ " +
           url +
-          "（当前地址不是回测服务。localhost 请用 http://127.0.0.1:8080；线上站点才用 cpolar）"
-        : (json && (json.message || json.error || json.msg)) ||
+          "（当前地址不是回测服务。localhost 请用 http://127.0.0.1:8861；线上站点才用 cpolar）"
+        : (json && ((json.result && json.result.msg) || json.message || json.error || json.msg)) ||
           "HTTP " + resp.status + " @ " + url;
       throw new Error(msg);
     }
-    if (json && json.success === false) {
-      throw new Error((json.message || "请求失败") + " @ " + url);
+    if (json && json.result && json.result.code !== 0) {
+      throw new Error((json.result.msg || "请求失败") + " @ " + url);
     }
     return unwrap(json);
   }
 
   async function loadMeta() {
     try {
-      const meta = await api("/api/v1/portfolio/meta");
+      const meta = await api("/api/gnquant/portfolio/meta");
       if (!meta) return;
       const opts = meta.options || meta;
       setLookbackOpts(
@@ -806,15 +803,39 @@ export function QuantBacktestWorkbench() {
       setError(
         "加载 meta 失败：" +
           (e.message || e) +
-          "。请确认 D:\\project\\gn_quant\\gaoneng-quant-backtest 已在 8080 启动；当前 API：" +
+          "。请确认 D:\\project\\gn_quant\\gaoneng-quant-backtest 已在 8861 启动；当前 API：" +
           apiBase
       );
     }
   }
 
+  function rememberedStrategyIds() {
+    try {
+      const raw = localStorage.getItem("gn-quant-strategy-ids");
+      const ids = raw ? JSON.parse(raw) : [];
+      return Array.isArray(ids) ? ids.filter(Boolean).map(String) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function rememberStrategyId(id) {
+    if (!id) return;
+    const ids = rememberedStrategyIds().filter((item) => item !== String(id));
+    ids.unshift(String(id));
+    try {
+      localStorage.setItem("gn-quant-strategy-ids", JSON.stringify(ids.slice(0, 20)));
+    } catch (e) {}
+  }
+
   async function loadStrategies() {
     try {
-      const list = await api("/api/v1/portfolio/strategies");
+      const ids = rememberedStrategyIds();
+      if (!ids.length) {
+        setStrategies([]);
+        return;
+      }
+      const list = await api("/api/gnquant/quant/strategies?ids=" + ids.map(encodeURIComponent).join(","));
       setStrategies(Array.isArray(list) ? list : []);
     } catch (e) {
       setStrategies([]);
@@ -823,7 +844,7 @@ export function QuantBacktestWorkbench() {
 
   async function loadFactorCategories() {
     try {
-      const data = await api("/api/v1/product/factors/categories");
+      const data = await api("/api/internal/product/factors/categories");
       const tree = (data && data.categories) || [];
       const node = tree.find((c) => c.l1 === factorL1);
       const l2 = node && Array.isArray(node.l2) && node.l2.length
@@ -848,7 +869,7 @@ export function QuantBacktestWorkbench() {
         encodeURIComponent(factorL2 || "") +
         "&sort=change" +
         (factorQ ? "&q=" + encodeURIComponent(factorQ) : "");
-      const data = await api("/api/v1/product/factors" + qs);
+      const data = await api("/api/internal/product/factors" + qs);
       setFactors(Array.isArray(data && data.items) ? data.items : []);
     } catch (e) {
       setFactors([]);
@@ -873,19 +894,22 @@ export function QuantBacktestWorkbench() {
     loadFactors();
   }, [apiBase, factorL1, factorL2, factorQ]);
 
-  function buildFactorComboPayload() {
+  function buildStockSetPayload() {
+    const union = (combineMode || "INTERSECT") === "UNION";
+    const calcType = union ? "1" : "0";
     return {
-      baseUniverseId: "all_a",
-      combineMode: combineMode || "INTERSECT",
-      factors: factorPool.map((f) => ({
-        factorId: f.factorId,
-        op: f.op || "HIT",
-        field: (f.op || "HIT") === "HIT" ? null : f.field || "change_pct",
-        min: f.min,
-        max: f.max,
-        percentileLow: f.percentileLow,
-        percentileHigh: f.percentileHigh,
-      })),
+      calcType: calcType,
+      gltFactorGroupItemList: [
+        {
+          calcType: calcType,
+          gltFactorGroupDetailList: factorPool.map((f) => ({
+            factorId: f.factorId,
+            factorName: f.name || String(f.factorId),
+            isExclude: "0",
+          })),
+        },
+      ],
+      start: 0,
     };
   }
 
@@ -930,10 +954,10 @@ export function QuantBacktestWorkbench() {
     setBusy(true);
     setError("");
     try {
-      const data = await api("/api/v1/product/factor-combo/preview", {
+      const data = await api("/api/internal/product/factor-combo/preview", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildFactorComboPayload()),
+        body: JSON.stringify(buildStockSetPayload()),
       });
       setComboPreview(data);
       setComboHint(
@@ -952,21 +976,17 @@ export function QuantBacktestWorkbench() {
 
   async function loadDailySelections(years) {
     const range = lookbackRange(years);
-    const data = await api("/api/v1/product/factor-combo/constituents", {
+    const data = await api("/api/internal/product/factor-combo/constituents", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: range.from,
-        to: range.to,
-        config: buildFactorComboPayload(),
-      }),
+      body: JSON.stringify(Object.assign({ from: range.from, to: range.to }, buildStockSetPayload())),
     });
     const days = Array.isArray(data && data.days) ? data.days : [];
     if (!days.length) {
-      throw new Error("选股服务未返回成分，请检查 8081 factor-service 与 membership 快照");
+      throw new Error("选股服务未返回成分，请检查 8862 factor-service 与 membership 快照");
     }
     if (data && data.source && data.source !== "factor-service") {
-      throw new Error("成分必须来自选股服务（8081），当前 source=" + data.source);
+      throw new Error("成分必须来自选股服务（8862），当前 source=" + data.source);
     }
     return { days: days, from: data.from, to: data.to, codeCount: (data.codes || []).length };
   }
@@ -1014,7 +1034,7 @@ export function QuantBacktestWorkbench() {
     setResult(null);
     try {
       const years = Math.max(1, Number(lookbackYears) || 3);
-      setStatus("① 经 8081 拉取每日成分…");
+      setStatus("① 经内部接口拉取每日成分…");
       const sel = await loadDailySelections(years);
       setStatus(
         "② 回测中… · 成分 " +
@@ -1023,8 +1043,8 @@ export function QuantBacktestWorkbench() {
           (sel.codeCount || 0) +
           " 只"
       );
-      const cfg = buildTradeConfig(years, sel.days);
-      const data = await api("/api/v1/portfolio/run", {
+      const cfg = Object.assign(buildTradeConfig(years, sel.days), buildStockSetPayload());
+      const data = await api("/api/gnquant/portfolio/run", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(cfg),
@@ -1036,7 +1056,7 @@ export function QuantBacktestWorkbench() {
           (data.tradingDays || 0) +
           " 日 · " +
           (data.computeMs != null ? data.computeMs + "ms" : "--") +
-          " · 成分来自 8081"
+          " · 成分来自选股服务"
       );
     } catch (e) {
       setError(e.message || String(e));
@@ -1064,15 +1084,20 @@ export function QuantBacktestWorkbench() {
     setError("");
     try {
       const years = Math.max(1, Number(lookbackYears) || 3);
-      setStatus("① 经 8081 拉取每日成分…");
+      setStatus("① 经内部接口拉取每日成分…");
       const sel = await loadDailySelections(years);
       setStatus("② 保存策略并回测…");
       const cfg = buildTradeConfig(years, sel.days);
-      await api("/api/v1/portfolio/strategies", {
+      const saved = await api("/api/gnquant/quant/strategies", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name, config: cfg }),
+        body: JSON.stringify(Object.assign({
+          name: name,
+          description: name,
+          config: cfg,
+        }, buildStockSetPayload())),
       });
+      rememberStrategyId(saved && (saved.strategyId || saved.id));
       setShowSave(false);
       setSaveName("");
       setStatus("已保存");
@@ -1885,17 +1910,17 @@ html.dark .qbt-modal {
                     </tr>
                   </thead>
                   <tbody>
-                    {!(comboPreview && comboPreview.preview && comboPreview.preview.length) ? (
+                    {!(comboPreview && ((comboPreview.items && comboPreview.items.length) || (comboPreview.preview && comboPreview.preview.length))) ? (
                       <tr>
                         <td colSpan={4} className="qbt-muted">
                           点选因子后预览
                         </td>
                       </tr>
                     ) : (
-                      comboPreview.preview.slice(0, 60).map((r, i) => (
-                        <tr key={(r.secCode || "") + "-" + i}>
-                          <td>{r.secCode || ""}</td>
-                          <td>{r.secName || "—"}</td>
+                      (comboPreview.items || comboPreview.preview).slice(0, 60).map((r, i) => (
+                        <tr key={(r.code || r.secCode || "") + "-" + i}>
+                          <td>{r.code || r.secCode || ""}</td>
+                          <td>{r.name || r.secName || "—"}</td>
                           <td>{r.lastPrice != null ? Number(r.lastPrice).toFixed(2) : "—"}</td>
                           <td className={toneClass(r.changePct != null ? Number(r.changePct) / 100 : null)}>
                             {fmtChangePct(r.changePct)}

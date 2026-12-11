@@ -1,0 +1,16 @@
+---
+title: "gn_cycle_signal（周期策略信号）"
+sidebarTitle: "gn_cycle_signal（周期策略信号）"
+description: "主键 (strategy_id, trade_date, sec_code)。外部接口：周期策略信号、总览周期热门股和领涨股。"
+---
+
+- 说明: 周期策略信号
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `strategy_id` | varchar(64) | 策略 ID |
+| `trade_date` | date | 交易日 |
+| `sec_code` | varchar(16) | 证券代码 |
+| `sec_name` | varchar(64) | 证券简称 |
+| `change_pct` | double | 涨跌幅 |

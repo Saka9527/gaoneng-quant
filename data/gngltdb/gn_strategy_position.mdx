@@ -1,0 +1,21 @@
+---
+title: "gn_strategy_position（榜单策略持仓）"
+sidebarTitle: "gn_strategy_position（榜单策略持仓）"
+description: "索引：idx_gn_sp (strategy_id, as_of_date)。外部接口：榜单策略详情。"
+---
+
+- 说明: 榜单策略最新持仓。和量化策略持仓表 `bt_strategy_position` 不是同一张表
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | bigint PK | 自增主键 |
+| `strategy_id` | varchar(64) | 策略 ID |
+| `as_of_date` | date | 持仓日期 |
+| `sec_code` | varchar(16) | 证券代码 |
+| `sec_name` | varchar(64) | 证券简称 |
+| `weight_pct` | decimal(12,4) | 持仓权重，百分数 |
+| `cost_price` | decimal(12,4) | 成本价 |
+| `last_price` | decimal(12,4) | 最新价 |
+| `pnl_pct` | decimal(12,4) | 浮动盈亏比例 |
+| `industry` | varchar(64) | 行业 |

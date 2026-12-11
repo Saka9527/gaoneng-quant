@@ -1,0 +1,65 @@
+---
+title: "内部表"
+sidebarTitle: "内部表"
+description: "内部刷新、行情同步和回测计算使用的表，不作为外部接口的策略结果表。"
+---
+
+这些表供内部刷新、行情同步和回测计算使用。外部策略结果表见 [外部表](/data/external)。
+
+## `gngltdb` 行情镜像
+
+| 表 | 用途 |
+|----|------|
+| [`ls_sec_basic_info`](/data/gngltdb/ls_sec_basic_info) | 证券基础信息，含代码和名称 |
+| [`ls_stock_daily_quotation`](/data/gngltdb/ls_stock_daily_quotation) | 股票日行情镜像 |
+| [`ls_index_daily_quotation`](/data/gngltdb/ls_index_daily_quotation) | 指数日行情镜像 |
+| [`stock_adjust_factor_table`](/data/gngltdb/stock_adjust_factor_table) | 复权因子镜像 |
+| [`bt_trade_calendar`](/data/gngltdb/bt_trade_calendar) | 交易日历 |
+| [`bt_industry`](/data/gngltdb/bt_industry) | 行业归属 |
+| [`bt_limit_price`](/data/gngltdb/bt_limit_price) | 涨跌停价 |
+| [`bt_suspend`](/data/gngltdb/bt_suspend) | 停牌 |
+| [`bt_float_share`](/data/gngltdb/bt_float_share) | 流通股本 |
+| [`bt_st_hat`](/data/gngltdb/bt_st_hat) | ST 标记 |
+
+镜像来源和同步方式见 [行情镜像](/data/mirror)。库内字段见 [gngltdb](/data/gngltdb/index)。
+
+## 本地 DuckDB `data/market.duckdb`
+
+| 表 | 用途 |
+|----|------|
+| `security` | 本地证券信息 |
+| `bars` | 本地日 K |
+| `adjust` | 本地复权因子 |
+| `index_bars` | 本地指数日 K |
+| `limit_price` | 本地涨跌停价 |
+| `calendar` | 本地交易日历 |
+| `industry` | 本地行业 |
+| `suspend` | 本地停牌 |
+| `st_hat` | 本地 ST |
+| `float_share` | 本地流通股本 |
+| `circ_share` | 本地流通股本变动 |
+| `minute_bars` | 本地分钟 K |
+| `income_eps` | 本地每股收益 |
+
+字段说明见 [本地行情文件](/data/duckdb)。
+
+## 同花顺源库 `lm_ths_db`
+
+内部同步和板块刷新从源库读取，源表包括 `stk_corp_ic`，以及迁移到 DuckDB 的日行情、复权、日历、行业、涨跌停、停牌、ST、股本和按年分表的分钟行情 `stock_basic_oneminute_YYYY`。
+
+源表清单见 [lm_ths_db](/data/ths/index)。
+
+## 选股服务内部数据
+
+选股服务读取 `gn_factor_signal` 生成成分快照，快照文件为 `membership.bin`。该文件只给内部成分查询使用。
+
+## 读写关系
+
+- 内部 `POST /api/internal/product/refresh` 更新动态组合、周期策略和量化策略快照。
+- 内部因子目录读取 `gn_factor` 和 `gn_factor_signal`。内部 `POST /api/internal/product/factor-combo/save` 写入 `gn_factor_combo`。
+- 内部 `POST /api/internal/portfolio/strategies/refresh` 刷新量化策略收益、持仓、调仓和选股。
+- 内部 `POST /api/internal/sectors/refresh` 从 `stk_corp_ic` 刷新板块成分到 `gn_factor` 和 `gn_factor_signal`。
+- 内部预热和 DuckDB 同步写入本地行情表，供回测计算读取。
+- 盘中模拟会话和行情快照保存在进程内存中，不落业务表。
+
+对应接口见 [内部接口](/api/internal/overview)。

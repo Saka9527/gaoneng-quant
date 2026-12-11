@@ -1,0 +1,11 @@
+---
+title: "产品内部刷新"
+sidebarTitle: "产品刷新"
+description: "刷新总览和策略快照。不与外部产品接口放在同一路径下。"
+---
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/api/internal/product/refresh` | 刷新动态组合、周期策略和量化策略快照 |
+
+量化策略收益、持仓、调仓和选股的刷新由 [内部运维接口](/api/internal/ops) 的 `POST /api/internal/portfolio/strategies/refresh` 执行。

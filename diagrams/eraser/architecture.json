@@ -1,0 +1,49 @@
+{
+  "source": "https://app.eraser.io/workspace/7AJPPj5ix6NexHoYUJoK?diagram=2vd5W_KUaFNBoaJIxv8O",
+  "diagramType": "freeform-diagram",
+  "updatedAt": "2026-11-04T05:42:47.555Z",
+  "published": "superseded by diagrams/html/architecture.html -> images/tech/architecture.png",
+  "freeformDefinition": {
+    "title": "总体架构 · 量化回测服务",
+    "elements": [
+      {"tag": "Textbox", "id": "title", "text": "## 总体架构 · 量化回测服务", "fontSize": 18, "x": 15, "y": 15, "width": 226, "height": 31},
+      {"tag": "Textbox", "id": "footer", "text": "鉴权可选。外部接口与内部接口分路径。", "color": "gray", "fontSize": 12, "x": 15, "y": 729, "width": 156.5625, "height": 13.4375},
+
+      {"tag": "Group", "id": "g_client", "title": {"text": "客户端", "icon": "monitor"}, "color": "#4a6fa5", "bgColor": "#f2f6fc", "x": 15, "y": 85, "width": 260, "height": 624},
+      {"tag": "Group", "id": "g_app", "title": {"text": "应用服务 Spring Boot", "icon": "server"}, "color": "#4a6fa5", "bgColor": "#f2f6fc", "x": 325, "y": 85, "width": 584, "height": 624},
+      {"tag": "Group", "id": "g_data", "title": {"text": "数据平面", "icon": "database"}, "color": "#4a6fa5", "bgColor": "#f2f6fc", "x": 959, "y": 85, "width": 280, "height": 624},
+
+      {"tag": "Shape", "id": "c1", "containerId": "g_client", "icon": "layout-dashboard", "texts": [{"fontSize": 16, "text": "选股回测接口"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 35, "y": 155, "width": 220, "height": 70},
+      {"tag": "Shape", "id": "c2", "containerId": "g_client", "icon": "terminal", "texts": [{"fontSize": 16, "text": "接口调试"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 35, "y": 265, "width": 220, "height": 70},
+
+      {"tag": "Shape", "id": "a1", "containerId": "g_app", "icon": "door-open", "texts": [{"fontSize": 16, "text": "接口入口层"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 345, "y": 155, "width": 250, "height": 70},
+      {"tag": "Shape", "id": "a2", "containerId": "g_app", "icon": "workflow", "texts": [{"fontSize": 16, "text": "组合回测编排服务"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 345, "y": 295, "width": 250, "height": 82},
+      {"tag": "Shape", "id": "a3", "containerId": "g_app", "icon": "filter", "texts": [{"fontSize": 16, "text": "因子组合选股服务"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 639, "y": 295, "width": 250, "height": 82},
+      {"tag": "Shape", "id": "a4", "containerId": "g_app", "icon": "cog", "texts": [{"fontSize": 16, "text": "组合撮合引擎"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 345, "y": 435, "width": 250, "height": 86},
+      {"tag": "Shape", "id": "a6", "containerId": "g_app", "icon": "candlestick-chart", "texts": [{"fontSize": 16, "text": "行情面板与缓存"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 639, "y": 435, "width": 250, "height": 86},
+      {"tag": "Shape", "id": "a7", "containerId": "g_app", "icon": "list", "texts": [{"fontSize": 16, "text": "信号规则注册表"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 345, "y": 580, "width": 170, "height": 70},
+      {"tag": "Shape", "id": "a8", "containerId": "g_app", "icon": "scale", "texts": [{"fontSize": 16, "text": "交易规则/成本"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 530, "y": 580, "width": 170, "height": 70},
+      {"tag": "Shape", "id": "a5", "containerId": "g_app", "icon": "chart-line", "texts": [{"fontSize": 16, "text": "绩效计算"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 715, "y": 580, "width": 170, "height": 70},
+
+      {"tag": "Shape", "id": "d1", "containerId": "g_data", "icon": "file-text", "texts": [{"fontSize": 16, "text": "股票池文件"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 979, "y": 155, "width": 240, "height": 70},
+      {"tag": "Shape", "id": "d2", "containerId": "g_data", "shape": "cylinder", "texts": [{"fontSize": 16, "text": "业务库"}, {"color": "gray", "fontSize": 12, "text": "gngltdb"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 979, "y": 295, "width": 240, "height": 89.8486854298231},
+      {"tag": "Shape", "id": "d3", "containerId": "g_data", "shape": "cylinder", "texts": [{"fontSize": 16, "text": "行情库/镜像"}, {"color": "gray", "fontSize": 12, "text": "THS"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 979, "y": 447, "width": 240, "height": 89.8602911176914},
+      {"tag": "Shape", "id": "d4", "containerId": "g_data", "shape": "cylinder", "texts": [{"fontSize": 16, "text": "缓存"}, {"color": "gray", "fontSize": 12, "text": "Redis"}], "color": "#4a6fa5", "bgColor": "#ffffff", "x": 979, "y": 605, "width": 240, "height": 89.8602911176914},
+
+      {"tag": "Relationship", "id": "r1", "from": "g_client", "to": "a1", "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 275, "y": 190, "points": [[0, 0], [70, 0]]},
+      {"tag": "Relationship", "id": "r3", "from": "a1", "to": "a2", "fromPort": "bottom", "toPort": "top", "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 439, "y": 225, "points": [[0, 0], [0, 70]]},
+      {"tag": "Relationship", "id": "r4", "from": "a1", "to": "a3", "fromPort": "right", "toPort": "top", "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 595, "y": 186, "points": [[0, 0], [169, 0], [169, 109]]},
+      {"tag": "Relationship", "id": "r5", "from": "a2", "to": "a4", "fromPort": "bottom", "toPort": "top", "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 439, "y": 377, "points": [[0, 0], [0, 58]]},
+      {"tag": "Relationship", "id": "r7", "from": "a2", "to": "a6", "fromPort": "right", "toPort": "top", "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 595, "y": 336, "points": [[0, 0], [22, 0], [22, 63], [169, 63], [169, 99]]},
+      {"tag": "Relationship", "id": "r8", "from": "a4", "to": "a6", "fromPort": "right", "toPort": "left", "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 595, "y": 478, "points": [[0, 0], [44, 0]]},
+      {"tag": "Relationship", "id": "r9", "from": "a2", "to": "d1", "label": "读取", "fromPort": "top", "toPort": "left", "labelPlacement": {"x": 404.5, "y": -109, "width": 25, "height": 16}, "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 517, "y": 295, "points": [[0, 0], [0, -35], [100, -35], [100, -101], [462, -101]]},
+      {"tag": "Relationship", "id": "r10", "from": "a2", "to": "d2", "label": "写入", "fromPort": "bottom", "toPort": "bottom", "labelPlacement": {"x": 404.5, "y": 22, "width": 25, "height": 16}, "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 517, "y": 377, "points": [[0, 0], [0, 30], [582, 30], [582, 5]]},
+      {"tag": "Relationship", "id": "r11", "from": "a3", "to": "d2", "label": "写入", "fromPort": "right", "toPort": "left", "labelPlacement": {"x": 32.5, "y": -8, "width": 25, "height": 16}, "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 889, "y": 336, "points": [[0, 0], [90, 0]]},
+      {"tag": "Relationship", "id": "r12", "from": "a6", "to": "d3", "label": "读取", "fromPort": "right", "toPort": "left", "labelPlacement": {"x": 32.5, "y": -8, "width": 25, "height": 16}, "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 889, "y": 485, "points": [[0, 0], [90, 0]]},
+      {"tag": "Relationship", "id": "r13", "from": "a6", "to": "d4", "label": "读写", "fromPort": "bottom", "toPort": "left", "startArrowhead": "triangle", "labelPlacement": {"x": 168, "y": 96, "width": 25, "height": 16}, "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 764, "y": 521, "points": [[0, 0], [0, 12], [166, 12], [166, 128], [215, 128]]},
+      {"tag": "Relationship", "id": "r14", "from": "a4", "to": "a7", "fromPort": "bottom", "toPort": "top", "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 442, "y": 521, "points": [[0, 0], [0, 59]]},
+      {"tag": "Relationship", "id": "r15", "from": "a4", "to": "a8", "fromPort": "bottom", "toPort": "top", "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 470, "y": 521, "points": [[0, 0], [0, 34], [145, 34], [145, 59]]},
+      {"tag": "Relationship", "id": "r16", "from": "a4", "to": "a5", "fromPort": "bottom", "toPort": "top", "endArrowhead": "triangle", "lineStyle": "solid", "color": "#1c1c1c", "lineWidth": 0.75, "x": 538, "y": 521, "points": [[0, 0], [0, 26], [262, 26], [262, 59]]}
+    ]
+  }
+}

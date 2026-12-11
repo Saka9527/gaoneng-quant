@@ -1,0 +1,17 @@
+.api-requirement {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(127, 127, 127, 0.28);
+}
+
+.api-requirement p {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.api-requirement img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}

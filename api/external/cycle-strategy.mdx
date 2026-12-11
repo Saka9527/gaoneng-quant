@@ -1,0 +1,41 @@
+---
+title: "周期策略"
+sidebarTitle: "周期策略"
+description: "周期策略热门股、领涨股、热门排行、回测记录、策略、广场和信号。"
+---
+
+基础路径：`/api/gnquant`。用户关系由其他项目维护，这里按编号读写策略数据。
+
+## 总览
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/overview/cycle-hot-stocks` | 周期策略热门股，按关联策略数降序 |
+| GET | `/overview/cycle-leading-stocks` | 周期策略领涨股，按日涨幅降序 |
+| GET | `/overview/hot-cycle` | 热门周期策略，按累计收益取前 30 |
+
+## 周期回测记录
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/cycle/backtests` | 保存周期策略回测。请求体为 `name`、`config` |
+| GET | `/cycle/backtests?ids=` | 按回测编号读取周期策略回测列表 |
+| GET | `/cycle/backtests/{id}` | 周期策略回测详情 |
+| PUT | `/cycle/backtests/{id}` | 更新周期策略回测，覆盖原记录 |
+| GET | `/cycle/backtests/{id}/trades` | 周期回测历史交易明细。查询参数：`from`、`to`、`period`、`limit`（默认 20）、`offset`（默认 0）、`sort` |
+
+## 周期策略
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/cycle/strategies` | 保存周期策略。请求体为 `name`、`description`、`publicFlag`、`shareFlag`、`config` |
+| GET | `/cycle/strategies?ids=` | 按策略编号读取周期策略 |
+| GET | `/cycle/plaza` | 策略广场中的周期策略 |
+| GET | `/cycle/strategies/{id}` | 周期策略详情 |
+| PUT | `/cycle/strategies/{id}` | 更新周期策略参数 |
+| POST | `/cycle/strategies/{id}/public?enabled=` | 公开或撤销公开周期策略 |
+| POST | `/cycle/strategies/{id}/share?enabled=` | 分享或撤销分享周期策略 |
+| GET | `/cycle/strategies/{id}/signals` | 周期策略今日信号或指定日信号。可选 `date` |
+| GET | `/cycle/strategies/{id}/history` | 周期策略历史信号。查询参数：`from`、`to`、`period`、`limit`（默认 20）、`offset`（默认 0）、`sort` |
+
+持股周期预设和立即回测见 [周期回测](/api/external/cycle)。

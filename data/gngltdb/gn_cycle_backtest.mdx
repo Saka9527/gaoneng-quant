@@ -1,0 +1,26 @@
+---
+title: "gn_cycle_backtest（周期回测记录）"
+sidebarTitle: "gn_cycle_backtest（周期回测记录）"
+description: "索引：idx_gcb_user (user_id, created_at)。外部接口：周期回测保存、列表、详情、更新、历史交易。"
+---
+
+- 说明: 已保存的周期回测
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `backtest_id` | varchar(64) PK | 回测 ID |
+| `user_id` | varchar(64) | 用户标识 |
+| `name` | varchar(128) | 名称 |
+| `factor_names` | varchar(512) | 因子名称 |
+| `request_json` | mediumtext | 请求 JSON |
+| `result_json` | longtext | 结果 JSON |
+| `best_avg_return` | double | 最佳平均收益 |
+| `best_avg_period` | int | 最佳平均收益对应持有期 |
+| `best_win_rate` | double | 最佳胜率 |
+| `best_win_period` | int | 最佳胜率对应持有期 |
+| `signal_count` | int | 信号个数 |
+| `start_date` | varchar(16) | 开始日期 |
+| `end_date` | varchar(16) | 结束日期 |
+| `created_at` | bigint | 创建时间 epoch ms |
+| `updated_at` | bigint | 更新时间 |

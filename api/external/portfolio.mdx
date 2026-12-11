@@ -1,0 +1,16 @@
+---
+title: "组合回测外部接口"
+sidebarTitle: "组合回测"
+description: "多标的组合回测。回测在当前请求里跑完，摘要写入 bt_job，成交只留在进程内存。"
+---
+
+基础路径：`/api/gnquant/portfolio`。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/meta` | 交易模型的可选项和默认配置。选项来自 `bt_trade_model` |
+| POST | `/run` | 同步组合回测。请求体为交易模型配置，多因子选股使用 `calcType`、`gltFactorGroupItemList`、`start`，也可直接传 `dailySelections`。响应含净值、曲线和全部成交，成交不落库 |
+
+量化策略的保存、列表、详情、持仓、调仓和选股见 [量化策略](/api/external/quant-strategy)。
+
+交易模型枚举见 [枚举](/api/portfolio-meta)。

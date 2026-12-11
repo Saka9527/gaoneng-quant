@@ -1,0 +1,16 @@
+---
+title: "gn_strategy_nav（榜单策略净值）"
+sidebarTitle: "gn_strategy_nav（榜单策略净值）"
+description: "唯一键 uk_gn_sn (strategy_id, trade_date)。外部接口：榜单策略详情。"
+---
+
+- 说明: 策略净值曲线
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | bigint PK | 自增主键 |
+| `strategy_id` | varchar(64) | 策略 ID |
+| `trade_date` | date | 交易日 |
+| `nav` | decimal(16,6) | 模拟净值，初始 1 |
+| `bench_nav` | decimal(16,6) | 沪深 300 相对净值，默认 1 |

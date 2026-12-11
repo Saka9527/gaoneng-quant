@@ -1,0 +1,24 @@
+---
+title: "bt_strategy_rebalance（量化策略调仓）"
+sidebarTitle: "bt_strategy_rebalance（量化策略调仓）"
+description: "索引：idx_bt_sr_strategy_buy (strategy_id, buy_time)，idx_bt_sr_strategy_sell (strategy_id, sell_time)。外部接口：量化策略调仓。"
+---
+
+- 说明: 量化策略调仓记录，一行为一个买入到卖出的回合。未平仓时卖出时间和卖出价为空
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | bigint PK | 自增主键 |
+| `strategy_id` | varchar(64) | 策略 ID |
+| `sec_code` | varchar(16) | 证券代码 |
+| `sec_name` | varchar(64) | 证券简称 |
+| `buy_time` | varchar(32) | 买入时间 `YYYY-MM-DD HH:mm` |
+| `sell_time` | varchar(32) | 卖出时间；未平仓为空 |
+| `buy_price` | double | 买入价 |
+| `sell_price` | double | 卖出价；未平仓为空 |
+| `shares` | double | 股数 |
+| `return_pct` | double | 单次收益率；未平仓为空 |
+| `hold_days` | int | 持有天数 |
+| `side` | varchar(16) | `OPEN` / `CLOSED` |
+| `reason` | varchar(32) | 卖出原因或 `OPEN` |

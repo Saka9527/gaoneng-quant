@@ -1,0 +1,28 @@
+---
+title: "bt_strategy_position（量化策略持仓）"
+sidebarTitle: "bt_strategy_position（量化策略持仓）"
+description: "唯一键 uk_bt_sp (strategy_id, as_of_date, sec_code)。外部接口：量化策略持仓。"
+---
+
+- 说明: 量化策略创建以来的模拟交易持仓。回测任务 `bt_job` 不写这张表
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | bigint PK | 自增主键 |
+| `strategy_id` | varchar(64) | 策略 ID |
+| `as_of_date` | date | 持仓截止日 |
+| `sec_code` | varchar(16) | 证券代码 |
+| `sec_name` | varchar(64) | 证券简称 |
+| `open_time` | varchar(32) | 建仓时间 `YYYY-MM-DD HH:mm` |
+| `shares` | double | 持仓数量 |
+| `cost_amount` | double | 成本金额 |
+| `cost_price` | double | 成本价（含费） |
+| `last_price` | double | 现价 |
+| `market_value` | double | 市值 |
+| `weight_pct` | double | 仓位 = 市值 / 总资产 |
+| `pnl_pct` | double | 累计涨幅 = (现价 - 成本价) / 成本价 |
+| `position_pnl_pct` | double | 持仓盈亏 = 浮动盈亏 / 总资产 |
+| `change_pct` | double | 当日涨幅 |
+| `hold_days` | int | 持有交易日数 |
+| `industry` | varchar(64) | 行业 |

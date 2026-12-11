@@ -1,0 +1,21 @@
+---
+title: "gn_quant_backtest（量化回测记录）"
+sidebarTitle: "gn_quant_backtest（量化回测记录）"
+description: "索引：idx_gqb_user (user_id, created_at)。外部接口：量化回测保存、列表、详情、更新。"
+---
+
+- 说明: 已保存的量化回测
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `backtest_id` | varchar(64) PK | 回测 ID |
+| `user_id` | varchar(64) | 用户标识 |
+| `name` | varchar(128) | 名称 |
+| `factor_names` | varchar(512) | 因子名称 |
+| `request_json` | mediumtext | 请求 JSON |
+| `result_json` | longtext | 结果 JSON |
+| `total_return` | double | 累计收益 |
+| `win_rate` | double | 胜率 |
+| `created_at` | bigint | 创建时间 epoch ms |
+| `updated_at` | bigint | 更新时间 |

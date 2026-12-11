@@ -1,0 +1,42 @@
+---
+title: "量化策略"
+sidebarTitle: "量化策略"
+description: "量化策略热门股、领涨股、热门排行、榜单、回测记录、策略、广场、持仓、调仓和选股。"
+---
+
+基础路径：`/api/gnquant`。用户关系由其他项目维护，这里按编号读写策略数据。
+
+## 总览
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/overview/quant-hot-stocks` | 量化策略热门股，按关联策略数降序 |
+| GET | `/overview/quant-leading-stocks` | 量化策略领涨股，按日涨幅降序 |
+| GET | `/overview/hot-quant` | 热门量化策略，按创建后收益取前 30 |
+| GET | `/overview/quant-boards/{board}` | 量化策略榜单。`board` 为 `annual`、`today`、`sinceCreate`、`stable`、`winRate` |
+
+## 量化回测记录
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/quant/backtests` | 保存量化策略回测。请求体为 `name`、`config`，选股条件为 `calcType`、`gltFactorGroupItemList`、`start` |
+| GET | `/quant/backtests?ids=` | 按回测编号读取量化策略回测列表 |
+| GET | `/quant/backtests/{id}` | 量化策略回测详情 |
+| PUT | `/quant/backtests/{id}` | 更新量化策略回测，覆盖原记录。选股条件同样使用 `calcType`、`gltFactorGroupItemList`、`start` |
+
+## 量化策略
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/quant/strategies` | 保存量化策略。请求体为 `name`、`description`、`publicFlag`、`shareFlag`、`config`，选股条件为 `calcType`、`gltFactorGroupItemList`、`start` |
+| GET | `/quant/strategies?ids=` | 按策略编号读取量化策略 |
+| GET | `/quant/plaza` | 策略广场中的量化策略 |
+| GET | `/quant/strategies/{id}` | 量化策略详情 |
+| PUT | `/quant/strategies/{id}` | 更新量化策略。选股条件同样使用 `calcType`、`gltFactorGroupItemList`、`start` |
+| POST | `/quant/strategies/{id}/public?enabled=` | 公开或撤销公开量化策略 |
+| POST | `/quant/strategies/{id}/share?enabled=` | 分享或撤销分享量化策略 |
+| GET | `/quant/strategies/{id}/positions` | 量化策略交易持仓。可选 `sort` |
+| GET | `/quant/strategies/{id}/rebalances` | 量化策略调仓记录。查询参数：`range`、`from`、`to`、`date`、`limit`（默认 20）、`offset`（默认 0）、`sort` |
+| GET | `/quant/strategies/{id}/selections` | 量化策略选股结果。查询参数：`date`、`limit`（默认 20）、`offset`（默认 0）、`sort` |
+
+交易模型枚举和同步回测见 [组合回测](/api/external/portfolio)。

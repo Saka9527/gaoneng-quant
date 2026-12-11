@@ -1,6 +1,6 @@
 # GN Quant 文档
 
-用 [Mintlify](https://www.mintlify.com/docs/zh) 集中发布 `java-quant-backtest` 的文档。这个仓库是文档源，代码仍在量化项目里。
+用 [Mintlify](https://www.mintlify.com/docs/zh) 集中发布 `gaoneng-quant-backtest` 的文档。这个仓库是文档源，代码仍在量化项目里。
 
 信息架构对齐因子研究文档的阅读顺序：简介、开发指南、算子、因子列表、编写、发布、产品库、预计算、跟踪、生命周期、进阶。正文只写当前系统已经实现的行为。
 
@@ -20,7 +20,7 @@ mint dev
 叙事页（`index.mdx`、`quickstart.mdx`、`factor/overview.mdx` 等）是手写的，同步脚本不会覆盖。脚本只刷新由 Markdown 转来的页面，并重写 `docs.json`。
 
 ```bash
-python scripts/import_from_backtest.py D:/project/gn_quant/java-quant-backtest/docs
+python scripts/import_from_backtest.py D:/project/gn_quant/gaoneng-quant-backtest/docs
 ```
 
 ## 接到 GitHub 与 Mintlify

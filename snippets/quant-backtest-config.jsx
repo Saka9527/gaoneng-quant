@@ -1,6 +1,6 @@
 // Local Mintlify (localhost / 127.0.0.1) → always direct local backtest.
 // Published docs (*.mintlify.site / *.mintlify.app) → cpolar tunnel.
-export const QUANT_API_BASE_LOCAL = "http://127.0.0.1:8080";
+export const QUANT_API_BASE_LOCAL = "http://127.0.0.1:8861";
 export const QUANT_API_BASE_CPOLAR = "https://442ea055.r7.cpolar.top";
 
 export function isLocalDocsHost() {

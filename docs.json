@@ -72,29 +72,64 @@
           {
             "group": " ",
             "pages": [
-              "data/tables",
-              "data/duckdb",
-              "data/mirror",
+              "data/tables"
+            ]
+          },
+          {
+            "group": "外部",
+            "pages": [
+              "data/external",
               {
-                "group": "业务库",
+                "group": "策略表",
+                "expanded": false,
+                "pages": [
+                  "data/gngltdb/bt_portfolio_strategy",
+                  "data/gngltdb/bt_strategy_position",
+                  "data/gngltdb/bt_strategy_rebalance",
+                  "data/gngltdb/bt_strategy_selection",
+                  "data/gngltdb/bt_job",
+                  "data/gngltdb/bt_trade_model",
+                  "data/gngltdb/gn_quant_backtest",
+                  "data/gngltdb/gn_cycle_strategy",
+                  "data/gngltdb/gn_cycle_signal",
+                  "data/gngltdb/gn_cycle_backtest",
+                  "data/gngltdb/gn_factor_combo",
+                  "data/gngltdb/gn_factor",
+                  "data/gngltdb/gn_factor_signal",
+                  "data/gngltdb/gn_strategy",
+                  "data/gngltdb/gn_strategy_nav",
+                  "data/gngltdb/gn_strategy_position"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "内部",
+            "pages": [
+              "data/internal",
+              {
+                "group": "行情镜像",
                 "expanded": false,
                 "pages": [
                   "data/gngltdb/index",
-                  "data/gngltdb/bt_float_share",
-                  "data/gngltdb/bt_industry",
-                  "data/gngltdb/bt_job",
-                  "data/gngltdb/bt_limit_price",
-                  "data/gngltdb/bt_portfolio_strategy",
-                  "data/gngltdb/bt_st_hat",
-                  "data/gngltdb/bt_suspend",
-                  "data/gngltdb/bt_trade_calendar",
-                  "data/gngltdb/gn_factor",
-                  "data/gngltdb/gn_factor_combo",
-                  "data/gngltdb/gn_factor_signal",
-                  "data/gngltdb/ls_index_daily_quotation",
+                  "data/mirror",
                   "data/gngltdb/ls_sec_basic_info",
                   "data/gngltdb/ls_stock_daily_quotation",
-                  "data/gngltdb/stock_adjust_factor_table"
+                  "data/gngltdb/ls_index_daily_quotation",
+                  "data/gngltdb/stock_adjust_factor_table",
+                  "data/gngltdb/bt_trade_calendar",
+                  "data/gngltdb/bt_industry",
+                  "data/gngltdb/bt_limit_price",
+                  "data/gngltdb/bt_suspend",
+                  "data/gngltdb/bt_float_share",
+                  "data/gngltdb/bt_st_hat"
+                ]
+              },
+              {
+                "group": "本地库",
+                "expanded": false,
+                "pages": [
+                  "data/duckdb"
                 ]
               },
               {
@@ -169,16 +204,167 @@
           {
             "group": " ",
             "pages": [
-              "api/portfolio-meta"
+              "api/overview"
             ]
           },
           {
-            "group": "回测服务",
-            "openapi": "api/openapi.json"
+            "group": "外部",
+            "pages": [
+              "api/external/overview",
+              {
+                "group": "周期策略",
+                "expanded": false,
+                "openapi": "api/external.openapi.json",
+                "pages": [
+                  "GET /api/gnquant/overview/cycle-hot-stocks",
+                  "GET /api/gnquant/overview/cycle-leading-stocks",
+                  "GET /api/gnquant/overview/hot-cycle",
+                  "POST /api/gnquant/cycle/backtests",
+                  "GET /api/gnquant/cycle/backtests",
+                  "GET /api/gnquant/cycle/backtests/{id}",
+                  "PUT /api/gnquant/cycle/backtests/{id}",
+                  "GET /api/gnquant/cycle/backtests/{id}/trades",
+                  "POST /api/gnquant/cycle/strategies",
+                  "GET /api/gnquant/cycle/strategies",
+                  "GET /api/gnquant/cycle/plaza",
+                  "GET /api/gnquant/cycle/strategies/{id}",
+                  "PUT /api/gnquant/cycle/strategies/{id}",
+                  "POST /api/gnquant/cycle/strategies/{id}/public",
+                  "POST /api/gnquant/cycle/strategies/{id}/share",
+                  "GET /api/gnquant/cycle/strategies/{id}/signals",
+                  "GET /api/gnquant/cycle/strategies/{id}/history"
+                ]
+              },
+              {
+                "group": "量化策略",
+                "expanded": false,
+                "openapi": "api/external.openapi.json",
+                "pages": [
+                  "GET /api/gnquant/overview/quant-hot-stocks",
+                  "GET /api/gnquant/overview/quant-leading-stocks",
+                  "GET /api/gnquant/overview/hot-quant",
+                  "GET /api/gnquant/overview/quant-boards/{board}",
+                  "POST /api/gnquant/quant/backtests",
+                  "GET /api/gnquant/quant/backtests",
+                  "GET /api/gnquant/quant/backtests/{id}",
+                  "PUT /api/gnquant/quant/backtests/{id}",
+                  "POST /api/gnquant/quant/strategies",
+                  "GET /api/gnquant/quant/strategies",
+                  "GET /api/gnquant/quant/plaza",
+                  "GET /api/gnquant/quant/strategies/{id}",
+                  "PUT /api/gnquant/quant/strategies/{id}",
+                  "POST /api/gnquant/quant/strategies/{id}/public",
+                  "POST /api/gnquant/quant/strategies/{id}/share",
+                  "GET /api/gnquant/quant/strategies/{id}/positions",
+                  "GET /api/gnquant/quant/strategies/{id}/rebalances",
+                  "GET /api/gnquant/quant/strategies/{id}/selections"
+                ]
+              },
+              {
+                "group": "搜索",
+                "expanded": false,
+                "openapi": "api/external.openapi.json",
+                "pages": [
+                  "GET /api/gnquant/search/home",
+                  "GET /api/gnquant/search",
+                  "GET /api/gnquant/boards/{id}"
+                ]
+              },
+              {
+                "group": "组合回测",
+                "expanded": false,
+                "openapi": "api/external.openapi.json",
+                "pages": [
+                  "GET /api/gnquant/portfolio/meta",
+                  "api/portfolio-meta",
+                  "POST /api/gnquant/portfolio/run"
+                ]
+              },
+              {
+                "group": "周期回测",
+                "expanded": false,
+                "openapi": "api/external.openapi.json",
+                "pages": [
+                  "GET /api/gnquant/cycle/meta",
+                  "POST /api/gnquant/cycle/run"
+                ]
+              },
+              {
+                "group": "盘中模拟",
+                "expanded": false,
+                "openapi": "api/external.openapi.json",
+                "pages": [
+                  "GET /api/gnquant/paper",
+                  "POST /api/gnquant/paper/strategies/{strategyId}/start",
+                  "POST /api/gnquant/paper/strategies/{strategyId}/stop",
+                  "GET /api/gnquant/paper/strategies/{strategyId}"
+                ]
+              }
+            ]
           },
           {
-            "group": "选股服务",
-            "openapi": "api/factor-service.openapi.json"
+            "group": "内部",
+            "pages": [
+              "api/internal/overview",
+              {
+                "group": "运维",
+                "expanded": false,
+                "openapi": "api/internal.openapi.json",
+                "pages": [
+                  "GET /api/internal/health",
+                  "GET /api/internal/ths/status",
+                  "GET /api/internal/cache/stats",
+                  "POST /api/internal/portfolio/strategies/refresh",
+                  "POST /api/internal/portfolio/warm-hot",
+                  "GET /api/internal/portfolio/hot-path-stats",
+                  "POST /api/internal/portfolio/hot-path-stats/reset",
+                  "GET /api/internal/portfolio/submit-limit-stats",
+                  "GET /api/internal/universe/market-panel",
+                  "POST /api/internal/universe/market-warmup",
+                  "POST /api/internal/universe/market-backtest",
+                  "POST /api/internal/sectors/refresh"
+                ]
+              },
+              {
+                "group": "产品刷新",
+                "expanded": false,
+                "openapi": "api/internal.openapi.json",
+                "pages": [
+                  "POST /api/internal/product/refresh"
+                ]
+              },
+              {
+                "group": "盘中模拟行情",
+                "expanded": false,
+                "openapi": "api/internal.openapi.json",
+                "pages": [
+                  "POST /api/internal/paper/quotes"
+                ]
+              },
+              {
+                "group": "因子",
+                "expanded": false,
+                "openapi": "api/internal.openapi.json",
+                "pages": [
+                  "GET /api/internal/product/factors",
+                  "GET /api/internal/product/factors/categories",
+                  "POST /api/internal/product/factor-combo/preview",
+                  "POST /api/internal/product/factor-combo/save",
+                  "POST /api/internal/product/factor-combo/constituents"
+                ]
+              },
+              {
+                "group": "选股服务",
+                "expanded": false,
+                "openapi": "api/factor-service.openapi.json",
+                "pages": [
+                  "POST /api/internal/constituents",
+                  "POST /api/internal/preview",
+                  "GET /api/internal/membership/status",
+                  "POST /api/internal/membership/rebuild"
+                ]
+              }
+            ]
           }
         ]
       },

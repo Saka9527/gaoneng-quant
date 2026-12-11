@@ -1,0 +1,46 @@
+---
+title: "内部运维接口"
+sidebarTitle: "运维"
+description: "健康检查、缓存、预热、策略刷新和板块成分刷新。"
+---
+
+基础路径：`/api/internal`。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/health` | 健康检查。返回服务名、运行模式、行情源模式和持久化是否启用 |
+| GET | `/ths/status` | 同花顺数据源状态。写入库为 `gngltdb` |
+| GET | `/cache/stats` | 行情缓存统计。缓存未启用时返回 `enabled: false` |
+| POST | `/portfolio/strategies/refresh` | 刷新全部量化策略的收益、持仓、调仓和选股。返回 `refreshed` |
+| POST | `/portfolio/warm-hot` | 预热组合回测热数据。返回 `ok` 和耗时 `ms` |
+| GET | `/portfolio/hot-path-stats` | 热路径命中率 |
+| POST | `/portfolio/hot-path-stats/reset` | 清零热路径累计，并返回当前统计 |
+| GET | `/portfolio/submit-limit-stats` | 回测提交限流快照 |
+| GET | `/universe/market-panel` | 已预热面板状态 |
+| POST | `/universe/market-warmup` | 预热全市场面板 |
+| POST | `/universe/market-backtest` | 面板向量回测，需先预热 |
+| POST | `/sectors/refresh` | 从同花顺 `stk_corp_ic` 刷新板块行业成分到 `gn_factor` 和 `gn_factor_signal` |
+
+## 面板预热请求
+
+| 字段 | 说明 |
+|------|------|
+| `universeId` | 股票池编号 |
+| `limit` | 仅调试截断 |
+| `lookbackYears` | 回看年数 |
+| `startDate` / `endDate` | 起止日期 |
+| `forwardAdjust` | 是否前复权，默认开启 |
+
+预热结果包含 `universeId`、`from`、`to`、`requested`、`loaded`、`failed`、`loadMs`、`closeBytes`。
+
+## 面板向量回测请求
+
+| 字段 | 说明 |
+|------|------|
+| `universeId` | 股票池编号，空则使用 `all_a` |
+| `shortMa` / `longMa` | 短均线和长均线周期 |
+| `feeRate` / `slippage` | 费率和滑点 |
+| `parallel` | 是否并行 |
+| `keepAll` | 是否保留全部结果 |
+
+回测结果包含 `universeId`、`ran`、`ok`、`fail`、`computeMs`、`avgReturn`、`medianReturn`、`top`、`bottom`。

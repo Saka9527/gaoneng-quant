@@ -1,0 +1,24 @@
+---
+title: "bt_strategy_selection（量化策略选股）"
+sidebarTitle: "bt_strategy_selection（量化策略选股）"
+description: "唯一键 uk_bt_ss (strategy_id, signal_date, sec_code)。外部接口：量化策略选股、总览热门股和领涨股。"
+---
+
+- 说明: 量化策略按信号日保存的选股结果
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | bigint PK | 自增主键 |
+| `strategy_id` | varchar(64) | 策略 ID |
+| `signal_date` | date | 选股信号日 |
+| `sec_code` | varchar(16) | 证券代码 |
+| `sec_name` | varchar(64) | 证券简称 |
+| `last_price` | double | 现价 |
+| `change_pct` | double | 涨幅 |
+| `volume_ratio` | double | 量比 |
+| `high_price` | double | 最高价 |
+| `low_price` | double | 最低价 |
+| `turnover` | double | 换手率 |
+| `pe` | double | 市盈率 |
+| `market_cap` | double | 总市值 |

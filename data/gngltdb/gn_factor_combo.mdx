@@ -1,6 +1,6 @@
 ---
 title: "gn_factor_combo（因子组合）"
-description: "相关 API：POST /api/v1/product/factor-combo/preview|save，GET /api/v1/product/factor-combo。"
+description: "内部保存动态组合。外部接口：动态组合列表、详情、广场、热门组合、搜索。"
 ---
 
 - 说明: 用户保存的因子词典动态组合（交/并集 + 条件 JSON）
@@ -8,9 +8,11 @@ description: "相关 API：POST /api/v1/product/factor-combo/preview|save，GET 
 | 列 | 类型 | 说明 |
 |----|------|------|
 | `combo_id` | varchar(64) PK | 组合 ID |
-| `user_id` | varchar(64) | 演示用户 / `X-User-Id` |
+| `user_id` | varchar(64) | 用户标识。用户关系由其他项目维护 |
 | `name` | varchar(128) | 显示名 |
 | `config_json` | mediumtext | 因子组合 JSON（baseUniverseId / combineMode / factors） |
 | `created_at` | datetime(3) | 创建时间 |
+
+部署时建好的列：`public_flag`、`share_flag`（默认 1）、`description`、`signal_count`（默认 0）、`day_change_pct`、`ret_5d`、`ret_10d`。
 
 组合回测请求体可带 `factorCombo`，解析股票时优先使用。

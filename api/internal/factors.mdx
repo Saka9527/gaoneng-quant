@@ -1,0 +1,38 @@
+---
+title: "因子目录与组合"
+sidebarTitle: "因子"
+description: "在线选股因子目录，以及动态组合的预览、保存和每日成分。路径以 /api/internal 开头。"
+---
+
+因子目录、分类、组合预览、保存和按日成分由内部接口提供。外部产品接口不承接这些因子功能。
+
+## 因子目录
+
+基础路径：`/api/internal/product/factors`。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/` | 列出在线选股因子。查询参数：`l1`、`l2`、`sort`（默认 `change`）、`q` |
+| GET | `/categories` | 一级分类与当前库中出现的二级分类 |
+
+未传 `l1`，或 `l1` 为「推荐」且未传 `l2` 时，二级分类默认为「热门因子」。`q` 按因子 ID、名称和说明过滤。
+
+列表项字段：`factorId`、`name`、`description`、`categoryL1`、`categoryL2`、`signalCount`、`dayChangePct`、`hotRank`。响应还包含 `l1`、`l2`、`sort`、`count`、`items`。
+
+一级分类为「推荐」「独家」「板块」。
+
+## 动态组合
+
+基础路径：`/api/internal/product/factor-combo`。
+
+预览、保存和按日成分会转到选股服务。选股服务不可用时直接失败。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/preview` | 预览因子组合今日估选。请求体为 `calcType`、`gltFactorGroupItemList`、`start` |
+| POST | `/save` | 保存动态因子组合。请求体为 `name`、`calcType`、`gltFactorGroupItemList`、`start`。保存前先确认能选出股票，筛选结果数量必须大于 0 |
+| POST | `/constituents` | 按日取因子组合成分股详情，供回测请求体 `dailySelections` 使用。请求体为 `from`、`to`、`calcType`、`gltFactorGroupItemList`、`start`。`from` 默认一年前，`to` 默认今天。`to` 不能早于 `from` |
+
+`calcType` 为 `0` 时取交集，为 `1` 时取并集。`gltFactorGroupItemList` 中每组包含 `calcType` 和 `gltFactorGroupDetailList`，明细字段为 `factorId`、`factorName`、`isExclude`。`isExclude` 为 `1` 时排除该因子命中的股票。`start` 是成分股详情的起始下标。
+
+预览响应包含 `start`、`asOf`、`count`、`items`、`codes`。每日成分响应还包含 `from`、`to`、`days`，`source` 为 `factor-service`。区间内某个因子没有成分股时返回参数错误。

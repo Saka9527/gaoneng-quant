@@ -19,10 +19,10 @@ description: "运行中全部缓存的结构和占用见 运行时缓存清单�
 | 场景 | 标的数 | 默认 3 年 | 是否够用 |
 |------|--------|----------|------------------------|
 | 个人调试热门池 | 50 | ~5 MB | 绰绰有余 |
-| 工作台常用 | 200 | ~20 MB | 够用 |
+| 常用调试池 | 200 | ~20 MB | 够用 |
 | 全 A 预热日线 | ~5000 | ~400–500 MB | 建议 `maxmemory 1gb` + `allkeys-lru` |
 | 全 A × 8 年 | ~5000 | ~1.1–1.4 GB | 需扩内存或缩短 TTL/区间 |
 
 应用配置见 `application.yml` → `spring.data.redis` / `quant.cache.*`。  
-统计接口：`GET /api/v1/cache/stats`。  
+统计接口：`GET /api/internal/cache/stats`。  
 整机部署规格见 [部署与服务器资源](/guide/deploy)。

@@ -1,0 +1,78 @@
+// 业务库表关系（gngltdb）
+// 逻辑外键：库里没有 FOREIGN KEY 约束，由应用层按 user_id 维护。
+
+Project gngltdb_business {
+  database_type: 'MySQL'
+  Note: '用户拥有回测任务、已保存策略和因子组合。净值、逐笔成交、期末持仓只在进程内存。'
+}
+
+Table gn_user {
+  user_id      varchar(64)  [pk, note: '用户ID']
+  display_name varchar(128) [not null, note: '显示名']
+  created_at   datetime(3)  [not null, default: `CURRENT_TIMESTAMP(3)`, note: '创建时间']
+  Note: '演示用户，正式环境对接统一登录'
+}
+
+Table bt_job {
+  job_id            varchar(64)   [pk, note: '回测任务ID']
+  status            varchar(16)   [not null, note: 'PENDING / RUNNING / SUCCESS / FAILED']
+  client_request_id varchar(128)  [note: '客户端透传请求ID']
+  user_id           varchar(64)   [note: '发起用户']
+  dataset_id        varchar(128)  [not null, note: '股票池或因子组合标识']
+  strategy          varchar(32)   [note: '买入信号代码']
+  request_json      mediumtext    [not null, note: '完整请求 JSON']
+  result_json       longtext      [note: '结果摘要 JSON，曲线和成交为空数组']
+  error_message     varchar(2000) [note: '失败原因']
+  created_at        bigint        [not null, note: '创建时间 epoch ms']
+  finished_at       bigint        [note: '结束时间 epoch ms']
+  updated_at        datetime(3)   [not null, note: '最后更新时间']
+
+  Indexes {
+    created_at [name: 'idx_bt_job_created']
+    status [name: 'idx_bt_job_status']
+    dataset_id [name: 'idx_bt_job_dataset']
+    (user_id, created_at) [name: 'idx_bt_job_user']
+  }
+  Note: '回测任务与结果摘要'
+}
+
+Table bt_portfolio_strategy {
+  strategy_id       varchar(64)   [pk, note: '组合策略ID']
+  user_id           varchar(64)   [not null, note: '用户']
+  name              varchar(128)  [not null, note: '策略名称']
+  config_json       mediumtext    [not null, note: '交易配置 JSON，可含 factorCombo']
+  created_at        bigint        [not null, note: '创建时间 epoch ms']
+  updated_at        datetime(3)   [not null, note: '最后更新时间']
+  last_run_at       bigint        [note: '最近一次回测完成时间']
+  last_status       varchar(16)   [note: 'SUCCESS / FAILED']
+  last_error        varchar(2000) [note: '最近一次失败原因']
+  as_of_date        date          [note: '最近一次回测截止日']
+  total_return      double        [note: '累计收益']
+  annualized_return double        [note: '年化收益']
+  max_drawdown      double        [note: '最大回撤，正数']
+  sharpe_ratio      double        [note: '夏普']
+  holding_count     int           [note: '期末持仓只数']
+  result_json       longtext      [note: '收益曲线和期末持仓，不含逐笔成交']
+
+  Indexes {
+    (user_id, created_at) [name: 'idx_bt_ps_user']
+  }
+  Note: '已保存的组合策略及最近一次收盘回测'
+}
+
+Table gn_factor_combo {
+  combo_id    varchar(64)  [pk, note: '组合ID']
+  user_id     varchar(64)  [not null, note: '用户ID']
+  name        varchar(128) [not null, note: '组合名称']
+  config_json mediumtext   [not null, note: 'baseUniverseId / combineMode / factors']
+  created_at  datetime(3)  [not null, default: `CURRENT_TIMESTAMP(3)`, note: '创建时间']
+
+  Indexes {
+    (user_id, created_at) [name: 'idx_gn_fc_user']
+  }
+  Note: '用户保存的因子词典动态组合'
+}
+
+Ref fk_bt_job_user: bt_job.user_id > gn_user.user_id
+Ref fk_bt_strategy_user: bt_portfolio_strategy.user_id > gn_user.user_id
+Ref fk_gn_combo_user: gn_factor_combo.user_id > gn_user.user_id

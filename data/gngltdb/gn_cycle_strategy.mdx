@@ -1,0 +1,29 @@
+---
+title: "gn_cycle_strategy（周期策略）"
+sidebarTitle: "gn_cycle_strategy（周期策略）"
+description: "索引：idx_gcs_user (user_id, created_at)，idx_gcs_share (share_flag, public_flag, cum_return)。"
+---
+
+- 说明: 周期策略配置、收益快照、公开/分享标记
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `strategy_id` | varchar(64) PK | 策略 ID |
+| `user_id` | varchar(64) | 用户标识 |
+| `name` | varchar(32) | 名称 |
+| `description` | varchar(128) | 描述 |
+| `public_flag` | tinyint | 公开标记，默认 1 |
+| `share_flag` | tinyint | 分享标记，默认 1 |
+| `factor_combo_json` | mediumtext | 因子组合 JSON |
+| `request_json` | mediumtext | 周期配置 JSON |
+| `result_json` | longtext | 结果快照 |
+| `signal_count` | int | 信号个数，默认 0 |
+| `day_change_pct` | double | 当日涨跌幅 |
+| `best_avg_return` | double | 最佳平均收益 |
+| `best_avg_period` | int | 最佳平均收益对应持有期 |
+| `best_win_rate` | double | 最佳胜率 |
+| `best_win_period` | int | 最佳胜率对应持有期 |
+| `cum_return` | double | 累计收益 |
+| `created_at` | bigint | 创建时间 epoch ms |
+| `updated_at` | bigint | 更新时间 |

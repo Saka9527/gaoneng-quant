@@ -44,14 +44,14 @@ quant.ths.mode: mirror   # ths=远端同花顺; mirror=gngltdb 副本
 
 ```bash
 # 预热股票池进 Redis/内存
-curl -X POST http://127.0.0.1:8080/api/v1/universe/market-warmup \
+curl -X POST http://127.0.0.1:8861/api/internal/universe/market-warmup \
   -H "Content-Type: application/json" \
   -d "{\"universeId\":\"all_a\",\"lookbackYears\":3,\"limit\":50}"
 
 # 组合回测
-curl -X POST http://127.0.0.1:8080/api/v1/portfolio/run \
+curl -X POST http://127.0.0.1:8861/api/gnquant/portfolio/run \
   -H "Content-Type: application/json" \
   -d "{\"warmupLimit\":50,\"lookbackYears\":3,\"benchmarkCode\":\"000300\"}"
 
-curl http://127.0.0.1:8080/api/v1/cache/stats
+curl http://127.0.0.1:8861/api/internal/cache/stats
 ```

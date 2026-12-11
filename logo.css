@@ -1,4 +1,4 @@
-/* Navbar brand: icon plus Quant wordmark, transparent background. */
+/* Navbar brand: icon only, transparent background. */
 #navbar a[href="/"] img,
 #navbar img[alt],
 header a img[src*="/logo/"] {
@@ -13,7 +13,6 @@ header a img[src*="/logo/"] {
 #navbar a[href="/"] {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
   background: transparent !important;
   text-decoration: none !important;
 }
@@ -24,14 +23,6 @@ header a img[src*="/logo/"] {
 }
 
 #navbar a[href="/"]::after {
-  content: "Quant";
-  font-size: 16px;
-  font-weight: 650;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  color: #111827;
-}
-
-html.dark #navbar a[href="/"]::after {
-  color: #f4f4f5;
+  content: none !important;
+  display: none !important;
 }

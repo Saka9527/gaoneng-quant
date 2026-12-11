@@ -1,24 +1,36 @@
 ---
-title: "bt_portfolio_strategy（组合策略）"
+title: "bt_portfolio_strategy（量化策略）"
+sidebarTitle: "bt_portfolio_strategy（量化策略）"
 description: "索引：idx_bt_ps_user (user_id, created_at)。"
 ---
 
-- 说明: 用户保存的组合策略。工作台保存时写入配置并立刻回测。每个交易日 17:00 行情同步进内存后重跑，更新最近一次收益和持仓。失败不覆盖上一份成功结果
+- 说明: 量化策略的交易模型和因子组合，以及创建以来收益日更快照。保存时写入配置并立刻回测。刷新失败不覆盖上一份成功结果
 - 引擎: InnoDB
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
 | `strategy_id` | varchar(64) PK | 组合策略 ID |
-| `user_id` | varchar(64) | `X-User-Id` |
-| `name` | varchar(128) | 策略名称 |
-| `config_json` | mediumtext | 交易配置 JSON |
+| `user_id` | varchar(64) | 用户标识 |
+| `name` | varchar(128) | 策略名称，最多 10 字 |
+| `description` | varchar(128) | 策略描述，最多 50 字 |
+| `config_json` | mediumtext | 交易模型 JSON |
+| `factor_combo_json` | mediumtext | 因子组合 JSON，刷新时按日拉取成分 |
 | `created_at` | bigint | 创建时间 epoch ms |
 | `updated_at` | datetime(3) | 自动更新 |
 | `last_run_at` | bigint | 最近一次回测完成时间 |
 | `last_status` | varchar(16) | `SUCCESS` / `FAILED` |
-| `last_error` | varchar(2000) | 失败原因 |
-| `as_of_date` | date | 回测截止日 |
-| `total_return` / `annualized_return` / `max_drawdown` / `sharpe_ratio` | double | 列表用的收益摘要 |
+| `last_error` | varchar(2000) | 最近一次失败原因 |
+| `as_of_date` | date | 最近一次回测截止日 |
+| `total_return` | double | 创建后累计收益 |
+| `annualized_return` | double | 创建后年化收益 |
+| `today_return` | double | 今日收益 |
+| `benchmark_return` | double | 同期基准累计收益 |
+| `win_rate` | double | 胜率 |
+| `payoff_ratio` | double | 盈亏比 |
+| `max_drawdown` | double | 最大回撤，正数 |
+| `sharpe_ratio` | double | 夏普 |
+| `running_days` | int | 运行交易日数 |
 | `holding_count` | int | 期末持仓只数 |
-| `result_json` | longtext | 净值曲线和期末持仓。不含逐笔成交 |
-
+| `result_json` | longtext | 创建以来收益曲线和期末持仓 |
+| `public_flag` | tinyint | 公开后允许搜索，默认 1 |
+| `share_flag` | tinyint | 分享到策略广场，默认 1 |

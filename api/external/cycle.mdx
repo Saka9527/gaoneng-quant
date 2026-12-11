@@ -1,0 +1,28 @@
+---
+title: "周期回测外部接口"
+sidebarTitle: "周期回测"
+description: "周期策略：多持股周期并行回测。与量化组合回测分开。"
+---
+
+基础路径：`/api/gnquant/cycle`。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/meta` | 持股周期预设与约束，供定制页勾选 |
+| POST | `/run` | 同步周期策略回测，一次计算多个持股周期的统计和历史交易明细 |
+
+`GET /meta` 返回：
+
+| 字段 | 值 |
+|------|----|
+| `holdingPeriods` | 预设持股周期：1、2、3、5、10、20、30、60 |
+| `maxHoldingPeriods` | 8，最多可同时计算的持股周期数 |
+| `minHoldingPeriodDays` | 1 |
+| `maxHoldingPeriodDays` | 99 |
+| `defaultLookbackYears` | 1 |
+| `buyTiming` | `NEXT_OPEN`，因子组合成员信号日的次一交易日开盘买入 |
+| `sellTiming` | `HOLD_PERIOD_OPEN`，买入日后第 N 个交易日开盘卖出 |
+
+`POST /run` 须提供多因子选股条件 `calcType`、`gltFactorGroupItemList`、`start`，或直接传 `dailySelections`。`calcType` 为 `0` 时取交集，为 `1` 时取并集。分组内 `isExclude` 为 `1` 时排除该因子命中的股票。
+
+已保存的周期回测和周期策略由 [周期策略](/api/external/cycle-strategy) 读写。

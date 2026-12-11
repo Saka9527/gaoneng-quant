@@ -1,0 +1,39 @@
+---
+title: "外部表"
+sidebarTitle: "外部表"
+description: "外部接口按策略编号、回测编号或组合编号读写的业务表，库为 gngltdb。"
+---
+
+这些表由外部接口读写，返回给产品端。内部行情表不在本页。
+
+| 表 | 用途 | 外部接口 |
+|----|------|----------|
+| [`bt_portfolio_strategy`](/data/gngltdb/bt_portfolio_strategy) | 量化策略配置、公开/分享标记、创建以来收益 | 量化策略保存、列表、详情、更新、公开、分享、广场、总览、榜单、搜索 |
+| [`bt_strategy_position`](/data/gngltdb/bt_strategy_position) | 量化策略交易持仓 | 量化策略持仓 |
+| [`bt_strategy_rebalance`](/data/gngltdb/bt_strategy_rebalance) | 量化策略调仓记录 | 量化策略调仓 |
+| [`bt_strategy_selection`](/data/gngltdb/bt_strategy_selection) | 量化策略选股结果 | 量化策略选股、总览热门股和领涨股 |
+| [`bt_job`](/data/gngltdb/bt_job) | 组合回测任务摘要 | 同步组合回测 |
+| [`bt_trade_model`](/data/gngltdb/bt_trade_model) | 交易模型选项和默认值 | 组合回测元数据 |
+| [`gn_quant_backtest`](/data/gngltdb/gn_quant_backtest) | 已保存的量化回测 | 量化回测保存、列表、详情、更新 |
+| [`gn_cycle_strategy`](/data/gngltdb/gn_cycle_strategy) | 周期策略配置、收益快照、公开/分享标记 | 周期策略保存、列表、详情、更新、公开、分享、广场、总览、搜索 |
+| [`gn_cycle_signal`](/data/gngltdb/gn_cycle_signal) | 周期策略信号 | 周期策略信号、总览周期热门股和领涨股 |
+| [`gn_cycle_backtest`](/data/gngltdb/gn_cycle_backtest) | 已保存的周期回测 | 周期回测保存、列表、详情、更新、历史交易 |
+| [`gn_factor_combo`](/data/gngltdb/gn_factor_combo) | 动态组合配置和涨幅快照 | 动态组合列表、详情、广场、热门组合、搜索 |
+| [`gn_factor`](/data/gngltdb/gn_factor) | 因子名称和目录字段 | 策略保存时读取因子名称 |
+| [`gn_factor_signal`](/data/gngltdb/gn_factor_signal) | 因子信号、名称、价格和涨跌幅 | 动态组合成员、组合刷新前的成分读取 |
+| [`gn_strategy`](/data/gngltdb/gn_strategy) | 榜单策略 | 榜单策略详情、搜索 |
+| [`gn_strategy_nav`](/data/gngltdb/gn_strategy_nav) | 榜单策略净值 | 榜单策略详情 |
+| [`gn_strategy_position`](/data/gngltdb/gn_strategy_position) | 榜单策略持仓 | 榜单策略详情 |
+
+## 不纳入外部策略表
+
+| 表 | 原因 |
+|----|------|
+| `gn_user` | 用户信息由其他项目维护 |
+| `gn_user_browse` | 用户浏览记录 |
+| `gn_user_follow` | 用户关注关系 |
+| `gn_search_history` | 用户搜索历史 |
+| `gn_strategy_push` | 按用户记录的推送开关 |
+| `gn_strategy_rebalance` | 榜单策略调仓种子数据，当前外部详情接口不读取 |
+
+外部保存、更新和详情接口直接读写上表。对应接口见 [外部接口](/api/external/overview)。

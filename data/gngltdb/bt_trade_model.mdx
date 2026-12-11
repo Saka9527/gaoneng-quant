@@ -1,0 +1,17 @@
+---
+title: "bt_trade_model（交易模型选项）"
+sidebarTitle: "bt_trade_model（交易模型选项）"
+description: "主键 (scope, item_key)。外部接口：组合回测元数据。"
+---
+
+- 说明: 交易模型可选项与默认值，启动时装入内存。表在部署时建好
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `scope` | varchar(32) | `default` 为默认值，其余为下拉分组 |
+| `item_key` | varchar(64) | 默认参数名，或选项编号 |
+| `item_value` | varchar(512) | 默认值或选项值 |
+| `label` | varchar(128) | 下拉显示名 |
+| `sort_no` | int | 同一分组内的顺序 |
+| `extra` | varchar(512) | 附加说明，如仓位模式提示 |

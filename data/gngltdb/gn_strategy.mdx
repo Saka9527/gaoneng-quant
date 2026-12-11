@@ -1,0 +1,28 @@
+---
+title: "gn_strategy（榜单策略）"
+sidebarTitle: "gn_strategy（榜单策略）"
+description: "索引：idx_gn_strategy_order (display_order, status)。外部接口：榜单策略详情、搜索。"
+---
+
+- 说明: 策略榜单
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `strategy_id` | varchar(64) PK | 策略 ID |
+| `name` | varchar(128) | 展示名称 |
+| `hangzhou_name` | varchar(128) | 杭州高能策略名称，不可改 |
+| `summary` | varchar(1024) | 策略简介 |
+| `intro_html` | mediumtext | 介绍正文 |
+| `video_url` | varchar(512) | 介绍视频地址 |
+| `video_cover_url` | varchar(512) | 视频封面地址 |
+| `sell_type` | tinyint | 卖出时点：0 = T+1 开盘，1 = T+1 收盘 |
+| `display_order` | int | 展示顺序，越小越靠前 |
+| `status` | varchar(16) | `ONLINE` / `OFFLINE` |
+| `ret_since_create` | decimal(12,4) | 创建以来收益 |
+| `ret_annual` | decimal(12,4) | 年化收益 |
+| `ret_today` | decimal(12,4) | 当日收益 |
+| `win_rate` | decimal(12,4) | 胜率 |
+| `profit_loss_ratio` | varchar(32) | 盈亏比 |
+| `created_at` | datetime(3) | 创建时间 |
+| `updated_at` | datetime(3) | 自动更新 |

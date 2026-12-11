@@ -2,47 +2,347 @@
   "openapi": "3.0.1",
   "info": {
     "title": "Quant Backtest Service",
-    "description": "量化回测单体服务 API（桌面客户端 / 产品工作台）。\n\n- 统一响应：`{ success, code, message, data, timestamp }`\n- 演示用户头：`X-User-Id`\n- 文档快照与 ApiPost 集合：`docs/api/`（`python scripts/export_api_docs.py` 刷新）\n- 导入 ApiPost：`docs/api/apipost.collection.json` 或 `openapi.json`\n",
+    "description": "量化回测服务 API。\n\n- 外部接口前缀：`/api/gnquant`\n- 内部接口前缀：`/api/internal`\n- 统一响应：`{ result: { code, msg }, data }`，成功时 `code` 为 0，`msg` 为「查询成功」\n- 列表和详情按策略编号、回测编号或组合编号取数\n",
     "contact": {
-      "name": "java-quant-backtest"
+      "name": "gaoneng-quant-backtest"
     },
     "version": "v1"
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:8080",
+      "url": "http://127.0.0.1:8861",
       "description": "本地"
+    },
+    {
+      "url": "http://118.196.8.10:8861",
+      "description": "线上"
     }
   ],
   "tags": [
     {
-      "name": "Portfolio Backtest",
-      "description": "多标的组合回测（时间区间/对比指数/买卖择时/仓位控制）",
-      "x-group": "组合回测"
+      "name": "External Product",
+      "description": "产品端外部接口"
     },
     {
-      "name": "System",
-      "description": "健康检查 / 证券搜索 / 缓存",
-      "x-group": "系统"
+      "name": "External Cycle Strategy",
+      "description": "周期策略：多持股周期并行回测（因子成分买卖）"
     },
     {
-      "name": "Factor Combo",
-      "description": "因子词典交并集组合选股",
-      "x-group": "因子组合"
+      "name": "Internal Product",
+      "description": "产品内部刷新接口"
     },
     {
-      "name": "Universe Files",
-      "description": "文件股票池 / 因子成分股",
-      "x-group": "股票池"
+      "name": "Internal Paper",
+      "description": "盘中模拟内部行情写入"
+    },
+    {
+      "name": "Internal Factor Combo",
+      "description": "选股因子交并集组合"
+    },
+    {
+      "name": "External Portfolio",
+      "description": "多标的组合回测（时间区间/对比指数/买卖择时/仓位控制）"
+    },
+    {
+      "name": "Internal Factor Catalog",
+      "description": "选股因子目录"
+    },
+    {
+      "name": "Internal Ops",
+      "description": "内部运维接口"
+    },
+    {
+      "name": "External Paper Trading",
+      "description": "盘中模拟：复用策略交易设置，按间隔评估卖出"
     }
   ],
   "paths": {
-    "/api/v1/universe/market-warmup": {
+    "/api/gnquant/quant/strategies/{id}": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "量化策略详情",
+        "operationId": "quantStrategy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "更新量化策略",
+        "operationId": "updateQuantStrategy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuantStrategyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/quant/backtests/{id}": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "量化策略回测详情",
+        "operationId": "quantBacktest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "更新量化策略回测，覆盖原记录",
+        "operationId": "updateQuantBacktest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuantSaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/strategies/{id}": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "周期策略详情",
+        "operationId": "cycleStrategy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "更新周期策略参数",
+        "operationId": "updateCycleStrategy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CycleStrategyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/backtests/{id}": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "周期策略回测详情",
+        "operationId": "cycleBacktest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "更新周期策略回测，覆盖原记录",
+        "operationId": "updateCycleBacktest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CycleSaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/universe/market-warmup": {
       "post": {
         "tags": [
-          "Universe Files"
+          "Internal Ops"
         ],
-        "summary": "预热全市场/因子池面板到内存",
+        "summary": "预热全市场面板",
         "operationId": "marketWarmup",
         "requestBody": {
           "content": {
@@ -56,29 +356,95 @@
         },
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "OK",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMarketWarmup"
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
           }
+        }
+      }
+    },
+    "/api/internal/universe/market-backtest": {
+      "post": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "面板向量回测",
+        "operationId": "marketBacktest",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketBacktestRequest"
+              }
+            }
+          },
+          "required": true
         },
-        "x-mint": {
-          "href": "/api-reference/universe-files/marketWarmup",
-          "metadata": {
-            "title": "预热全市场/因子池面板到内存",
-            "sidebarTitle": "预热全市场/因子池面板到内存"
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
           }
         }
       }
     },
-    "/api/v1/product/factor-combo/save": {
+    "/api/internal/sectors/refresh": {
       "post": {
         "tags": [
-          "Factor Combo"
+          "Internal Ops"
+        ],
+        "summary": "刷新板块行业成分",
+        "operationId": "refreshSectors",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/product/refresh": {
+      "post": {
+        "tags": [
+          "Internal Product"
+        ],
+        "summary": "刷新动态组合、周期策略和量化策略快照",
+        "operationId": "refresh",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/product/factor-combo/save": {
+      "post": {
+        "tags": [
+          "Internal Factor Combo"
         ],
         "summary": "保存动态因子组合",
         "operationId": "save",
@@ -94,103 +460,30 @@
         },
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "OK",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseComboSaved"
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
           }
-        },
-        "x-mint": {
-          "href": "/api-reference/factor-combo/save",
-          "metadata": {
-            "title": "保存动态因子组合",
-            "sidebarTitle": "保存动态因子组合"
-          }
         }
       }
     },
-    "/api/v1/product/factor-combo/refresh-sectors": {
+    "/api/internal/product/factor-combo/preview": {
       "post": {
         "tags": [
-          "Factor Combo"
+          "Internal Factor Combo"
         ],
-        "summary": "从 lm_ths_db 刷新板块/行业成分信号",
-        "operationId": "refreshSectors",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseSectorRefresh"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/factor-combo/refreshSectors",
-          "metadata": {
-            "title": "从 lm_ths_db 刷新板块/行业成分信号",
-            "sidebarTitle": "从 lm_ths_db 刷新板块/行业成分信号"
-          }
-        }
-      }
-    },
-    "/api/v1/product/factor-combo/preview": {
-      "post": {
-        "tags": [
-          "Factor Combo"
-        ],
-        "summary": "预览因子组合今日估选",
+        "summary": "预览因子组合今日估选（经选股服务）",
         "operationId": "preview",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/FactorCombo"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseFactorPreview"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/factor-combo/preview",
-          "metadata": {
-            "title": "预览因子组合今日估选",
-            "sidebarTitle": "预览因子组合今日估选"
-          }
-        }
-      }
-    },
-    "/api/v1/portfolio/submit": {
-      "post": {
-        "tags": [
-          "Portfolio Backtest"
-        ],
-        "summary": "异步提交组合回测；轮询 GET /jobs/{jobId}",
-        "operationId": "submit",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PortfolioTradeConfig"
+                "$ref": "#/components/schemas/StockSet"
               }
             }
           },
@@ -200,61 +493,28 @@
           "200": {
             "description": "OK",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseBacktestJobView"
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/portfolio-backtest/submit",
-          "metadata": {
-            "title": "异步提交组合回测；轮询 GET /jobs/{jobId}",
-            "sidebarTitle": "异步提交组合回测；轮询 GET /jobs/{jobId}"
           }
         }
       }
     },
-    "/api/v1/portfolio/strategies": {
-      "get": {
-        "tags": [
-          "Portfolio Backtest"
-        ],
-        "summary": "我的已保存策略，含最近收益摘要",
-        "operationId": "list_2",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseListSavedStrategy"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/portfolio-backtest/list_2",
-          "metadata": {
-            "title": "我的已保存策略，含最近收益摘要",
-            "sidebarTitle": "我的已保存策略，含最近收益摘要"
-          }
-        }
-      },
+    "/api/internal/product/factor-combo/constituents": {
       "post": {
         "tags": [
-          "Portfolio Backtest"
+          "Internal Factor Combo"
         ],
-        "summary": "保存策略并立刻回测，写入最近收益和持仓",
-        "operationId": "save_1",
+        "summary": "按日取因子组合成分股详情",
+        "operationId": "constituents",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SaveRequest"
+                "$ref": "#/components/schemas/ConstituentsBody"
               }
             }
           },
@@ -262,29 +522,323 @@
         },
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "OK",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseSavedStrategy"
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
           }
-        },
-        "x-mint": {
-          "href": "/api-reference/portfolio-backtest/save_1",
-          "metadata": {
-            "title": "保存策略并立刻回测，写入最近收益和持仓",
-            "sidebarTitle": "保存策略并立刻回测，写入最近收益和持仓"
+        }
+      }
+    },
+    "/api/internal/portfolio/warm-hot": {
+      "post": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "预热组合回测热数据",
+        "operationId": "warmHot",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
           }
         }
       }
     },
-    "/api/v1/portfolio/run": {
+    "/api/internal/portfolio/strategies/refresh": {
       "post": {
         "tags": [
-          "Portfolio Backtest"
+          "Internal Ops"
+        ],
+        "summary": "刷新全部量化策略",
+        "operationId": "refreshStrategies",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/portfolio/hot-path-stats/reset": {
+      "post": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "清零热路径累计",
+        "operationId": "resetHotPathStats",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/paper/quotes": {
+      "post": {
+        "tags": [
+          "Internal Paper"
+        ],
+        "summary": "向默认行情板推送最新价快照",
+        "operationId": "quotes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/RealtimeQuote"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/quant/strategies": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "按策略编号读取量化策略",
+        "operationId": "listQuantStrategies",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "保存量化策略",
+        "operationId": "saveQuantStrategy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuantStrategyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/quant/strategies/{id}/share": {
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "分享或撤销分享量化策略",
+        "operationId": "quantShare",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enabled",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/quant/strategies/{id}/public": {
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "公开或撤销公开量化策略",
+        "operationId": "quantPublic",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enabled",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/quant/backtests": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "按回测编号读取量化策略回测列表",
+        "operationId": "listQuantBacktests",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "保存量化策略回测",
+        "operationId": "saveQuantBacktest",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuantSaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/portfolio/run": {
+      "post": {
+        "tags": [
+          "External Portfolio"
         ],
         "summary": "同步组合回测；摘要写入 bt_job，响应含全部成交，成交不落库",
         "operationId": "run",
@@ -292,7 +846,10 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PortfolioTradeConfig"
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object"
+                }
               }
             }
           },
@@ -300,405 +857,622 @@
         },
         "responses": {
           "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponsePortfolioRun"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/portfolio-backtest/run",
-          "metadata": {
-            "title": "同步组合回测；摘要写入 bt_job，响应含全部成交，成交不落库",
-            "sidebarTitle": "同步组合回测；摘要写入 bt_job，响应含全部成交，成交不落库"
-          }
-        }
-      }
-    },
-    "/api/v1/universe": {
-      "get": {
-        "tags": [
-          "Universe Files"
-        ],
-        "summary": "列出可用股票池（全A + factors/*.txt）",
-        "operationId": "list",
-        "responses": {
-          "200": {
             "description": "OK",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseListUniverseInfo"
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
           }
-        },
-        "x-mint": {
-          "href": "/api-reference/universe-files/list",
-          "metadata": {
-            "title": "列出可用股票池（全A + factors/*.txt）",
-            "sidebarTitle": "列出可用股票池（全A + factors/*.txt）"
-          }
         }
       }
     },
-    "/api/v1/universe/{universeId}": {
-      "get": {
+    "/api/gnquant/paper/strategies/{strategyId}/stop": {
+      "post": {
         "tags": [
-          "Universe Files"
+          "External Paper Trading"
         ],
-        "summary": "查看股票池详情与样例代码",
-        "operationId": "detail",
-        "parameters": [
-          {
-            "name": "universeId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "股票池编号"
-            },
-            "description": "股票池编号"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseUniverseDetail"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/universe-files/detail",
-          "metadata": {
-            "title": "查看股票池详情与样例代码",
-            "sidebarTitle": "查看股票池详情与样例代码"
-          }
-        }
-      }
-    },
-    "/api/v1/universe/{universeId}/codes": {
-      "get": {
-        "tags": [
-          "Universe Files"
-        ],
-        "summary": "读取股票池全部代码（来自文件，按 mtime 缓存）",
-        "operationId": "codes",
-        "parameters": [
-          {
-            "name": "universeId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "股票池编号"
-            },
-            "description": "股票池编号"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "description": "返回代码条数"
-            },
-            "description": "返回代码条数"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseListString"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/universe-files/codes",
-          "metadata": {
-            "title": "读取股票池全部代码（来自文件，按 mtime 缓存）",
-            "sidebarTitle": "读取股票池全部代码（来自文件，按 mtime 缓存）"
-          }
-        }
-      }
-    },
-    "/api/v1/universe/market-panel": {
-      "get": {
-        "tags": [
-          "Universe Files"
-        ],
-        "summary": "查看已预热的全市场面板",
-        "operationId": "marketPanelStatus",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMarketPanel"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/universe-files/marketPanelStatus",
-          "metadata": {
-            "title": "查看已预热的全市场面板",
-            "sidebarTitle": "查看已预热的全市场面板"
-          }
-        }
-      }
-    },
-    "/api/v1/ths/status": {
-      "get": {
-        "tags": [
-          "System"
-        ],
-        "summary": "同花顺数据源状态",
-        "operationId": "thsStatus",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseThsStatus"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/system/thsStatus",
-          "metadata": {
-            "title": "同花顺数据源状态",
-            "sidebarTitle": "同花顺数据源状态"
-          }
-        }
-      }
-    },
-    "/api/v1/ths/securities": {
-      "get": {
-        "tags": [
-          "System"
-        ],
-        "summary": "同花顺证券搜索（代码/名称）",
-        "operationId": "searchThs",
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "证券代码或名称"
-            },
-            "description": "证券代码或名称"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "default": 20,
-              "description": "返回条数，默认 20"
-            },
-            "description": "返回条数，默认 20"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseListThsSecurity"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/system/searchThs",
-          "metadata": {
-            "title": "同花顺证券搜索（代码/名称）",
-            "sidebarTitle": "同花顺证券搜索（代码/名称）"
-          }
-        }
-      }
-    },
-    "/api/v1/product/factor-combo": {
-      "get": {
-        "tags": [
-          "Factor Combo"
-        ],
-        "summary": "我的已存因子组合",
-        "operationId": "list_1",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseListSavedCombo"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/factor-combo/list_1",
-          "metadata": {
-            "title": "我的已存因子组合",
-            "sidebarTitle": "我的已存因子组合"
-          }
-        }
-      }
-    },
-    "/api/v1/portfolio/strategies/{strategyId}": {
-      "get": {
-        "tags": [
-          "Portfolio Backtest"
-        ],
-        "summary": "读取已保存策略的配置、收益曲线和期末持仓",
-        "operationId": "get",
+        "summary": "停止盘中模拟",
+        "operationId": "stop",
         "parameters": [
           {
             "name": "strategyId",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string",
-              "description": "策略编号"
-            },
-            "description": "策略编号"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseSavedStrategy"
-                }
-              }
+              "type": "string"
             }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/portfolio-backtest/get",
-          "metadata": {
-            "title": "读取已保存策略的配置、收益曲线和期末持仓",
-            "sidebarTitle": "读取已保存策略的配置、收益曲线和期末持仓"
-          }
-        }
-      }
-    },
-    "/api/v1/portfolio/meta": {
-      "get": {
-        "tags": [
-          "Portfolio Backtest"
-        ],
-        "summary": "回测交易模型配置枚举与默认值（对应选股回测右侧面板）",
-        "operationId": "meta",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponsePortfolioMeta"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/portfolio-backtest/meta",
-          "metadata": {
-            "title": "回测交易模型配置枚举与默认值（对应选股回测右侧面板）",
-            "sidebarTitle": "回测交易模型配置枚举与默认值（对应选股回测右侧面板）"
-          }
-        }
-      }
-    },
-    "/api/v1/portfolio/jobs/{jobId}": {
-      "get": {
-        "tags": [
-          "Portfolio Backtest"
-        ],
-        "summary": "查询组合回测任务（含异步进度 stage/progressPct）",
-        "operationId": "job",
-        "parameters": [
-          {
-            "name": "jobId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "任务编号"
-            },
-            "description": "任务编号"
           }
         ],
         "responses": {
           "200": {
             "description": "OK",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseBacktestJobView"
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
           }
-        },
-        "x-mint": {
-          "href": "/api-reference/portfolio-backtest/job",
-          "metadata": {
-            "title": "查询组合回测任务（含异步进度 stage/progressPct）",
-            "sidebarTitle": "查询组合回测任务（含异步进度 stage/progressPct）"
+        }
+      }
+    },
+    "/api/gnquant/paper/strategies/{strategyId}/start": {
+      "post": {
+        "tags": [
+          "External Paper Trading"
+        ],
+        "summary": "按策略持仓与交易设置启动盘中模拟",
+        "operationId": "start",
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
           }
         }
       }
     },
-    "/api/v1/portfolio/jobs/{jobId}/trades": {
+    "/api/gnquant/cycle/strategies": {
       "get": {
         "tags": [
-          "Portfolio Backtest"
+          "External Product"
         ],
-        "summary": "分页查询成交明细（只读本次进程内存）",
-        "operationId": "trades",
+        "summary": "按策略编号读取周期策略",
+        "operationId": "listCycleStrategies",
         "parameters": [
           {
-            "name": "jobId",
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "保存周期策略",
+        "operationId": "saveCycleStrategy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CycleStrategyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/strategies/{id}/share": {
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "分享或撤销分享周期策略",
+        "operationId": "cycleShare",
+        "parameters": [
+          {
+            "name": "id",
             "in": "path",
             "required": true,
             "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enabled",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/strategies/{id}/public": {
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "公开或撤销公开周期策略",
+        "operationId": "cyclePublic",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enabled",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/run": {
+      "post": {
+        "tags": [
+          "External Cycle Strategy"
+        ],
+        "summary": "同步周期策略回测：多持股周期统计 + 历史交易明细",
+        "operationId": "run_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CycleTradeConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/backtests": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "按回测编号读取周期策略回测列表",
+        "operationId": "listCycleBacktests",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "保存周期策略回测",
+        "operationId": "saveCycleBacktest",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CycleSaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/universe/market-panel": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "已预热面板状态",
+        "operationId": "marketPanelStatus",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/ths/status": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "同花顺数据源状态",
+        "operationId": "thsStatus",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/product/factors": {
+      "get": {
+        "tags": [
+          "Internal Factor Catalog"
+        ],
+        "summary": "列出在线选股因子",
+        "operationId": "list",
+        "parameters": [
+          {
+            "name": "l1",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "l2",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
               "type": "string",
-              "description": "任务编号"
-            },
-            "description": "任务编号"
+              "default": "change"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/product/factors/categories": {
+      "get": {
+        "tags": [
+          "Internal Factor Catalog"
+        ],
+        "summary": "因子分类（一级/二级）",
+        "operationId": "categories",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/portfolio/submit-limit-stats": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "回测提交限流快照",
+        "operationId": "submitLimitStats",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/portfolio/hot-path-stats": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "热路径命中率",
+        "operationId": "hotPathStats",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/health": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "健康检查",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/cache/stats": {
+      "get": {
+        "tags": [
+          "Internal Ops"
+        ],
+        "summary": "行情缓存统计",
+        "operationId": "cacheStats",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/search": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "搜索量化策略、周期策略、动态组合和榜单策略",
+        "operationId": "search",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "all"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/search/home": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "搜索未输入时的热门推荐",
+        "operationId": "searchHome",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/quant/strategies/{id}/selections": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "量化策略选股结果",
+        "operationId": "selections",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           },
           {
             "name": "limit",
@@ -707,10 +1481,8 @@
             "schema": {
               "type": "integer",
               "format": "int32",
-              "default": 50,
-              "description": "每页条数，默认 50，最大 2000"
-            },
-            "description": "每页条数，默认 50，最大 2000"
+              "default": 20
+            }
           },
           {
             "name": "offset",
@@ -719,85 +1491,796 @@
             "schema": {
               "type": "integer",
               "format": "int32",
-              "default": 0,
-              "description": "跳过条数，0 为最新成交"
-            },
-            "description": "跳过条数，0 为最新成交"
+              "default": 0
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "OK",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseTradePage"
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/portfolio-backtest/trades",
-          "metadata": {
-            "title": "分页查询成交明细（只读本次进程内存）",
-            "sidebarTitle": "分页查询成交明细（只读本次进程内存）"
           }
         }
       }
     },
-    "/api/v1/health": {
+    "/api/gnquant/quant/strategies/{id}/rebalances": {
       "get": {
         "tags": [
-          "System"
+          "External Product"
         ],
-        "summary": "健康检查",
-        "operationId": "health",
+        "summary": "量化策略调仓记录",
+        "operationId": "rebalances",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "OK",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseHealth"
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/system/health",
-          "metadata": {
-            "title": "健康检查",
-            "sidebarTitle": "健康检查"
           }
         }
       }
     },
-    "/api/v1/cache/stats": {
+    "/api/gnquant/quant/strategies/{id}/positions": {
       "get": {
         "tags": [
-          "System"
+          "External Product"
         ],
-        "summary": "行情缓存统计（Caffeine + Redis）",
-        "operationId": "cacheStats",
+        "summary": "量化策略交易持仓",
+        "operationId": "positions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "OK",
             "content": {
-              "application/json": {
+              "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ApiResponseCacheStats"
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
                 }
               }
             }
           }
-        },
-        "x-mint": {
-          "href": "/api-reference/system/cacheStats",
-          "metadata": {
-            "title": "行情缓存统计（Caffeine + Redis）",
-            "sidebarTitle": "行情缓存统计（Caffeine + Redis）"
+        }
+      }
+    },
+    "/api/gnquant/quant/plaza": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "策略广场中的量化策略",
+        "operationId": "quantPlaza",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/portfolio/meta": {
+      "get": {
+        "tags": [
+          "External Portfolio"
+        ],
+        "summary": "回测交易模型配置枚举与默认值（对应选股回测右侧面板）",
+        "operationId": "meta",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/paper": {
+      "get": {
+        "tags": [
+          "External Paper Trading"
+        ],
+        "summary": "进行中的盘中模拟会话",
+        "operationId": "list_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/paper/strategies/{strategyId}": {
+      "get": {
+        "tags": [
+          "External Paper Trading"
+        ],
+        "summary": "盘中模拟持仓、待卖原因与已成交卖出",
+        "operationId": "status",
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/overview/quant-leading-stocks": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "量化策略领涨股，按日涨幅降序",
+        "operationId": "quantLeadingStocks",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/overview/quant-hot-stocks": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "量化策略热门股，按关联策略数降序",
+        "operationId": "quantHotStocks",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/overview/quant-boards/{board}": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "量化策略榜单：annual、today、sinceCreate、stable、winRate",
+        "operationId": "quantBoard",
+        "parameters": [
+          {
+            "name": "board",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/overview/hot-quant": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "热门量化策略，按创建后收益取前30",
+        "operationId": "hotQuant",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/overview/hot-cycle": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "热门周期策略，按累计收益取前30",
+        "operationId": "hotCycle",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/overview/hot-combos": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "热门动态组合，按5日涨幅取前30",
+        "operationId": "hotCombos",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/overview/cycle-leading-stocks": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "周期策略领涨股，按日涨幅降序",
+        "operationId": "cycleLeadingStocks",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/overview/cycle-hot-stocks": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "周期策略热门股，按关联策略数降序",
+        "operationId": "cycleHotStocks",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/strategies/{id}/signals": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "周期策略今日信号或指定日信号",
+        "operationId": "cycleSignals",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/strategies/{id}/history": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "周期策略历史信号",
+        "operationId": "cycleHistory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/plaza": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "策略广场中的周期策略",
+        "operationId": "cyclePlaza",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/meta": {
+      "get": {
+        "tags": [
+          "External Cycle Strategy"
+        ],
+        "summary": "周期策略回测元数据（预设持股周期等）",
+        "operationId": "meta_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/backtests/{id}/trades": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "周期回测历史交易明细",
+        "operationId": "cycleBacktestTrades",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/combos": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "按组合编号读取动态组合",
+        "operationId": "listCombos",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/combos/{id}": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "动态组合详情",
+        "operationId": "combo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/combos/plaza": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "策略广场中的动态组合",
+        "operationId": "comboPlaza",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/boards/{id}": {
+      "get": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "榜单策略详情",
+        "operationId": "board",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
           }
         }
       }
@@ -805,135 +2288,31 @@
   },
   "components": {
     "schemas": {
-      "AdminStrategyUpdate": {
+      "DailySelection": {
         "type": "object",
         "properties": {
-          "summary": {
-            "type": "string",
-            "description": "摘要"
+          "date": {
+            "type": "string"
           },
-          "introHtml": {
-            "type": "string",
-            "description": "介绍正文"
-          },
-          "videoUrl": {
-            "type": "string",
-            "description": "视频地址"
-          },
-          "videoCoverUrl": {
-            "type": "string",
-            "description": "封面地址"
-          },
-          "displayOrder": {
-            "type": "integer",
-            "format": "int32",
-            "description": "展示顺序"
-          },
-          "status": {
-            "type": "string",
-            "description": "状态"
-          },
-          "sellType": {
-            "type": "integer",
-            "format": "int32",
-            "description": "卖出类型"
+          "codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
-      "ApiResponseMapStringObject": {
+      "Detail": {
         "type": "object",
         "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
+          "factorId": {
+            "type": "object"
           },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
+          "factorName": {
+            "type": "string"
           },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "object"
-            },
-            "description": "业务数据"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "MarketWarmupRequest": {
-        "type": "object",
-        "properties": {
-          "universeId": {
-            "type": "string",
-            "description": "股票池编号"
-          },
-          "limit": {
-            "type": "integer",
-            "format": "int32",
-            "description": "预热股票上限"
-          },
-          "lookbackYears": {
-            "type": "integer",
-            "format": "int32",
-            "description": "回看年数"
-          },
-          "startDate": {
-            "type": "string",
-            "description": "开始日期"
-          },
-          "endDate": {
-            "type": "string",
-            "description": "结束日期"
-          },
-          "forwardAdjust": {
-            "type": "boolean",
-            "description": "是否前复权"
-          }
-        }
-      },
-      "MarketBacktestRequest": {
-        "type": "object",
-        "properties": {
-          "universeId": {
-            "type": "string",
-            "description": "股票池编号"
-          },
-          "shortMa": {
-            "type": "integer",
-            "format": "int32",
-            "description": "短均线天数"
-          },
-          "longMa": {
-            "type": "integer",
-            "format": "int32",
-            "description": "长均线天数"
-          },
-          "feeRate": {
-            "type": "number",
-            "format": "double",
-            "description": "佣金率"
-          },
-          "slippage": {
-            "type": "number",
-            "format": "double",
-            "description": "滑点"
-          },
-          "parallel": {
-            "type": "boolean",
-            "description": "是否并行计算"
-          },
-          "keepAll": {
-            "type": "boolean",
-            "description": "是否保留全部结果"
+          "isExclude": {
+            "type": "string"
           }
         }
       },
@@ -941,23 +2320,19 @@
         "type": "object",
         "properties": {
           "baseUniverseId": {
-            "type": "string",
-            "description": "基准股票池编号"
+            "type": "string"
           },
           "combineMode": {
-            "type": "string",
-            "description": "交并集方式，INTERSECT 为交集，UNION 为并集"
+            "type": "string"
           },
           "factors": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/FactorCondition"
-            },
-            "description": "因子条件"
+            }
           },
           "empty": {
-            "type": "boolean",
-            "description": "是否没有可用因子"
+            "type": "boolean"
           }
         }
       },
@@ -965,36 +2340,355 @@
         "type": "object",
         "properties": {
           "factorId": {
-            "type": "string",
-            "description": "因子编号"
+            "type": "string"
           },
           "op": {
-            "type": "string",
-            "description": "比较算子"
+            "type": "string"
           },
           "field": {
-            "type": "string",
-            "description": "取值字段"
+            "type": "string"
           },
           "min": {
             "type": "number",
-            "format": "double",
-            "description": "下限"
+            "format": "double"
           },
           "max": {
             "type": "number",
-            "format": "double",
-            "description": "上限"
+            "format": "double"
           },
           "percentileLow": {
             "type": "number",
-            "format": "double",
-            "description": "分位下限"
+            "format": "double"
           },
           "percentileHigh": {
             "type": "number",
-            "format": "double",
-            "description": "分位上限"
+            "format": "double"
+          }
+        }
+      },
+      "GroupItem": {
+        "type": "object",
+        "properties": {
+          "calcType": {
+            "type": "string"
+          },
+          "gltFactorGroupDetailList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Detail"
+            }
+          }
+        }
+      },
+      "PortfolioTradeConfig": {
+        "type": "object",
+        "properties": {
+          "lookbackYears": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "benchmarkCode": {
+            "type": "string"
+          },
+          "buyDate": {
+            "type": "string"
+          },
+          "buyTime": {
+            "type": "string"
+          },
+          "buyPriority": {
+            "type": "string"
+          },
+          "buySignal": {
+            "type": "string"
+          },
+          "sellOnIndicator": {
+            "type": "boolean"
+          },
+          "sellSignal": {
+            "type": "string"
+          },
+          "holdingPeriodDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "initialCash": {
+            "type": "number",
+            "format": "double"
+          },
+          "feeRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "slippage": {
+            "type": "number",
+            "format": "double"
+          },
+          "positionMode": {
+            "type": "string"
+          },
+          "positionRatio": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxStockWeight": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxHoldings": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxDailyBuys": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dailySelections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailySelection"
+            }
+          },
+          "stopLoss": {
+            "type": "number",
+            "format": "double"
+          },
+          "takeProfit": {
+            "type": "number",
+            "format": "double"
+          },
+          "takeProfitTrail": {
+            "type": "number",
+            "format": "double"
+          },
+          "peakTrail": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "QuantStrategyRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "publicFlag": {
+            "type": "boolean"
+          },
+          "shareFlag": {
+            "type": "boolean"
+          },
+          "config": {
+            "$ref": "#/components/schemas/PortfolioTradeConfig"
+          },
+          "factorCombo": {
+            "$ref": "#/components/schemas/FactorCombo"
+          },
+          "calcType": {
+            "type": "string"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupItem"
+            }
+          },
+          "start": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ApiResponseMapStringObject": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "#/components/schemas/Result"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "Result": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "msg": {
+            "type": "string"
+          }
+        }
+      },
+      "QuantSaveRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "config": {
+            "$ref": "#/components/schemas/PortfolioTradeConfig"
+          },
+          "factorCombo": {
+            "$ref": "#/components/schemas/FactorCombo"
+          },
+          "calcType": {
+            "type": "string"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupItem"
+            }
+          },
+          "start": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CycleStrategyRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "publicFlag": {
+            "type": "boolean"
+          },
+          "shareFlag": {
+            "type": "boolean"
+          },
+          "config": {
+            "$ref": "#/components/schemas/CycleTradeConfig"
+          }
+        }
+      },
+      "CycleTradeConfig": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "lookbackYears": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "holdingPeriods": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "factorCombo": {
+            "$ref": "#/components/schemas/FactorCombo"
+          },
+          "dailySelections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DailySelection"
+            }
+          },
+          "calcType": {
+            "type": "string"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupItem"
+            }
+          },
+          "start": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CycleSaveRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "config": {
+            "$ref": "#/components/schemas/CycleTradeConfig"
+          }
+        }
+      },
+      "MarketWarmupRequest": {
+        "type": "object",
+        "properties": {
+          "universeId": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lookbackYears": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "forwardAdjust": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MarketBacktestRequest": {
+        "type": "object",
+        "properties": {
+          "universeId": {
+            "type": "string"
+          },
+          "shortMa": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "longMa": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "feeRate": {
+            "type": "number",
+            "format": "double"
+          },
+          "slippage": {
+            "type": "number",
+            "format": "double"
+          },
+          "parallel": {
+            "type": "boolean"
+          },
+          "keepAll": {
+            "type": "boolean"
           }
         }
       },
@@ -1002,3161 +2696,132 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string",
-            "description": "组合名称"
+            "type": "string"
           },
-          "config": {
-            "description": "因子组合",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorCombo"
-              }
-            ]
-          }
-        }
-      },
-      "PortfolioTradeConfig": {
-        "type": "object",
-        "description": "交易配置",
-        "properties": {
-          "universeId": {
-            "type": "string",
-            "description": "股票池编号"
+          "calcType": {
+            "type": "string"
           },
-          "candidateCodes": {
+          "gltFactorGroupItemList": {
             "type": "array",
             "items": {
-              "type": "string"
-            },
-            "description": "指定股票代码。有因子组合时不使用"
+              "$ref": "#/components/schemas/GroupItem"
+            }
           },
-          "lookbackYears": {
+          "start": {
             "type": "integer",
-            "format": "int32",
-            "description": "回看年数"
-          },
-          "startDate": {
-            "type": "string",
-            "description": "开始日期"
-          },
-          "endDate": {
-            "type": "string",
-            "description": "结束日期"
-          },
-          "forwardAdjust": {
-            "type": "boolean",
-            "description": "是否前复权"
-          },
-          "benchmarkCode": {
-            "type": "string",
-            "description": "对比指数代码"
-          },
-          "buyTiming": {
-            "type": "string",
-            "description": "买入时机"
-          },
-          "buyPriority": {
-            "type": "string",
-            "description": "买入排序"
-          },
-          "buySignal": {
-            "type": "string",
-            "description": "买入信号"
-          },
-          "sellOnIndicator": {
-            "type": "boolean",
-            "description": "是否按指标卖出"
-          },
-          "sellSignal": {
-            "type": "string",
-            "description": "卖出信号"
-          },
-          "holdingPeriodDays": {
-            "type": "integer",
-            "format": "int32",
-            "description": "持股天数"
-          },
-          "initialCash": {
-            "type": "number",
-            "format": "double",
-            "description": "初始资金"
-          },
-          "feeRate": {
-            "type": "number",
-            "format": "double",
-            "description": "佣金率"
-          },
-          "slippage": {
-            "type": "number",
-            "format": "double",
-            "description": "滑点"
-          },
-          "stampTaxRate": {
-            "type": "number",
-            "format": "double",
-            "description": "印花税率"
-          },
-          "positionMode": {
-            "type": "string",
-            "description": "仓位模式"
-          },
-          "positionRatio": {
-            "type": "number",
-            "format": "double",
-            "description": "仓位比例"
-          },
-          "maxStockWeight": {
-            "type": "number",
-            "format": "double",
-            "description": "单票权重上限"
-          },
-          "maxHoldings": {
-            "type": "integer",
-            "format": "int32",
-            "description": "最大持仓数"
-          },
-          "maxDailyBuys": {
-            "type": "integer",
-            "format": "int32",
-            "description": "每日最多买入"
-          },
-          "shortMa": {
-            "type": "integer",
-            "format": "int32",
-            "description": "短均线天数"
-          },
-          "longMa": {
-            "type": "integer",
-            "format": "int32",
-            "description": "长均线天数"
-          },
-          "warmupLimit": {
-            "type": "integer",
-            "format": "int32",
-            "description": "预热股票上限"
-          },
-          "tPlusOne": {
-            "type": "boolean",
-            "description": "是否启用 T+1"
-          },
-          "limitRules": {
-            "type": "boolean",
-            "description": "是否启用涨跌停规则"
-          },
-          "rebalance": {
-            "type": "string",
-            "description": "再平衡方式"
-          },
-          "excludeSt": {
-            "type": "boolean",
-            "description": "是否排除 ST"
-          },
-          "momentumTopPct": {
-            "type": "number",
-            "format": "double",
-            "description": "动量截面保留比例"
-          },
-          "minFloatMktCapYi": {
-            "type": "number",
-            "format": "double",
-            "description": "最低流通市值，单位亿"
-          },
-          "maxSameIndustry": {
-            "type": "integer",
-            "format": "int32",
-            "description": "同行业持仓上限"
-          },
-          "factorCombo": {
-            "description": "因子组合。设置后优先于股票池和指定代码",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorCombo"
-              }
-            ]
+            "format": "int32"
           }
         }
       },
-      "ApiResponseBacktestJobView": {
+      "StockSet": {
         "type": "object",
         "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
+          "calcType": {
+            "type": "string"
           },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupItem"
+            }
+          },
+          "start": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ConstituentsBody": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "calcType": {
+            "type": "string"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GroupItem"
+            }
+          },
+          "start": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "RealtimeQuote": {
+        "type": "object",
+        "properties": {
           "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "任务",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/BacktestJobView"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "BacktestJobView": {
-        "type": "object",
-        "properties": {
-          "jobId": {
-            "type": "string",
-            "description": "任务编号，pf_ 加 16 位十六进制"
-          },
-          "status": {
-            "type": "string",
-            "description": "任务状态：PENDING、RUNNING、SUCCESS、FAILED"
-          },
-          "clientRequestId": {
-            "type": "string",
-            "description": "客户端请求号"
-          },
-          "createdAt": {
-            "type": "integer",
-            "format": "int64",
-            "description": "创建时间，毫秒"
-          },
-          "finishedAt": {
-            "type": "integer",
-            "format": "int64",
-            "description": "结束时间，毫秒"
-          },
-          "error": {
-            "type": "string",
-            "description": "失败原因。成功时为空"
-          },
-          "result": {
-            "description": "结果摘要",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/JobSummary"
-              }
-            ]
-          },
-          "stage": {
-            "type": "string",
-            "description": "阶段。完成为 DONE，失败为 FAILED"
-          },
-          "progressPct": {
-            "type": "integer",
-            "format": "int32",
-            "description": "进度，0 到 100"
-          },
-          "hasFullReport": {
-            "type": "boolean",
-            "description": "内存中是否仍保留完整报告"
-          }
-        }
-      },
-      "SaveRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "策略名称"
-          },
-          "config": {
-            "description": "交易配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PortfolioTradeConfig"
-              }
-            ]
-          }
-        }
-      },
-      "ApiResponseListUniverseInfo": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UniverseInfo"
-            },
-            "description": "股票池列表"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "UniverseInfo": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "股票池编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "股票池名称"
-          },
-          "relativePath": {
-            "type": "string",
-            "description": "相对路径"
-          },
-          "count": {
-            "type": "integer",
-            "format": "int32",
-            "description": "股票只数"
-          },
-          "mtimeMs": {
-            "type": "integer",
-            "format": "int64",
-            "description": "修改时间，毫秒"
-          },
-          "type": {
-            "type": "string",
-            "description": "股票池类型"
-          }
-        }
-      },
-      "ApiResponseListString": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "股票代码"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "ApiResponseListThsSecurity": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ThsSecurity"
-            },
-            "description": "证券列表"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "ThsSecurity": {
-        "type": "object",
-        "properties": {
-          "secId": {
-            "type": "string",
-            "description": "证券内部编号"
-          },
-          "secCode": {
-            "type": "string",
-            "description": "证券代码"
-          },
-          "name": {
-            "type": "string",
-            "description": "证券名称"
-          },
-          "thsCode": {
-            "type": "string",
-            "description": "同花顺代码"
-          },
-          "marketCode": {
-            "type": "string",
-            "description": "市场代码"
-          },
-          "assetType": {
-            "type": "string",
-            "description": "资产类型"
-          }
-        }
-      },
-      "ApiResponseWatchlistPage": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "业务数据",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WatchlistPage"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "FactorCard": {
-        "type": "object",
-        "properties": {
-          "factorId": {
-            "type": "string",
-            "description": "因子编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "名称"
-          },
-          "description": {
-            "type": "string",
-            "description": "说明"
-          },
-          "categoryL1": {
-            "type": "string",
-            "description": "一级分类"
-          },
-          "categoryL2": {
-            "type": "string",
-            "description": "二级分类"
-          },
-          "signalCount": {
-            "type": "integer",
-            "format": "int32",
-            "description": "信号数量"
-          },
-          "dayChangePct": {
-            "type": "number",
-            "format": "double",
-            "description": "当日涨跌幅"
-          },
-          "followed": {
-            "type": "boolean",
-            "description": "是否已关注"
-          },
-          "pinned": {
-            "type": "boolean",
-            "description": "是否置顶"
-          },
-          "active": {
-            "type": "boolean",
-            "description": "是否启用"
-          },
-          "typeLabel": {
-            "type": "string",
-            "description": "类型名称"
-          }
-        }
-      },
-      "NavPoint": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "description": "日期"
-          },
-          "value": {
-            "type": "number",
-            "format": "double",
-            "description": "数值"
-          }
-        }
-      },
-      "StrategyCard": {
-        "type": "object",
-        "properties": {
-          "strategyId": {
-            "type": "string",
-            "description": "策略编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "名称"
-          },
-          "summary": {
-            "type": "string",
-            "description": "摘要"
-          },
-          "sellType": {
-            "type": "integer",
-            "format": "int32",
-            "description": "卖出类型"
-          },
-          "sellTypeLabel": {
-            "type": "string",
-            "description": "卖出类型名称"
-          },
-          "retSinceCreate": {
-            "type": "number",
-            "format": "double",
-            "description": "创建以来收益"
-          },
-          "retAnnual": {
-            "type": "number",
-            "format": "double",
-            "description": "年化收益"
-          },
-          "retToday": {
-            "type": "number",
-            "format": "double",
-            "description": "当日收益"
-          },
-          "winRate": {
-            "type": "number",
-            "format": "double",
-            "description": "胜率"
-          },
-          "profitLossRatio": {
-            "type": "string",
-            "description": "盈亏比"
-          },
-          "followed": {
-            "type": "boolean",
-            "description": "是否已关注"
-          },
-          "pinned": {
-            "type": "boolean",
-            "description": "是否置顶"
-          },
-          "pushEnabled": {
-            "type": "boolean",
-            "description": "是否开启推送"
-          },
-          "curve": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/NavPoint"
-            },
-            "description": "净值曲线"
-          },
-          "benchCurve": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/NavPoint"
-            },
-            "description": "基准净值"
-          }
-        }
-      },
-      "WatchlistPage": {
-        "type": "object",
-        "properties": {
-          "factors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FactorCard"
-            },
-            "description": "因子条件"
-          },
-          "strategies": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StrategyCard"
-            },
-            "description": "策略列表"
-          },
-          "emptyHint": {
-            "type": "string",
-            "description": "空列表说明"
-          }
-        }
-      },
-      "ApiResponseListStrategyCard": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StrategyCard"
-            },
-            "description": "业务数据"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "ApiResponseStrategyDetail": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "业务数据",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/StrategyDetail"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "DistItem": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "名称"
-          },
-          "count": {
-            "type": "integer",
-            "format": "int32",
-            "description": "数量"
-          },
-          "weightPct": {
-            "type": "number",
-            "format": "double",
-            "description": "权重百分比"
-          }
-        }
-      },
-      "PositionRow": {
-        "type": "object",
-        "properties": {
-          "secCode": {
-            "type": "string",
-            "description": "证券代码"
-          },
-          "secName": {
-            "type": "string",
-            "description": "证券名称"
-          },
-          "weightPct": {
-            "type": "number",
-            "format": "double",
-            "description": "权重百分比"
-          },
-          "costPrice": {
-            "type": "number",
-            "format": "double",
-            "description": "成本价"
+            "type": "string"
           },
           "lastPrice": {
             "type": "number",
-            "format": "double",
-            "description": "最新价"
+            "format": "double"
           },
-          "pnlPct": {
+          "open": {
             "type": "number",
-            "format": "double",
-            "description": "盈亏比例"
+            "format": "double"
           },
-          "industry": {
-            "type": "string",
-            "description": "行业"
-          }
-        }
-      },
-      "RebalanceRow": {
-        "type": "object",
-        "properties": {
-          "rebalanceAt": {
-            "type": "string",
-            "description": "调仓时间"
-          },
-          "action": {
-            "type": "string",
-            "description": "动作"
-          },
-          "secCode": {
-            "type": "string",
-            "description": "证券代码"
-          },
-          "secName": {
-            "type": "string",
-            "description": "证券名称"
-          },
-          "price": {
+          "high": {
             "type": "number",
-            "format": "double",
-            "description": "价格"
+            "format": "double"
           },
-          "weightPct": {
+          "low": {
             "type": "number",
-            "format": "double",
-            "description": "权重百分比"
+            "format": "double"
           },
-          "remark": {
-            "type": "string",
-            "description": "备注"
-          }
-        }
-      },
-      "StrategyDetail": {
-        "type": "object",
-        "properties": {
-          "strategyId": {
-            "type": "string",
-            "description": "策略编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "名称"
-          },
-          "hangzhouName": {
-            "type": "string",
-            "description": "展示名称"
-          },
-          "summary": {
-            "type": "string",
-            "description": "摘要"
-          },
-          "introHtml": {
-            "type": "string",
-            "description": "介绍正文"
-          },
-          "videoUrl": {
-            "type": "string",
-            "description": "视频地址"
-          },
-          "videoCoverUrl": {
-            "type": "string",
-            "description": "封面地址"
-          },
-          "sellType": {
-            "type": "integer",
-            "format": "int32",
-            "description": "卖出类型"
-          },
-          "sellTypeLabel": {
-            "type": "string",
-            "description": "卖出类型名称"
-          },
-          "followed": {
-            "type": "boolean",
-            "description": "是否已关注"
-          },
-          "pushEnabled": {
-            "type": "boolean",
-            "description": "是否开启推送"
-          },
-          "metrics": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "number",
-              "format": "double"
-            },
-            "description": "指标"
-          },
-          "curve": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/NavPoint"
-            },
-            "description": "净值曲线"
-          },
-          "benchCurve": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/NavPoint"
-            },
-            "description": "基准净值"
-          },
-          "positions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PositionRow"
-            },
-            "description": "持仓"
-          },
-          "rebalances": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/RebalanceRow"
-            },
-            "description": "调仓记录"
-          },
-          "industryDist": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DistItem"
-            },
-            "description": "行业分布"
-          },
-          "contribProfit": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DistItem"
-            },
-            "description": "盈利贡献"
-          },
-          "contribLoss": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DistItem"
-            },
-            "description": "亏损贡献"
-          }
-        }
-      },
-      "ApiResponseListSearchHit": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SearchHit"
-            },
-            "description": "业务数据"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "SearchHit": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "类型"
-          },
-          "id": {
-            "type": "string",
-            "description": "编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "名称"
-          },
-          "subtitle": {
-            "type": "string",
-            "description": "副标题"
-          },
-          "href": {
-            "type": "string",
-            "description": "链接"
-          }
-        }
-      },
-      "ApiResponseListMapStringObject": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": {
-                "type": "object"
-              }
-            },
-            "description": "业务数据"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "ApiResponsePersonalCenter": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "业务数据",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PersonalCenter"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "PersonalCenter": {
-        "type": "object",
-        "properties": {
-          "userId": {
-            "type": "string",
-            "description": "用户编号"
-          },
-          "displayName": {
-            "type": "string",
-            "description": "显示名称"
-          },
-          "factorFollowCount": {
-            "type": "integer",
-            "format": "int32",
-            "description": "关注的因子数"
-          },
-          "strategyFollowCount": {
-            "type": "integer",
-            "format": "int32",
-            "description": "关注的策略数"
-          },
-          "pushCount": {
-            "type": "integer",
-            "format": "int32",
-            "description": "推送条数"
-          },
-          "backtestCount": {
-            "type": "integer",
-            "format": "int32",
-            "description": "回测次数"
-          },
-          "maxFactorFollow": {
-            "type": "integer",
-            "format": "int32",
-            "description": "因子关注上限"
-          },
-          "maxStrategyFollow": {
-            "type": "integer",
-            "format": "int32",
-            "description": "策略关注上限"
-          },
-          "maxPush": {
-            "type": "integer",
-            "format": "int32",
-            "description": "推送上限"
-          },
-          "factors": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FactorCard"
-            },
-            "description": "因子条件"
-          },
-          "strategies": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StrategyCard"
-            },
-            "description": "策略列表"
-          },
-          "recentJobs": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": {
-                "type": "object"
-              }
-            },
-            "description": "最近任务"
-          },
-          "rebalanceMessages": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": {
-                "type": "object"
-              }
-            },
-            "description": "调仓消息"
-          },
-          "recentBrowse": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FactorCard"
-            },
-            "description": "最近浏览"
-          }
-        }
-      },
-      "ApiResponseListFactorCard": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FactorCard"
-            },
-            "description": "业务数据"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "ApiResponseFactorDetail": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "业务数据",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorDetail"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "FactorDetail": {
-        "type": "object",
-        "properties": {
-          "factorId": {
-            "type": "string",
-            "description": "因子编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "名称"
-          },
-          "description": {
-            "type": "string",
-            "description": "说明"
-          },
-          "categoryL1": {
-            "type": "string",
-            "description": "一级分类"
-          },
-          "categoryL2": {
-            "type": "string",
-            "description": "二级分类"
-          },
-          "typeLabel": {
-            "type": "string",
-            "description": "类型名称"
-          },
-          "followed": {
-            "type": "boolean",
-            "description": "是否已关注"
-          },
-          "active": {
-            "type": "boolean",
-            "description": "是否启用"
-          },
-          "dayChangePct": {
+          "prevClose": {
             "type": "number",
-            "format": "double",
-            "description": "当日涨跌幅"
+            "format": "double"
           },
-          "signalCount": {
+          "limitDown": {
+            "type": "number",
+            "format": "double"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "epochMs": {
             "type": "integer",
-            "format": "int32",
-            "description": "信号数量"
-          },
-          "stageReturns": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "number",
-              "format": "double"
-            },
-            "description": "阶段收益"
-          },
-          "equityCurve": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/NavPoint"
-            },
-            "description": "权益曲线"
-          },
-          "benchCurve": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/NavPoint"
-            },
-            "description": "基准净值"
-          },
-          "signals": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FactorSignalRow"
-            },
-            "description": "信号明细"
-          },
-          "industryDist": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DistItem"
-            },
-            "description": "行业分布"
-          },
-          "marketDist": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/DistItem"
-            },
-            "description": "市场分布"
-          }
-        }
-      },
-      "FactorSignalRow": {
-        "type": "object",
-        "properties": {
-          "secCode": {
-            "type": "string",
-            "description": "证券代码"
-          },
-          "secName": {
-            "type": "string",
-            "description": "证券名称"
-          },
-          "lastPrice": {
-            "type": "number",
-            "format": "double",
-            "description": "最新价"
-          },
-          "changePct": {
-            "type": "number",
-            "format": "double",
-            "description": "涨跌幅"
-          },
-          "amount": {
-            "type": "number",
-            "format": "double",
-            "description": "成交额"
-          },
-          "turnover": {
-            "type": "number",
-            "format": "double",
-            "description": "换手率"
-          },
-          "marketCap": {
-            "type": "number",
-            "format": "double",
-            "description": "总市值"
-          },
-          "pe": {
-            "type": "number",
-            "format": "double",
-            "description": "市盈率"
-          },
-          "volumeRatio": {
-            "type": "number",
-            "format": "double",
-            "description": "量比"
-          },
-          "industry": {
-            "type": "string",
-            "description": "行业"
-          },
-          "market": {
-            "type": "string",
-            "description": "市场"
-          }
-        }
-      },
-      "ApiResponseFactorHover": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "业务数据",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorHover"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
-          }
-        }
-      },
-      "FactorHover": {
-        "type": "object",
-        "properties": {
-          "factorId": {
-            "type": "string",
-            "description": "因子编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "名称"
-          },
-          "description": {
-            "type": "string",
-            "description": "说明"
-          },
-          "signalCount": {
-            "type": "integer",
-            "format": "int32",
-            "description": "信号数量"
-          },
-          "dayChangePct": {
-            "type": "number",
-            "format": "double",
-            "description": "当日涨跌幅"
-          },
-          "followed": {
-            "type": "boolean",
-            "description": "是否已关注"
-          },
-          "leaders": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/LeaderStock"
-            },
-            "description": "领涨股票"
-          }
-        }
-      },
-      "LeaderStock": {
-        "type": "object",
-        "properties": {
-          "secCode": {
-            "type": "string",
-            "description": "证券代码"
-          },
-          "secName": {
-            "type": "string",
-            "description": "证券名称"
-          },
-          "changePct": {
-            "type": "number",
-            "format": "double",
-            "description": "涨跌幅"
-          }
-        }
-      },
-      "AdminStrategyRow": {
-        "type": "object",
-        "properties": {
-          "strategyId": {
-            "type": "string",
-            "description": "策略编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "名称"
-          },
-          "hangzhouName": {
-            "type": "string",
-            "description": "展示名称"
-          },
-          "displayOrder": {
-            "type": "integer",
-            "format": "int32",
-            "description": "展示顺序"
-          },
-          "status": {
-            "type": "string",
-            "description": "状态"
-          },
-          "videoUrl": {
-            "type": "string",
-            "description": "视频地址"
-          },
-          "videoCoverUrl": {
-            "type": "string",
-            "description": "封面地址"
-          }
-        }
-      },
-      "ApiResponseListAdminStrategyRow": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AdminStrategyRow"
-            },
-            "description": "业务数据"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
+            "format": "int64"
           }
         }
       },
       "ApiResponseObject": {
         "type": "object",
         "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
+          "result": {
+            "$ref": "#/components/schemas/Result"
           },
           "data": {
-            "type": "object",
-            "description": "业务数据"
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64",
-            "description": "服务器时间，毫秒"
+            "type": "object"
           }
         }
       },
-      "LabeledOption": {
+      "ApiResponseListMapStringObject": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "选项编号"
-          },
-          "label": {
-            "type": "string",
-            "description": "显示名"
-          }
-        }
-      },
-      "YearPreset": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "选项编号"
-          },
-          "years": {
-            "type": "integer",
-            "description": "回看年数",
-            "format": "int32"
-          },
-          "label": {
-            "type": "string",
-            "description": "显示名"
-          }
-        }
-      },
-      "BenchmarkOption": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "指数代码"
-          },
-          "name": {
-            "type": "string",
-            "description": "指数名称"
-          }
-        }
-      },
-      "PositionModeOption": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "选项编号"
-          },
-          "label": {
-            "type": "string",
-            "description": "显示名"
-          },
-          "tip": {
-            "type": "string",
-            "description": "补充说明"
-          }
-        }
-      },
-      "ValueOption": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number",
-            "description": "选项值"
-          },
-          "label": {
-            "type": "string",
-            "description": "显示名"
-          }
-        }
-      },
-      "EquityPoint": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "description": "交易日"
-          },
-          "equity": {
-            "type": "number",
-            "description": "组合权益"
-          },
-          "benchmarkEquity": {
-            "type": "number",
-            "description": "对比指数权益"
-          },
-          "drawdown": {
-            "type": "number",
-            "description": "回撤，取正数"
-          }
-        }
-      },
-      "HoldingRow": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "证券代码"
-          },
-          "shares": {
-            "type": "number",
-            "description": "股数"
-          },
-          "cost": {
-            "type": "number",
-            "description": "成本价"
-          },
-          "price": {
-            "type": "number",
-            "description": "最新收盘价，没有行情时为 0"
-          },
-          "marketValue": {
-            "type": "number",
-            "description": "市值，股数乘以价格"
-          },
-          "holdDays": {
-            "type": "integer",
-            "description": "持有天数",
-            "format": "int32"
-          }
-        }
-      },
-      "TradeFill": {
-        "type": "object",
-        "properties": {
-          "index": {
-            "type": "integer",
-            "description": "序号，从 1 开始。含买入，所以条数不少于卖出笔数",
-            "format": "int32"
-          },
-          "code": {
-            "type": "string",
-            "description": "证券代码"
-          },
-          "side": {
-            "type": "string",
-            "description": "方向，BUY 或 SELL"
-          },
-          "date": {
-            "type": "string",
-            "description": "成交日"
-          },
-          "price": {
-            "type": "number",
-            "description": "成交价，已含成本"
-          },
-          "shares": {
-            "type": "number",
-            "description": "股数"
-          },
-          "amount": {
-            "type": "number",
-            "description": "成交金额"
-          },
-          "pnl": {
-            "type": "number",
-            "description": "盈亏金额。买入为 0"
-          },
-          "returnPct": {
-            "type": "number",
-            "description": "收益率。买入为 0"
-          },
-          "holdDays": {
-            "type": "integer",
-            "description": "持有天数。买入为 0",
-            "format": "int32"
-          }
-        }
-      },
-      "PortfolioRunData": {
-        "type": "object",
-        "description": "同步回测结果",
-        "properties": {
-          "jobId": {
-            "type": "string",
-            "description": "任务编号，pf_ 加 16 位十六进制"
-          },
-          "universeId": {
-            "type": "string",
-            "description": "股票池编号"
-          },
-          "benchmarkCode": {
-            "type": "string",
-            "description": "对比指数代码"
-          },
-          "candidateCount": {
-            "type": "integer",
-            "description": "候选股票数",
-            "format": "int32"
-          },
-          "tradingDays": {
-            "type": "integer",
-            "description": "交易日数",
-            "format": "int32"
-          },
-          "loadMs": {
-            "type": "integer",
-            "description": "装载耗时，毫秒",
-            "format": "int64"
-          },
-          "computeMs": {
-            "type": "integer",
-            "description": "计算耗时，毫秒",
-            "format": "int64"
-          },
-          "initialCash": {
-            "type": "number",
-            "description": "初始资金"
-          },
-          "finalEquity": {
-            "type": "number",
-            "description": "期末权益"
-          },
-          "totalReturn": {
-            "type": "number",
-            "description": "区间收益率，期末权益除以期初资金再减 1"
-          },
-          "benchmarkReturn": {
-            "type": "number",
-            "description": "对比指数收益率。指数缺失时按等权收盘"
-          },
-          "maxDrawdown": {
-            "type": "number",
-            "description": "最大回撤，取正数"
-          },
-          "annualizedReturn": {
-            "type": "number",
-            "description": "年化收益率。(1+区间收益) 的 252/交易日 次方，再减 1"
-          },
-          "sharpeRatio": {
-            "type": "number",
-            "description": "夏普比率。日收益扣除 0.02/252 后取均值，除以总体标准差，再乘以根号 252。不足两段时为 0"
-          },
-          "turnover": {
-            "type": "number",
-            "description": "日均单边换手。单边换手为权重变动绝对值之和的一半，含现金"
-          },
-          "tradeCount": {
-            "type": "integer",
-            "description": "完成卖出的笔数",
-            "format": "int32"
-          },
-          "winTrades": {
-            "type": "integer",
-            "description": "盈利卖出笔数",
-            "format": "int32"
-          },
-          "winRate": {
-            "type": "number",
-            "description": "胜率"
-          },
-          "holdingPeriodDays": {
-            "type": "integer",
-            "description": "配置的持股天数",
-            "format": "int32"
-          },
-          "avgTradeReturn": {
-            "type": "number",
-            "description": "平均单笔收益率"
-          },
-          "payoffRatio": {
-            "type": "number",
-            "description": "平均盈利除以平均亏损的绝对值"
-          },
-          "maxTradeReturn": {
-            "type": "number",
-            "description": "单笔最大收益率"
-          },
-          "minTradeReturn": {
-            "type": "number",
-            "description": "单笔最小收益率"
-          },
-          "rejectedBuys": {
-            "type": "integer",
-            "description": "拒绝买入次数",
-            "format": "int32"
-          },
-          "rejectedSells": {
-            "type": "integer",
-            "description": "拒绝卖出次数",
-            "format": "int32"
-          },
-          "equityCurve": {
-            "type": "array",
-            "description": "权益曲线",
-            "items": {
-              "$ref": "#/components/schemas/EquityPoint"
-            }
-          },
-          "trades": {
-            "type": "array",
-            "description": "成交明细",
-            "items": {
-              "$ref": "#/components/schemas/TradeFill"
-            }
-          },
-          "holdingsSnapshot": {
-            "type": "array",
-            "description": "期末持仓",
-            "items": {
-              "$ref": "#/components/schemas/HoldingRow"
-            }
-          },
-          "config": {
-            "description": "本次使用的交易配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PortfolioTradeConfig"
-              }
-            ]
-          }
-        }
-      },
-      "JobSummary": {
-        "type": "object",
-        "description": "写入任务表的结果摘要",
-        "properties": {
-          "type": {
-            "type": "string",
-            "description": "结果类型，PORTFOLIO"
-          },
-          "strategyName": {
-            "type": "string",
-            "description": "策略名称，PORTFOLIO"
-          },
-          "symbol": {
-            "type": "string",
-            "description": "标的，这里是股票池编号"
-          },
-          "dataSource": {
-            "type": "string",
-            "description": "数据来源说明"
-          },
-          "barCount": {
-            "type": "integer",
-            "description": "候选股票数",
-            "format": "int32"
-          },
-          "candidateCount": {
-            "type": "integer",
-            "description": "候选股票数",
-            "format": "int32"
-          },
-          "tradingDays": {
-            "type": "integer",
-            "description": "交易日数",
-            "format": "int32"
-          },
-          "tradeCount": {
-            "type": "integer",
-            "description": "完成卖出的笔数",
-            "format": "int32"
-          },
-          "initialCash": {
-            "type": "number",
-            "description": "初始资金"
-          },
-          "finalEquity": {
-            "type": "number",
-            "description": "期末权益"
-          },
-          "totalReturn": {
-            "type": "number",
-            "description": "区间收益率，期末权益除以期初资金再减 1"
-          },
-          "annualizedReturn": {
-            "type": "number",
-            "description": "年化收益率。(1+区间收益) 的 252/交易日 次方，再减 1"
-          },
-          "maxDrawdown": {
-            "type": "number",
-            "description": "最大回撤，取正数"
-          },
-          "sharpeRatio": {
-            "type": "number",
-            "description": "夏普比率。日收益扣除 0.02/252 后取均值，除以总体标准差，再乘以根号 252。不足两段时为 0"
-          },
-          "turnover": {
-            "type": "number",
-            "description": "日均单边换手。单边换手为权重变动绝对值之和的一半，含现金"
-          },
-          "winRate": {
-            "type": "number",
-            "description": "胜率"
-          },
-          "holdingPeriodDays": {
-            "type": "integer",
-            "description": "配置的持股天数",
-            "format": "int32"
-          },
-          "avgTradeReturn": {
-            "type": "number",
-            "description": "平均单笔收益率"
-          },
-          "payoffRatio": {
-            "type": "number",
-            "description": "平均盈利除以平均亏损的绝对值"
-          },
-          "maxTradeReturn": {
-            "type": "number",
-            "description": "单笔最大收益率"
-          },
-          "minTradeReturn": {
-            "type": "number",
-            "description": "单笔最小收益率"
-          },
-          "profitFactor": {
-            "type": "number",
-            "description": "盈利金额除以亏损金额绝对值。没有亏损时为 0"
-          },
-          "buyHoldReturn": {
-            "type": "number",
-            "description": "对比指数收益率"
-          },
-          "riskFreeRate": {
-            "type": "number",
-            "description": "无风险利率，固定 0.02"
-          },
-          "startDate": {
-            "type": "string",
-            "description": "开始日期"
-          },
-          "endDate": {
-            "type": "string",
-            "description": "结束日期"
-          },
-          "loadMs": {
-            "type": "integer",
-            "description": "装载耗时，毫秒",
-            "format": "int64"
-          },
-          "computeMs": {
-            "type": "integer",
-            "description": "计算耗时，毫秒",
-            "format": "int64"
-          },
-          "rejectedBuys": {
-            "type": "integer",
-            "description": "拒绝买入次数",
-            "format": "int32"
-          },
-          "rejectedSells": {
-            "type": "integer",
-            "description": "拒绝卖出次数",
-            "format": "int32"
-          },
-          "equityCurve": {
-            "type": "array",
-            "description": "权益曲线",
-            "items": {
-              "$ref": "#/components/schemas/EquityPoint"
-            }
-          },
-          "priceSeries": {
-            "type": "array",
-            "description": "价格序列",
-            "items": {
-              "type": "number"
-            }
-          },
-          "trades": {
-            "type": "array",
-            "description": "成交明细",
-            "items": {
-              "$ref": "#/components/schemas/TradeFill"
-            }
-          }
-        }
-      },
-      "StrategySnapshot": {
-        "type": "object",
-        "description": "已保存策略的最近一次结果",
-        "properties": {
-          "startDate": {
-            "type": "string",
-            "description": "开始日期"
-          },
-          "endDate": {
-            "type": "string",
-            "description": "结束日期"
-          },
-          "benchmarkCode": {
-            "type": "string",
-            "description": "对比指数代码"
-          },
-          "candidateCount": {
-            "type": "integer",
-            "description": "候选股票数",
-            "format": "int32"
-          },
-          "tradingDays": {
-            "type": "integer",
-            "description": "交易日数",
-            "format": "int32"
-          },
-          "initialCash": {
-            "type": "number",
-            "description": "初始资金"
-          },
-          "finalEquity": {
-            "type": "number",
-            "description": "期末权益"
-          },
-          "totalReturn": {
-            "type": "number",
-            "description": "区间收益率，期末权益除以期初资金再减 1"
-          },
-          "benchmarkReturn": {
-            "type": "number",
-            "description": "对比指数收益率。指数缺失时按等权收盘"
-          },
-          "annualizedReturn": {
-            "type": "number",
-            "description": "年化收益率。(1+区间收益) 的 252/交易日 次方，再减 1"
-          },
-          "maxDrawdown": {
-            "type": "number",
-            "description": "最大回撤，取正数"
-          },
-          "sharpeRatio": {
-            "type": "number",
-            "description": "夏普比率。日收益扣除 0.02/252 后取均值，除以总体标准差，再乘以根号 252。不足两段时为 0"
-          },
-          "turnover": {
-            "type": "number",
-            "description": "日均单边换手。单边换手为权重变动绝对值之和的一半，含现金"
-          },
-          "tradeCount": {
-            "type": "integer",
-            "description": "完成卖出的笔数",
-            "format": "int32"
-          },
-          "winTrades": {
-            "type": "integer",
-            "description": "盈利卖出笔数",
-            "format": "int32"
-          },
-          "winRate": {
-            "type": "number",
-            "description": "胜率"
-          },
-          "holdingPeriodDays": {
-            "type": "integer",
-            "description": "配置的持股天数",
-            "format": "int32"
-          },
-          "avgTradeReturn": {
-            "type": "number",
-            "description": "平均单笔收益率"
-          },
-          "payoffRatio": {
-            "type": "number",
-            "description": "平均盈利除以平均亏损的绝对值"
-          },
-          "maxTradeReturn": {
-            "type": "number",
-            "description": "单笔最大收益率"
-          },
-          "minTradeReturn": {
-            "type": "number",
-            "description": "单笔最小收益率"
-          },
-          "rejectedBuys": {
-            "type": "integer",
-            "description": "拒绝买入次数",
-            "format": "int32"
-          },
-          "rejectedSells": {
-            "type": "integer",
-            "description": "拒绝卖出次数",
-            "format": "int32"
-          },
-          "loadMs": {
-            "type": "integer",
-            "description": "装载耗时，毫秒",
-            "format": "int64"
-          },
-          "computeMs": {
-            "type": "integer",
-            "description": "计算耗时，毫秒",
-            "format": "int64"
-          },
-          "equityCurve": {
-            "type": "array",
-            "description": "权益曲线",
-            "items": {
-              "$ref": "#/components/schemas/EquityPoint"
-            }
-          },
-          "holdings": {
-            "type": "array",
-            "description": "期末持仓",
-            "items": {
-              "$ref": "#/components/schemas/HoldingRow"
-            }
-          }
-        }
-      },
-      "SavedStrategy": {
-        "type": "object",
-        "description": "已保存的交易策略",
-        "properties": {
-          "strategyId": {
-            "type": "string",
-            "description": "策略编号"
-          },
-          "userId": {
-            "type": "string",
-            "description": "用户编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "策略名称"
-          },
-          "createdAt": {
-            "type": "string",
-            "description": "创建时间"
-          },
-          "lastRunAt": {
-            "type": "string",
-            "description": "最近回测时间"
-          },
-          "lastStatus": {
-            "type": "string",
-            "description": "最近回测状态"
-          },
-          "lastError": {
-            "type": "string",
-            "description": "最近失败原因"
-          },
-          "asOfDate": {
-            "type": "string",
-            "description": "结果截止日期"
-          },
-          "totalReturn": {
-            "type": "number",
-            "description": "区间收益率"
-          },
-          "annualizedReturn": {
-            "type": "number",
-            "description": "年化收益率"
-          },
-          "maxDrawdown": {
-            "type": "number",
-            "description": "最大回撤，取正数"
-          },
-          "sharpeRatio": {
-            "type": "number",
-            "description": "夏普比率"
-          },
-          "holdingCount": {
-            "type": "integer",
-            "description": "持仓只数",
-            "format": "int32"
-          },
-          "config": {
-            "description": "交易配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PortfolioTradeConfig"
-              }
-            ]
-          },
-          "configJson": {
-            "type": "string",
-            "description": "原始配置。配置无法解析时返回"
-          },
           "result": {
-            "description": "最近一次回测结果",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/StrategySnapshot"
-              }
-            ]
-          }
-        }
-      },
-      "PreviewRow": {
-        "type": "object",
-        "properties": {
-          "secCode": {
-            "type": "string",
-            "description": "证券代码"
+            "$ref": "#/components/schemas/Result"
           },
-          "secName": {
-            "type": "string",
-            "description": "证券名称"
-          },
-          "lastPrice": {
-            "type": "number",
-            "description": "最新价"
-          },
-          "changePct": {
-            "type": "number",
-            "description": "涨跌幅"
-          }
-        }
-      },
-      "FactorPreview": {
-        "type": "object",
-        "description": "因子组合预览",
-        "properties": {
-          "count": {
-            "type": "integer",
-            "description": "入选股票数",
-            "format": "int32"
-          },
-          "asOf": {
-            "type": "string",
-            "description": "截止日期"
-          },
-          "combineMode": {
-            "type": "string",
-            "description": "交并集方式，INTERSECT 为交集，UNION 为并集"
-          },
-          "baseUniverseId": {
-            "type": "string",
-            "description": "基准股票池编号"
-          },
-          "factorCount": {
-            "type": "integer",
-            "description": "因子个数",
-            "format": "int32"
-          },
-          "codes": {
+          "data": {
             "type": "array",
-            "description": "入选代码",
-            "items": {
-              "type": "string"
-            }
-          },
-          "preview": {
-            "type": "array",
-            "description": "预览行",
-            "items": {
-              "$ref": "#/components/schemas/PreviewRow"
-            }
-          },
-          "hint": {
-            "type": "string",
-            "description": "补充说明"
-          }
-        }
-      },
-      "ComboSaved": {
-        "type": "object",
-        "properties": {
-          "comboId": {
-            "type": "string",
-            "description": "组合编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "组合名称"
-          },
-          "config": {
-            "description": "因子组合",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorCombo"
-              }
-            ]
-          }
-        }
-      },
-      "SavedCombo": {
-        "type": "object",
-        "properties": {
-          "comboId": {
-            "type": "string",
-            "description": "组合编号"
-          },
-          "name": {
-            "type": "string",
-            "description": "组合名称"
-          },
-          "createdAt": {
-            "type": "string",
-            "description": "创建时间"
-          },
-          "config": {
-            "description": "因子组合",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorCombo"
-              }
-            ]
-          }
-        }
-      },
-      "SectorRefresh": {
-        "type": "object",
-        "properties": {
-          "asOf": {
-            "type": "string",
-            "description": "截止日期"
-          },
-          "industries": {
-            "type": "integer",
-            "description": "行业数量",
-            "format": "int32"
-          },
-          "signalRows": {
-            "type": "integer",
-            "description": "信号行数",
-            "format": "int32"
-          },
-          "legacyAliased": {
-            "type": "integer",
-            "description": "旧别名数量",
-            "format": "int32"
-          },
-          "samples": {
-            "type": "array",
-            "description": "样例",
             "items": {
               "type": "object",
-              "additionalProperties": true
-            }
-          },
-          "source": {
-            "type": "string",
-            "description": "数据来源"
-          }
-        }
-      },
-      "HealthStatus": {
-        "type": "object",
-        "properties": {
-          "ok": {
-            "type": "boolean",
-            "description": "是否正常"
-          },
-          "service": {
-            "type": "string",
-            "description": "服务名"
-          },
-          "mode": {
-            "type": "string",
-            "description": "运行模式"
-          },
-          "version": {
-            "type": "string",
-            "description": "版本"
-          },
-          "marketData": {
-            "type": "string",
-            "description": "行情来源"
-          },
-          "thsMode": {
-            "type": "string",
-            "description": "同花顺读取模式"
-          },
-          "thsEnabled": {
-            "type": "boolean",
-            "description": "同花顺数据源是否启用"
-          },
-          "appDbPersistence": {
-            "type": "boolean",
-            "description": "是否写入业务库"
-          },
-          "docs": {
-            "type": "string",
-            "description": "文档标识"
-          }
-        }
-      },
-      "ThsSourceStatus": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "type": "boolean",
-            "description": "是否启用"
-          },
-          "schemaDocs": {
-            "type": "string",
-            "description": "行情库说明标识"
-          },
-          "readMode": {
-            "type": "string",
-            "description": "读取模式"
-          },
-          "writeDb": {
-            "type": "string",
-            "description": "写入库"
-          },
-          "writeSchemaDocs": {
-            "type": "string",
-            "description": "业务库说明标识"
-          },
-          "persistence": {
-            "type": "boolean",
-            "description": "是否持久化"
-          }
-        }
-      },
-      "CacheStats": {
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "type": "boolean",
-            "description": "缓存是否启用。未启用时只返回该字段"
-          },
-          "hits": {
-            "type": "integer",
-            "description": "命中次数",
-            "format": "int64"
-          },
-          "misses": {
-            "type": "integer",
-            "description": "未命中次数",
-            "format": "int64"
-          },
-          "localEntries": {
-            "type": "integer",
-            "description": "本地缓存条数",
-            "format": "int64"
-          },
-          "localBytesEstimate": {
-            "type": "integer",
-            "description": "本地缓存估算字节",
-            "format": "int64"
-          },
-          "redisConnected": {
-            "type": "boolean",
-            "description": "Redis 是否连通"
-          },
-          "redisWriteBytesAccum": {
-            "type": "integer",
-            "description": "Redis 累计写入字节",
-            "format": "int64"
-          },
-          "ttlHours": {
-            "type": "integer",
-            "description": "过期时间，小时",
-            "format": "int64"
-          }
-        }
-      },
-      "UniverseDetail": {
-        "type": "object",
-        "properties": {
-          "universeId": {
-            "type": "string",
-            "description": "股票池编号"
-          },
-          "path": {
-            "type": "string",
-            "description": "文件路径"
-          },
-          "count": {
-            "type": "integer",
-            "description": "股票只数",
-            "format": "int32"
-          },
-          "mtime": {
-            "type": "string",
-            "description": "修改时间"
-          },
-          "sample": {
-            "type": "array",
-            "description": "代码样例",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "PanelItem": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "description": "面板键"
-          },
-          "universeId": {
-            "type": "string",
-            "description": "股票池编号"
-          },
-          "from": {
-            "type": "string",
-            "description": "开始日期"
-          },
-          "to": {
-            "type": "string",
-            "description": "结束日期"
-          },
-          "loaded": {
-            "type": "integer",
-            "description": "成功装载的股票数",
-            "format": "int32"
-          },
-          "failed": {
-            "type": "integer",
-            "description": "装载失败的股票数",
-            "format": "int32"
-          },
-          "loadMs": {
-            "type": "integer",
-            "description": "装载耗时，毫秒",
-            "format": "int64"
-          },
-          "closeBytes": {
-            "type": "integer",
-            "description": "收盘价占用字节",
-            "format": "int64"
-          }
-        }
-      },
-      "MarketPanelStatus": {
-        "type": "object",
-        "properties": {
-          "panels": {
-            "type": "integer",
-            "description": "已预热面板个数",
-            "format": "int32"
-          },
-          "items": {
-            "type": "array",
-            "description": "面板明细",
-            "items": {
-              "$ref": "#/components/schemas/PanelItem"
-            }
-          }
-        }
-      },
-      "MarketWarmupResult": {
-        "type": "object",
-        "properties": {
-          "universeId": {
-            "type": "string",
-            "description": "股票池编号"
-          },
-          "from": {
-            "type": "string",
-            "description": "开始日期"
-          },
-          "to": {
-            "type": "string",
-            "description": "结束日期"
-          },
-          "requested": {
-            "type": "integer",
-            "description": "请求装载的股票数",
-            "format": "int32"
-          },
-          "loaded": {
-            "type": "integer",
-            "description": "成功装载的股票数",
-            "format": "int32"
-          },
-          "failed": {
-            "type": "integer",
-            "description": "装载失败的股票数",
-            "format": "int32"
-          },
-          "loadMs": {
-            "type": "integer",
-            "description": "装载耗时，毫秒",
-            "format": "int64"
-          },
-          "closeBytes": {
-            "type": "integer",
-            "description": "收盘价占用字节",
-            "format": "int64"
-          },
-          "hint": {
-            "type": "string",
-            "description": "补充说明"
-          }
-        }
-      },
-      "PortfolioMeta": {
-        "type": "object",
-        "description": "交易模型可选项和默认值",
-        "properties": {
-          "lookbackPresets": {
-            "type": "array",
-            "description": "回看年数选项",
-            "items": {
-              "$ref": "#/components/schemas/YearPreset"
-            }
-          },
-          "benchmarks": {
-            "type": "array",
-            "description": "对比指数选项",
-            "items": {
-              "$ref": "#/components/schemas/BenchmarkOption"
-            }
-          },
-          "buyTiming": {
-            "type": "array",
-            "description": "买入时机选项",
-            "items": {
-              "$ref": "#/components/schemas/LabeledOption"
-            }
-          },
-          "buyPriority": {
-            "type": "array",
-            "description": "买入排序选项",
-            "items": {
-              "$ref": "#/components/schemas/LabeledOption"
-            }
-          },
-          "buySignal": {
-            "type": "array",
-            "description": "买入信号选项",
-            "items": {
-              "$ref": "#/components/schemas/LabeledOption"
-            }
-          },
-          "sellSignal": {
-            "type": "array",
-            "description": "卖出信号选项",
-            "items": {
-              "$ref": "#/components/schemas/LabeledOption"
-            }
-          },
-          "positionMode": {
-            "type": "array",
-            "description": "仓位模式选项",
-            "items": {
-              "$ref": "#/components/schemas/PositionModeOption"
-            }
-          },
-          "rebalanceOptions": {
-            "type": "array",
-            "description": "再平衡选项",
-            "items": {
-              "$ref": "#/components/schemas/LabeledOption"
-            }
-          },
-          "positionRatioOptions": {
-            "type": "array",
-            "description": "仓位比例选项",
-            "items": {
-              "$ref": "#/components/schemas/ValueOption"
-            }
-          },
-          "maxStockWeightOptions": {
-            "type": "array",
-            "description": "单票权重上限选项",
-            "items": {
-              "type": "number"
-            }
-          },
-          "maxHoldingsOptions": {
-            "type": "array",
-            "description": "最大持仓数选项",
-            "items": {
-              "type": "number"
-            }
-          },
-          "maxDailyBuysOptions": {
-            "type": "array",
-            "description": "每日最多买入选项",
-            "items": {
-              "type": "number"
-            }
-          },
-          "momentumTopPctOptions": {
-            "type": "array",
-            "description": "动量截面比例选项",
-            "items": {
-              "$ref": "#/components/schemas/ValueOption"
-            }
-          },
-          "minFloatMktCapYiOptions": {
-            "type": "array",
-            "description": "最低流通市值选项，单位亿",
-            "items": {
-              "$ref": "#/components/schemas/ValueOption"
-            }
-          },
-          "maxSameIndustryOptions": {
-            "type": "array",
-            "description": "同行业持仓上限选项",
-            "items": {
-              "$ref": "#/components/schemas/ValueOption"
-            }
-          },
-          "executionNotes": {
-            "type": "array",
-            "description": "执行说明",
-            "items": {
-              "type": "string"
-            }
-          },
-          "defaults": {
-            "description": "默认交易配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PortfolioTradeConfig"
+              "additionalProperties": {
+                "type": "object"
               }
-            ]
-          }
-        }
-      },
-      "TradePage": {
-        "type": "object",
-        "description": "成交分页",
-        "properties": {
-          "jobId": {
-            "type": "string",
-            "description": "任务编号"
-          },
-          "total": {
-            "type": "integer",
-            "description": "成交总条数",
-            "format": "int32"
-          },
-          "limit": {
-            "type": "integer",
-            "description": "本页条数",
-            "format": "int32"
-          },
-          "offset": {
-            "type": "integer",
-            "description": "跳过条数，0 为最新成交",
-            "format": "int32"
-          },
-          "hasMore": {
-            "type": "boolean",
-            "description": "是否还有下一页"
-          },
-          "trades": {
-            "type": "array",
-            "description": "本页成交",
-            "items": {
-              "$ref": "#/components/schemas/TradeFill"
             }
-          }
-        }
-      },
-      "ApiResponsePortfolioRun": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "回测结果",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PortfolioRunData"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseTradePage": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "成交分页",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TradePage"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseFactorPreview": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "预览结果",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorPreview"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseComboSaved": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "已保存的组合",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ComboSaved"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseListSavedCombo": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "array",
-            "description": "已保存的因子组合",
-            "items": {
-              "$ref": "#/components/schemas/SavedCombo"
-            }
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseSectorRefresh": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "板块刷新结果",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SectorRefresh"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseHealth": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "健康状态",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/HealthStatus"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseThsStatus": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "数据源状态",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ThsSourceStatus"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseCacheStats": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "缓存统计",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/CacheStats"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseUniverseDetail": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "股票池详情",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UniverseDetail"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseMarketPanel": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "预热面板",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MarketPanelStatus"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseMarketWarmup": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "预热结果",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/MarketWarmupResult"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponsePortfolioMeta": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "交易模型元数据",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PortfolioMeta"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseSavedStrategy": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "description": "策略",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SavedStrategy"
-              }
-            ]
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
-          }
-        }
-      },
-      "ApiResponseListSavedStrategy": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean",
-            "description": "是否成功"
-          },
-          "code": {
-            "type": "string",
-            "description": "业务状态码"
-          },
-          "message": {
-            "type": "string",
-            "description": "说明"
-          },
-          "data": {
-            "type": "array",
-            "description": "已保存的策略",
-            "items": {
-              "$ref": "#/components/schemas/SavedStrategy"
-            }
-          },
-          "timestamp": {
-            "type": "integer",
-            "description": "服务器时间，毫秒",
-            "format": "int64"
           }
         }
       }
-    },
-    "securitySchemes": {
-      "UserId": {
-        "type": "apiKey",
-        "description": "演示登录用户，默认 demo_user",
-        "name": "X-User-Id",
-        "in": "header",
-        "x-default": "demo_user"
-      }
     }
-  },
-  "security": [
-    {
-      "UserId": []
-    }
-  ]
+  }
 }

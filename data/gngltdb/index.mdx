@@ -1,29 +1,39 @@
 ---
-title: "测试库 `gngltdb"
+title: "测试库 gngltdb"
 sidebarTitle: "概览"
-description: "本库有两类表：服务自己的业务表，以及从同花顺精简过来的行情镜像。回测热路径读的是本地 DuckDB。"
+description: "gngltdb 同时有外部策略表和内部行情镜像。两类表分开列出，回测热路径读的是本地 DuckDB。"
 ---
 
-- Host: `rm-uf68ip7k7isrv895h7o.mysql.rds.aliyuncs.com:6306`
 - 库名: `gngltdb`
-- 账号: `gngltdb_rw`（密码用环境变量 `APP_DB_PASSWORD`）
+- 密码用环境变量 `APP_DB_PASSWORD`
 - 业务表在部署时建好，启动不再建表
 
-## 业务表
+## 外部策略表
 
-| 表 | 谁写 | 说明 |
-|----|------|------|
-| [`bt_job`](/data/gngltdb/bt_job) | 组合回测 | 任务状态、请求 JSON、结果摘要。成交只在进程内存 |
-| [`bt_portfolio_strategy`](/data/gngltdb/bt_portfolio_strategy) | 工作台保存策略 | 交易配置，以及最近一次收益曲线和期末持仓 |
-| [`gn_factor`](/data/gngltdb/gn_factor) | 产品种子 / 板块刷新 | 因子字典 |
-| [`gn_factor_signal`](/data/gngltdb/gn_factor_signal) | 因子信号、板块刷新 | 页面预览用最新一个信号日；选股服务的三年成分在本机快照里 |
-| [`gn_factor_combo`](/data/gngltdb/gn_factor_combo) | 保存动态组合 | 用户因子组合 JSON |
-| `gn_user` / `gn_user_browse` / `gn_user_follow` | 产品种子 | 演示用户、最近浏览、关注 |
-| `gn_strategy` / `gn_strategy_nav` / `gn_strategy_position` / `gn_strategy_rebalance` | 策略榜单种子 | 展示用净值、持仓和调仓。当前工作台不读 |
+字段和接口对应关系见 [外部表](/data/external)。
 
-## 行情镜像（精简列，近三年全 A）
+| 表 | 说明 |
+|----|------|
+| [`bt_portfolio_strategy`](/data/gngltdb/bt_portfolio_strategy) | 量化策略配置、公开/分享标记、创建以来收益 |
+| [`bt_strategy_position`](/data/gngltdb/bt_strategy_position) | 量化策略交易持仓 |
+| [`bt_strategy_rebalance`](/data/gngltdb/bt_strategy_rebalance) | 量化策略调仓记录 |
+| [`bt_strategy_selection`](/data/gngltdb/bt_strategy_selection) | 量化策略选股结果 |
+| [`bt_job`](/data/gngltdb/bt_job) | 组合回测任务摘要。成交只在进程内存 |
+| [`bt_trade_model`](/data/gngltdb/bt_trade_model) | 交易模型选项和默认值 |
+| [`gn_quant_backtest`](/data/gngltdb/gn_quant_backtest) | 已保存的量化回测 |
+| [`gn_cycle_strategy`](/data/gngltdb/gn_cycle_strategy) | 周期策略配置、收益快照、公开/分享标记 |
+| [`gn_cycle_signal`](/data/gngltdb/gn_cycle_signal) | 周期策略信号 |
+| [`gn_cycle_backtest`](/data/gngltdb/gn_cycle_backtest) | 已保存的周期回测 |
+| [`gn_factor_combo`](/data/gngltdb/gn_factor_combo) | 动态组合配置和涨幅快照 |
+| [`gn_factor`](/data/gngltdb/gn_factor) | 因子名称和目录字段 |
+| [`gn_factor_signal`](/data/gngltdb/gn_factor_signal) | 因子信号、名称、价格和涨跌幅 |
+| [`gn_strategy`](/data/gngltdb/gn_strategy) | 榜单策略 |
+| [`gn_strategy_nav`](/data/gngltdb/gn_strategy_nav) | 榜单策略净值 |
+| [`gn_strategy_position`](/data/gngltdb/gn_strategy_position) | 榜单策略持仓 |
 
-这些表是同花顺源表的子集，列名和源库不完全相同。同步脚本见 [行情镜像（THS → gngltdb）](/data/mirror)。
+## 内部行情镜像
+
+这些表是同花顺源表的子集，列名和源库不完全相同。同步脚本见 [行情镜像](/data/mirror)。
 
 | 镜像表 | 同花顺源表 | DuckDB 表 |
 |--------|------------|-----------|

@@ -16,6 +16,9 @@ description: "回测读行情的第一路径。文件从 gngltdb 镜像一次性
 | `suspend` | 1,333 | `bt_suspend` | 停牌区间 | 复牌日当天可交易 |
 | `st_hat` | 20 | `bt_st_hat` | 戴帽区间 | 每次加载辅助数据都会读，用来决定缺公布价时的板幅 |
 | `float_share` | 150,343 | `bt_float_share` | 自由流通股本 | 只有买入排序选了成交额、换手或流通市值才读 |
+| `circ_share` |  |  | 流通股本变动 | 本地流通股本变动 |
+| `minute_bars` |  | 按年分表的分钟行情 | 分钟 K | 分钟行情 |
+| `income_eps` |  |  | 每股收益 | 按公告日读取基本每股收益 |
 
 ## 列
 
@@ -117,3 +120,39 @@ DuckDB 没有主键。同一代码、同一日期若镜像里重复，文件里�
 | `sec_code` | 证券代码 |
 | `end_date` | 股本截止日期；取不晚于行情日的最近一条 |
 | `free_float_shares` | 自由流通股本 |
+
+### `circ_share`
+
+| 字段 | 说明 |
+|------|------|
+| `sec_code` | 证券代码 |
+| `chg_date` | 变动日 |
+| `float_ashare` | 流通 A 股 |
+| `total_shares` | 总股本 |
+
+### `minute_bars`
+
+索引：`idx_minute_bars_code_ts (sec_code, ts)`。
+
+| 字段 | 说明 |
+|------|------|
+| `sec_code` | 证券代码 |
+| `ts` | 分钟时间 |
+| `open_price` | 开盘 |
+| `high_price` | 最高 |
+| `low_price` | 最低 |
+| `close_price` | 收盘 |
+| `volume` | 成交量 |
+| `amount` | 成交额 |
+| `turnover` | 换手 |
+
+### `income_eps`
+
+索引：`idx_income_eps_code_ann (sec_code, announce_date)`。
+
+| 字段 | 说明 |
+|------|------|
+| `sec_code` | 证券代码 |
+| `end_date` | 报告期末 |
+| `announce_date` | 公告日 |
+| `basic_eps` | 基本每股收益 |

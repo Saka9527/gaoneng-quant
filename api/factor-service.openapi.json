@@ -2,12 +2,12 @@
   "openapi": "3.0.1",
   "info": {
     "title": "选股成分服务",
-    "description": "独立进程 factor-service，默认 8081。响应是裸 JSON，没有回测服务那层 success / code / message / data / timestamp。浏览器不调用。",
+    "description": "独立进程 factor-service，默认 8862。响应是裸 JSON，没有回测服务那层 result / data。浏览器不调用。",
     "version": "v1"
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:8081",
+      "url": "http://127.0.0.1:8862",
       "description": "本地"
     }
   ],
@@ -18,7 +18,7 @@
     }
   ],
   "paths": {
-    "/api/v1/constituents": {
+    "/api/internal/constituents": {
       "post": {
         "tags": [
           "constituents"
@@ -90,7 +90,58 @@
         }
       }
     },
-    "/api/v1/membership/status": {
+    "/api/internal/preview": {
+      "post": {
+        "tags": [
+          "constituents"
+        ],
+        "operationId": "preview",
+        "x-mint": {
+          "href": "/api-reference/constituents/preview",
+          "metadata": {
+            "title": "今日估选预览",
+            "sidebarTitle": "今日预览"
+          }
+        },
+        "summary": "今日估选预览：快照最近有信号日上的交/并结果",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FactorCombo"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "今日估选结果"
+          },
+          "400": {
+            "description": "参数不合法",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "成分快照未装入",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/internal/membership/status": {
       "get": {
         "tags": [
           "constituents"
@@ -118,7 +169,7 @@
         }
       }
     },
-    "/api/v1/membership/rebuild": {
+    "/api/internal/membership/rebuild": {
       "post": {
         "tags": [
           "constituents"

@@ -1,0 +1,22 @@
+---
+title: "选股成分服务"
+sidebarTitle: "选股服务"
+description: "独立进程，默认 8862。浏览器不调用。响应是裸 JSON，没有 result / data 这层包装。"
+---
+
+选股服务读取 `gn_factor_signal` 生成成分快照，快照文件为 `membership.bin`。该文件只给内部成分查询使用。
+
+内部因子接口通过回测服务转发到这里：因子组合预览、保存前校验，以及按日成分。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/api/internal/constituents` | 按因子组合取每日成分 |
+| POST | `/api/internal/preview` | 今日估选预览，取快照最近有信号日上的交集或并集 |
+| GET | `/api/internal/membership/status` | 成分快照状态 |
+| POST | `/api/internal/membership/rebuild` | 重建成分快照 |
+
+请求体包含区间 `from`、`to` 和组合 `combo`。组合字段为 `baseUniverseId`、`combineMode`（`INTERSECT` 或 `UNION`）和 `factors`。因子条件包括 `HIT`、`LT`、`GT`、`BETWEEN`、`PERCENTILE`。
+
+参数不合法返回 400。服务未就绪返回 503。
+
+完整请求和响应结构见下方选股服务接口页。

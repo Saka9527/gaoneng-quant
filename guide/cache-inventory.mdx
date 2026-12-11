@@ -61,7 +61,7 @@ BarRow
   open, high, low, close, volume: double
 ```
 
-本地条目是 Java 对象图，单票三年大约 100 KB。Redis 存的是 JSON，单票三年约 55 KB，全 A 加 Redis 开销后约 400–500 MB。统计：`GET /api/v1/cache/stats`。
+本地条目是 Java 对象图，单票三年大约 100 KB。Redis 存的是 JSON，单票三年约 55 KB，全 A 加 Redis 开销后约 400–500 MB。统计：`GET /api/internal/cache/stats`。
 
 这一层主要服务于单票加载和预热。面板已经命中时，组合回测不再读它。
 
