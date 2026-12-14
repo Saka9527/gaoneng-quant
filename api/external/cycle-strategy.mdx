@@ -21,7 +21,7 @@ description: "周期策略热门股、领涨股、热门排行、回测记录、
 | POST | `/cycle/backtests/save` | 保存周期策略回测。请求体为 `name`、`config`，选股条件为 `calcType`、`gltFactorGroupItemList`、`start` |
 | GET | `/cycle/backtests?ids=` | 按回测编号读取周期策略回测列表 |
 | GET | `/cycle/backtests/{id}` | 周期策略回测详情 |
-| PUT | `/cycle/backtests/{id}` | 更新周期策略回测，覆盖原记录 |
+| PUT | `/cycle/backtests/{id}` | 更新周期回测名称与参数（不重跑）。`data` 返回 `backtestId`、`updated`、`updatedAt` |
 | GET | `/cycle/backtests/{id}/trades` | 周期回测历史交易明细。查询参数：`from`、`to`、`period`、`limit`（默认 20）、`offset`（默认 0）、`sort` |
 
 ## 周期策略

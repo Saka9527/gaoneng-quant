@@ -22,7 +22,7 @@ description: "量化策略热门股、领涨股、热门排行、榜单、回测
 | POST | `/quant/backtests/save` | 保存量化策略回测。请求体为 `name`、`config`，选股条件为 `calcType`、`gltFactorGroupItemList`、`start` |
 | GET | `/quant/backtests?ids=` | 按回测编号读取量化策略回测列表 |
 | GET | `/quant/backtests/{id}` | 量化策略回测详情 |
-| PUT | `/quant/backtests/{id}` | 更新量化策略回测，覆盖原记录。选股条件同样使用 `calcType`、`gltFactorGroupItemList`、`start` |
+| PUT | `/quant/backtests/{id}` | 更新量化回测名称与参数（不重跑）。选股条件用 `calcType`、`gltFactorGroupItemList`、`start`。`data` 返回 `backtestId`、`updated`、`updatedAt` |
 
 ## 量化策略
 
