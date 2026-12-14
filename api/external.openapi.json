@@ -3501,7 +3501,7 @@
           "External Product"
         ],
         "summary": "周期策略详情",
-        "description": "读取周期策略详情。成功 data 为 CycleStrategyDetail。写操作（保存/更新/公开/分享）不返回本模型，见 StrategyOpAck。",
+        "description": "读取周期策略详情。成功 data 为 CycleStrategyDetail。",
         "operationId": "cycleStrategy",
         "responses": {
           "200": {
@@ -3696,7 +3696,7 @@
         "tags": [
           "External Product"
         ],
-        "summary": "更新周期策略参数（仅返回操作结果）",
+        "summary": "更新周期策略参数",
         "description": "更新周期策略。请求体复用 CycleStrategyRequest；成功 data 为 StrategyOpAck。",
         "operationId": "updateCycleStrategy",
         "responses": {
@@ -3985,7 +3985,7 @@
         "tags": [
           "External Product"
         ],
-        "summary": "公开或撤销公开周期策略（仅返回操作结果）",
+        "summary": "公开或撤销公开周期策略",
         "description": "设置公开标记。成功 data 为 StrategyOpAck。",
         "operationId": "cyclePublic",
         "responses": {
@@ -4243,7 +4243,7 @@
         "tags": [
           "External Product"
         ],
-        "summary": "分享或撤销分享周期策略（仅返回操作结果）",
+        "summary": "分享或撤销分享周期策略",
         "description": "设置分享标记。成功 data 为 StrategyOpAck。",
         "operationId": "cycleShare",
         "responses": {
@@ -6251,7 +6251,7 @@
           "External Product"
         ],
         "summary": "量化策略详情",
-        "description": "读取量化策略详情。成功 data 为 QuantStrategyDetail。写操作（保存/更新/公开/分享）不返回本模型，见 StrategyOpAck。",
+        "description": "读取量化策略详情。成功 data 为 QuantStrategyDetail。",
         "operationId": "quantStrategy",
         "responses": {
           "200": {
@@ -6446,7 +6446,7 @@
         "tags": [
           "External Product"
         ],
-        "summary": "更新量化策略（仅返回操作结果）",
+        "summary": "更新量化策略",
         "description": "更新量化策略。请求体复用 QuantStrategyRequest；成功 data 为 StrategyOpAck。",
         "operationId": "updateQuantStrategy",
         "responses": {
@@ -6736,7 +6736,7 @@
         "tags": [
           "External Product"
         ],
-        "summary": "公开或撤销公开量化策略（仅返回操作结果）",
+        "summary": "公开或撤销公开量化策略",
         "description": "设置公开标记。成功 data 为 StrategyOpAck。",
         "operationId": "quantPublic",
         "responses": {
@@ -6994,7 +6994,7 @@
         "tags": [
           "External Product"
         ],
-        "summary": "分享或撤销分享量化策略（仅返回操作结果）",
+        "summary": "分享或撤销分享量化策略",
         "description": "设置分享标记。成功 data 为 StrategyOpAck。",
         "operationId": "quantShare",
         "responses": {
@@ -14046,8 +14046,8 @@
         "tags": [
           "External Product"
         ],
-        "summary": "保存量化策略（仅返回操作结果）",
-        "description": "保存量化策略。请求体复用 QuantStrategyRequest；成功 data 为 StrategyOpAck（不返回策略详情）。",
+        "summary": "保存量化策略",
+        "description": "保存量化策略。请求体复用 QuantStrategyRequest；成功 data 为 StrategyOpAck。",
         "operationId": "saveQuantStrategy",
         "responses": {
           "200": {
@@ -14574,8 +14574,8 @@
         "tags": [
           "External Product"
         ],
-        "summary": "保存周期策略（仅返回操作结果）",
-        "description": "保存周期策略。请求体复用 CycleStrategyRequest；成功 data 为 StrategyOpAck（不返回策略详情）。",
+        "summary": "保存周期策略",
+        "description": "保存周期策略。请求体复用 CycleStrategyRequest；成功 data 为 StrategyOpAck。",
         "operationId": "saveCycleStrategy",
         "responses": {
           "200": {
@@ -17603,7 +17603,7 @@
       },
       "StrategyOpAck": {
         "type": "object",
-        "description": "策略写操作确认（保存 / 更新 / 公开 / 分享），不返回回测详情",
+        "description": "策略写操作确认（保存 / 更新 / 公开 / 分享）",
         "properties": {
           "strategyId": {
             "type": "string",
@@ -17982,7 +17982,7 @@
       },
       "CycleStrategyDetail": {
         "type": "object",
-        "description": "周期策略详情（仅 GET 详情返回；写操作为 StrategyOpAck）",
+        "description": "周期策略详情",
         "properties": {
           "strategyId": {
             "type": "string",
@@ -18740,7 +18740,7 @@
       },
       "QuantStrategyDetail": {
         "type": "object",
-        "description": "量化策略详情（仅 GET 详情返回；写操作为 StrategyOpAck）",
+        "description": "量化策略详情",
         "properties": {
           "strategyId": {
             "type": "string",

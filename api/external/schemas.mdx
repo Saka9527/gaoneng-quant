@@ -26,7 +26,7 @@ description: "外部接口复用的入参与返回模型。保存/详情、列�
 
 ### StrategyOpAck
 
-`strategyId`、`success`、`updatedAt`（epoch ms）。**不返回**策略详情。
+`strategyId`、`success`、`updatedAt`（epoch ms）。
 
 | 接口 |
 |------|
@@ -35,7 +35,7 @@ description: "外部接口复用的入参与返回模型。保存/详情、列�
 
 ### BacktestUpdateAck
 
-`backtestId`、`updated`、`updatedAt`。更新回测参数时使用（不重跑、不回详情）。
+`backtestId`、`updated`、`updatedAt`。更新回测参数时使用。
 
 | 接口 |
 |------|
@@ -66,8 +66,6 @@ description: "外部接口复用的入参与返回模型。保存/详情、列�
 
 ## 周期：策略详情 CycleStrategyDetail
 
-仅 **GET 详情** 返回完整模型。保存/更新/公开/分享改返回 `StrategyOpAck`。
-
 | 字段 | 说明 |
 |------|------|
 | `strategyId` / `name` | 编号与名称 |
@@ -77,10 +75,9 @@ description: "外部接口复用的入参与返回模型。保存/详情、列�
 | `description` / `publicFlag` / `shareFlag` | 描述与标记 |
 | `request` / `result` / `todaySignals` / `curve` / `benchmark` / `riskHint` | 详情扩展 |
 
-| 接口 | 角色 |
-|------|------|
-| `GET /cycle/strategies/{id}` | 策略详情 |
-| `POST /cycle/strategies/save` 等写接口 | 仅 `StrategyOpAck` |
+| 接口 |
+|------|
+| `GET /cycle/strategies/{id}` |
 
 请求体共用 `CycleStrategyRequest`。列表与广场共用 `CycleCard`（详情字段的卡片子集）：
 
@@ -108,8 +105,6 @@ description: "外部接口复用的入参与返回模型。保存/详情、列�
 
 ## 量化：策略详情 QuantStrategyDetail
 
-仅 **GET 详情** 返回完整模型。写接口返回 `StrategyOpAck`。
-
 | 字段 | 说明 |
 |------|------|
 | `strategyId` / `name` / `description` | 基本信息 |
@@ -118,10 +113,9 @@ description: "外部接口复用的入参与返回模型。保存/详情、列�
 | `config` / `stockSet` | 交易配置与选股；历史可能仍带废弃的 `factorCombo` |
 | `result` / `publicFlag` / `shareFlag` / `riskHint` | 结果与标记 |
 
-| 接口 | 角色 |
-|------|------|
-| `GET /quant/strategies/{id}` | 策略详情 |
-| `POST /quant/strategies/save` 等写接口 | 仅 `StrategyOpAck` |
+| 接口 |
+|------|
+| `GET /quant/strategies/{id}` |
 
 列表 / 广场 / 热门共用 `QuantCard`：
 
