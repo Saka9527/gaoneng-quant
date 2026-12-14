@@ -127,26 +127,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "code": "",
-                      "name": "",
-                      "changePct": 0,
-                      "strategyCount": 0,
-                      "strategies": [
-                        {
-                          "strategyId": "",
-                          "name": ""
-                        }
-                      ]
-                    }
-                  ]
                 }
               }
             }
@@ -395,26 +375,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "code": "",
-                      "name": "",
-                      "changePct": 0,
-                      "strategyCount": 0,
-                      "strategies": [
-                        {
-                          "strategyId": "",
-                          "name": ""
-                        }
-                      ]
-                    }
-                  ]
                 }
               }
             }
@@ -663,26 +623,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "code": "",
-                      "name": "",
-                      "changePct": 0,
-                      "strategyCount": 0,
-                      "strategies": [
-                        {
-                          "strategyId": "",
-                          "name": ""
-                        }
-                      ]
-                    }
-                  ]
                 }
               }
             }
@@ -931,26 +871,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "code": "",
-                      "name": "",
-                      "changePct": 0,
-                      "strategyCount": 0,
-                      "strategies": [
-                        {
-                          "strategyId": "",
-                          "name": ""
-                        }
-                      ]
-                    }
-                  ]
                 }
               }
             }
@@ -1234,33 +1154,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "strategyId": "",
-                      "name": "",
-                      "sinceCreateReturn": 0,
-                      "annualizedReturn": 0,
-                      "todayReturn": 0,
-                      "winRate": 0,
-                      "maxDrawdown": 0,
-                      "createdAt": 0,
-                      "establishedDays": 0,
-                      "curve": [
-                        {
-                          "date": "",
-                          "equity": 0,
-                          "benchmarkEquity": 0,
-                          "drawdown": 0
-                        }
-                      ]
-                    }
-                  ]
                 }
               }
             }
@@ -1515,26 +1408,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "strategyId": "",
-                      "name": "",
-                      "signalCount": 0,
-                      "dayChangePct": 0,
-                      "bestAvgReturn": 0,
-                      "bestAvgPeriod": 0,
-                      "bestWinRate": 0,
-                      "bestWinPeriod": 0,
-                      "cumReturn": 0,
-                      "createdAt": 0
-                    }
-                  ]
                 }
               }
             }
@@ -1774,23 +1647,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "comboId": "",
-                      "name": "",
-                      "signalCount": 0,
-                      "dayChangePct": 0,
-                      "ret5d": 0,
-                      "ret10d": 0,
-                      "createdAt": 0
-                    }
-                  ]
                 }
               }
             }
@@ -2074,33 +1930,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "strategyId": "",
-                      "name": "",
-                      "sinceCreateReturn": 0,
-                      "annualizedReturn": 0,
-                      "todayReturn": 0,
-                      "winRate": 0,
-                      "maxDrawdown": 0,
-                      "createdAt": 0,
-                      "establishedDays": 0,
-                      "curve": [
-                        {
-                          "date": "",
-                          "equity": 0,
-                          "benchmarkEquity": 0,
-                          "drawdown": 0
-                        }
-                      ]
-                    }
-                  ]
                 }
               }
             }
@@ -2371,27 +2200,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "backtestId": "",
-                      "name": "",
-                      "factorNames": "",
-                      "bestAvgReturn": 0,
-                      "bestAvgPeriod": 0,
-                      "bestWinRate": 0,
-                      "bestWinPeriod": 0,
-                      "signalCount": 0,
-                      "startDate": "",
-                      "endDate": "",
-                      "createdAt": 0
-                    }
-                  ]
                 }
               }
             }
@@ -2978,56 +2786,6 @@
                       }
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "backtestId": "",
-                    "name": "",
-                    "factorNames": "",
-                    "bestAvgReturn": 0,
-                    "bestAvgPeriod": 0,
-                    "bestWinRate": 0,
-                    "bestWinPeriod": 0,
-                    "signalCount": 0,
-                    "startDate": "",
-                    "endDate": "",
-                    "createdAt": 0,
-                    "request": {
-                      "holdingPeriods": [
-                        0
-                      ],
-                      "startDate": "",
-                      "endDate": "",
-                      "lookbackYears": 0,
-                      "factorCombo": {
-                        "combineMode": "",
-                        "factors": [
-                          {
-                            "factorId": "",
-                            "op": ""
-                          }
-                        ]
-                      },
-                      "calcType": "0",
-                      "gltFactorGroupItemList": [
-                        {
-                          "calcType": "0",
-                          "gltFactorGroupDetailList": [
-                            {
-                              "factorId": "",
-                              "factorName": "",
-                              "isExclude": "0"
-                            }
-                          ]
-                        }
-                      ],
-                      "start": 0
-                    }
-                  }
                 }
               }
             }
@@ -3607,56 +3365,6 @@
                       }
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "backtestId": "",
-                    "name": "",
-                    "factorNames": "",
-                    "bestAvgReturn": 0,
-                    "bestAvgPeriod": 0,
-                    "bestWinRate": 0,
-                    "bestWinPeriod": 0,
-                    "signalCount": 0,
-                    "startDate": "",
-                    "endDate": "",
-                    "createdAt": 0,
-                    "request": {
-                      "holdingPeriods": [
-                        0
-                      ],
-                      "startDate": "",
-                      "endDate": "",
-                      "lookbackYears": 0,
-                      "factorCombo": {
-                        "combineMode": "",
-                        "factors": [
-                          {
-                            "factorId": "",
-                            "op": ""
-                          }
-                        ]
-                      },
-                      "calcType": "0",
-                      "gltFactorGroupItemList": [
-                        {
-                          "calcType": "0",
-                          "gltFactorGroupDetailList": [
-                            {
-                              "factorId": "",
-                              "factorName": "",
-                              "isExclude": "0"
-                            }
-                          ]
-                        }
-                      ],
-                      "start": 0
-                    }
-                  }
                 }
               }
             }
@@ -4017,33 +3725,6 @@
                       ]
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "total": 0,
-                    "limit": 0,
-                    "offset": 0,
-                    "items": [
-                      {
-                        "holdingPeriodDays": 0,
-                        "code": "",
-                        "name": "",
-                        "buyDate": "",
-                        "buyTime": "",
-                        "sellDate": "",
-                        "sellTime": "",
-                        "buyPrice": 0,
-                        "sellPrice": 0,
-                        "costPrice": 0,
-                        "returnPct": 0,
-                        "closed": true
-                      }
-                    ]
-                  }
                 }
               }
             }
@@ -4366,26 +4047,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "strategyId": "",
-                      "name": "",
-                      "signalCount": 0,
-                      "dayChangePct": 0,
-                      "bestAvgReturn": 0,
-                      "bestAvgPeriod": 0,
-                      "bestWinRate": 0,
-                      "bestWinPeriod": 0,
-                      "cumReturn": 0,
-                      "createdAt": 0
-                    }
-                  ]
                 }
               }
             }
@@ -4656,26 +4317,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "strategyId": "",
-                      "name": "",
-                      "signalCount": 0,
-                      "dayChangePct": 0,
-                      "bestAvgReturn": 0,
-                      "bestAvgPeriod": 0,
-                      "bestWinRate": 0,
-                      "bestWinPeriod": 0,
-                      "cumReturn": 0,
-                      "createdAt": 0
-                    }
-                  ]
                 }
               }
             }
@@ -5289,26 +4930,6 @@
                       "description": "",
                       "publicFlag": true
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "signalCount": 0,
-                    "dayChangePct": 0,
-                    "bestAvgReturn": 0,
-                    "bestAvgPeriod": 0,
-                    "bestWinRate": 0,
-                    "bestWinPeriod": 0,
-                    "cumReturn": 0,
-                    "createdAt": 0,
-                    "description": "",
-                    "publicFlag": true
                   }
                 }
               }
@@ -5932,26 +5553,6 @@
                       "description": "",
                       "publicFlag": true
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "signalCount": 0,
-                    "dayChangePct": 0,
-                    "bestAvgReturn": 0,
-                    "bestAvgPeriod": 0,
-                    "bestWinRate": 0,
-                    "bestWinPeriod": 0,
-                    "cumReturn": 0,
-                    "createdAt": 0,
-                    "description": "",
-                    "publicFlag": true
                   }
                 }
               }
@@ -6640,26 +6241,6 @@
                       "publicFlag": true
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "signalCount": 0,
-                    "dayChangePct": 0,
-                    "bestAvgReturn": 0,
-                    "bestAvgPeriod": 0,
-                    "bestWinRate": 0,
-                    "bestWinPeriod": 0,
-                    "cumReturn": 0,
-                    "createdAt": 0,
-                    "description": "",
-                    "publicFlag": true
-                  }
                 }
               }
             }
@@ -7345,26 +6926,6 @@
                       "publicFlag": true
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "signalCount": 0,
-                    "dayChangePct": 0,
-                    "bestAvgReturn": 0,
-                    "bestAvgPeriod": 0,
-                    "bestWinRate": 0,
-                    "bestWinPeriod": 0,
-                    "cumReturn": 0,
-                    "createdAt": 0,
-                    "description": "",
-                    "publicFlag": true
-                  }
                 }
               }
             }
@@ -7678,24 +7239,6 @@
                       ]
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "date": "",
-                    "count": 0,
-                    "items": [
-                      {
-                        "code": "",
-                        "name": "",
-                        "changePct": 0,
-                        "tradeDate": ""
-                      }
-                    ]
-                  }
                 }
               }
             }
@@ -8003,33 +7546,6 @@
                       ]
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "total": 0,
-                    "limit": 0,
-                    "offset": 0,
-                    "items": [
-                      {
-                        "holdingPeriodDays": 0,
-                        "code": "",
-                        "name": "",
-                        "buyDate": "",
-                        "buyTime": "",
-                        "sellDate": "",
-                        "sellTime": "",
-                        "buyPrice": 0,
-                        "sellPrice": 0,
-                        "costPrice": 0,
-                        "returnPct": 0,
-                        "closed": true
-                      }
-                    ]
-                  }
                 }
               }
             }
@@ -8332,22 +7848,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "backtestId": "",
-                      "name": "",
-                      "factorNames": "",
-                      "totalReturn": 0,
-                      "winRate": 0,
-                      "createdAt": 0
-                    }
-                  ]
                 }
               }
             }
@@ -9016,70 +8516,6 @@
                       }
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "backtestId": "",
-                    "name": "",
-                    "factorNames": "",
-                    "totalReturn": 0,
-                    "winRate": 0,
-                    "createdAt": 0,
-                    "request": {
-                      "name": "",
-                      "config": {
-                        "startDate": "",
-                        "endDate": "",
-                        "benchmarkCode": "",
-                        "buyPriority": "",
-                        "buySignal": "",
-                        "sellSignal": "",
-                        "holdingPeriodDays": 0,
-                        "initialCash": 0
-                      },
-                      "factorCombo": {
-                        "combineMode": "",
-                        "factors": [
-                          {
-                            "factorId": "",
-                            "op": ""
-                          }
-                        ]
-                      },
-                      "calcType": "0",
-                      "gltFactorGroupItemList": [
-                        {
-                          "calcType": "0",
-                          "gltFactorGroupDetailList": [
-                            {
-                              "factorId": "",
-                              "factorName": "",
-                              "isExclude": "0"
-                            }
-                          ]
-                        }
-                      ],
-                      "start": 0
-                    },
-                    "result": {
-                      "jobId": "",
-                      "benchmarkCode": "",
-                      "candidateCount": 0,
-                      "tradingDays": 0,
-                      "loadMs": 0,
-                      "computeMs": 0,
-                      "initialCash": 0,
-                      "finalEquity": 0,
-                      "totalReturn": 0,
-                      "benchmarkReturn": 0,
-                      "maxDrawdown": 0,
-                      "annualizedReturn": 0
-                    }
-                  }
                 }
               }
             }
@@ -9741,70 +9177,6 @@
                       }
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "backtestId": "",
-                    "name": "",
-                    "factorNames": "",
-                    "totalReturn": 0,
-                    "winRate": 0,
-                    "createdAt": 0,
-                    "request": {
-                      "name": "",
-                      "config": {
-                        "startDate": "",
-                        "endDate": "",
-                        "benchmarkCode": "",
-                        "buyPriority": "",
-                        "buySignal": "",
-                        "sellSignal": "",
-                        "holdingPeriodDays": 0,
-                        "initialCash": 0
-                      },
-                      "factorCombo": {
-                        "combineMode": "",
-                        "factors": [
-                          {
-                            "factorId": "",
-                            "op": ""
-                          }
-                        ]
-                      },
-                      "calcType": "0",
-                      "gltFactorGroupItemList": [
-                        {
-                          "calcType": "0",
-                          "gltFactorGroupDetailList": [
-                            {
-                              "factorId": "",
-                              "factorName": "",
-                              "isExclude": "0"
-                            }
-                          ]
-                        }
-                      ],
-                      "start": 0
-                    },
-                    "result": {
-                      "jobId": "",
-                      "benchmarkCode": "",
-                      "candidateCount": 0,
-                      "tradingDays": 0,
-                      "loadMs": 0,
-                      "computeMs": 0,
-                      "initialCash": 0,
-                      "finalEquity": 0,
-                      "totalReturn": 0,
-                      "benchmarkReturn": 0,
-                      "maxDrawdown": 0,
-                      "annualizedReturn": 0
-                    }
-                  }
                 }
               }
             }
@@ -10297,28 +9669,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "strategyId": "",
-                      "name": "",
-                      "description": "",
-                      "createdAt": 0,
-                      "lastRunAt": 0,
-                      "lastStatus": "",
-                      "lastError": "",
-                      "asOfDate": "",
-                      "totalReturn": 0,
-                      "sinceCreateReturn": 0,
-                      "annualizedReturn": 0,
-                      "todayReturn": 0
-                    }
-                  ]
                 }
               }
             }
@@ -10618,33 +9968,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "strategyId": "",
-                      "name": "",
-                      "sinceCreateReturn": 0,
-                      "annualizedReturn": 0,
-                      "todayReturn": 0,
-                      "winRate": 0,
-                      "maxDrawdown": 0,
-                      "createdAt": 0,
-                      "establishedDays": 0,
-                      "curve": [
-                        {
-                          "date": "",
-                          "equity": 0,
-                          "benchmarkEquity": 0,
-                          "drawdown": 0
-                        }
-                      ]
-                    }
-                  ]
                 }
               }
             }
@@ -11190,26 +10513,6 @@
                       "annualizedReturn": 0,
                       "todayReturn": 0
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "description": "",
-                    "createdAt": 0,
-                    "lastRunAt": 0,
-                    "lastStatus": "",
-                    "lastError": "",
-                    "asOfDate": "",
-                    "totalReturn": 0,
-                    "sinceCreateReturn": 0,
-                    "annualizedReturn": 0,
-                    "todayReturn": 0
                   }
                 }
               }
@@ -11765,26 +11068,6 @@
                       "annualizedReturn": 0,
                       "todayReturn": 0
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "description": "",
-                    "createdAt": 0,
-                    "lastRunAt": 0,
-                    "lastStatus": "",
-                    "lastError": "",
-                    "asOfDate": "",
-                    "totalReturn": 0,
-                    "sinceCreateReturn": 0,
-                    "annualizedReturn": 0,
-                    "todayReturn": 0
                   }
                 }
               }
@@ -12405,26 +11688,6 @@
                       "todayReturn": 0
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "description": "",
-                    "createdAt": 0,
-                    "lastRunAt": 0,
-                    "lastStatus": "",
-                    "lastError": "",
-                    "asOfDate": "",
-                    "totalReturn": 0,
-                    "sinceCreateReturn": 0,
-                    "annualizedReturn": 0,
-                    "todayReturn": 0
-                  }
                 }
               }
             }
@@ -13042,26 +12305,6 @@
                       "todayReturn": 0
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "description": "",
-                    "createdAt": 0,
-                    "lastRunAt": 0,
-                    "lastStatus": "",
-                    "lastError": "",
-                    "asOfDate": "",
-                    "totalReturn": 0,
-                    "sinceCreateReturn": 0,
-                    "annualizedReturn": 0,
-                    "todayReturn": 0
-                  }
                 }
               }
             }
@@ -13413,28 +12656,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "index": 0,
-                      "code": "",
-                      "name": "",
-                      "openTime": "",
-                      "shares": 0,
-                      "cost": 0,
-                      "costPrice": 0,
-                      "price": 0,
-                      "marketValue": 0,
-                      "weight": 0,
-                      "pnlPct": 0,
-                      "positionPnlPct": 0
-                    }
-                  ]
                 }
               }
             }
@@ -13751,35 +12972,6 @@
                         }
                       ]
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "total": 0,
-                    "limit": 0,
-                    "offset": 0,
-                    "hasMore": true,
-                    "trades": [
-                      {
-                        "index": 0,
-                        "code": "",
-                        "name": "",
-                        "buyTime": "",
-                        "sellTime": "",
-                        "buyPrice": 0,
-                        "sellPrice": 0,
-                        "shares": 0,
-                        "returnPct": 0,
-                        "holdDays": 0,
-                        "side": "",
-                        "reason": ""
-                      }
-                    ]
                   }
                 }
               }
@@ -14159,36 +13351,6 @@
                       ]
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "date": "",
-                    "count": 0,
-                    "total": 0,
-                    "limit": 0,
-                    "offset": 0,
-                    "hasMore": true,
-                    "items": [
-                      {
-                        "index": 0,
-                        "code": "",
-                        "name": "",
-                        "lastPrice": 0,
-                        "changePct": 0,
-                        "volumeRatio": 0,
-                        "highPrice": 0,
-                        "lowPrice": 0,
-                        "turnover": 0,
-                        "pe": 0,
-                        "marketCap": 0
-                      }
-                    ]
-                  }
                 }
               }
             }
@@ -14477,23 +13639,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "comboId": "",
-                      "name": "",
-                      "signalCount": 0,
-                      "dayChangePct": 0,
-                      "ret5d": 0,
-                      "ret10d": 0,
-                      "createdAt": 0
-                    }
-                  ]
                 }
               }
             }
@@ -14749,23 +13894,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "comboId": "",
-                      "name": "",
-                      "signalCount": 0,
-                      "dayChangePct": 0,
-                      "ret5d": 0,
-                      "ret10d": 0,
-                      "createdAt": 0
-                    }
-                  ]
                 }
               }
             }
@@ -15124,46 +14252,6 @@
                       ]
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "comboId": "",
-                    "name": "",
-                    "signalCount": 0,
-                    "dayChangePct": 0,
-                    "ret5d": 0,
-                    "ret10d": 0,
-                    "createdAt": 0,
-                    "description": "",
-                    "config": {
-                      "calcType": "0",
-                      "gltFactorGroupItemList": [
-                        {
-                          "calcType": "0",
-                          "gltFactorGroupDetailList": [
-                            {
-                              "factorId": "",
-                              "factorName": "",
-                              "isExclude": "0"
-                            }
-                          ]
-                        }
-                      ],
-                      "start": 0
-                    },
-                    "signals": [
-                      {
-                        "code": "",
-                        "name": "",
-                        "changePct": 0,
-                        "lastPrice": 0
-                      }
-                    ]
-                  }
                 }
               }
             }
@@ -15488,42 +14576,6 @@
                         }
                       ]
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "summary": "",
-                    "sinceCreateReturn": 0,
-                    "annualizedReturn": 0,
-                    "todayReturn": 0,
-                    "winRate": 0,
-                    "nav": [
-                      {
-                        "trade_date": "",
-                        "nav": 0,
-                        "bench_nav": 0
-                      }
-                    ],
-                    "positions": [
-                      {
-                        "weight_pct": 0,
-                        "cost_price": 0,
-                        "last_price": 0,
-                        "pnl_pct": 0,
-                        "industry": "",
-                        "as_of_date": "",
-                        "code": "",
-                        "name": "",
-                        "changePct": 0,
-                        "tradeDate": ""
-                      }
-                    ]
                   }
                 }
               }
@@ -15983,70 +15035,6 @@
                         }
                       ]
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "hotQuant": [
-                      {
-                        "strategyId": "",
-                        "name": "",
-                        "sinceCreateReturn": 0,
-                        "annualizedReturn": 0,
-                        "todayReturn": 0,
-                        "winRate": 0,
-                        "maxDrawdown": 0,
-                        "createdAt": 0,
-                        "establishedDays": 0,
-                        "curve": [
-                          {
-                            "date": "",
-                            "equity": 0,
-                            "benchmarkEquity": 0,
-                            "drawdown": 0
-                          }
-                        ]
-                      }
-                    ],
-                    "hotCycle": [
-                      {
-                        "strategyId": "",
-                        "name": "",
-                        "signalCount": 0,
-                        "dayChangePct": 0,
-                        "bestAvgReturn": 0,
-                        "bestAvgPeriod": 0,
-                        "bestWinRate": 0,
-                        "bestWinPeriod": 0,
-                        "cumReturn": 0,
-                        "createdAt": 0
-                      }
-                    ],
-                    "hotCombos": [
-                      {
-                        "comboId": "",
-                        "name": "",
-                        "signalCount": 0,
-                        "dayChangePct": 0,
-                        "ret5d": 0,
-                        "ret10d": 0,
-                        "createdAt": 0
-                      }
-                    ],
-                    "hotBoards": [
-                      {
-                        "strategyId": "",
-                        "name": "",
-                        "sinceCreateReturn": 0,
-                        "todayReturn": 0,
-                        "annualizedReturn": 0,
-                        "winRate": 0
-                      }
-                    ]
                   }
                 }
               }
@@ -16838,146 +15826,6 @@
                       ]
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "keyword": "",
-                    "type": "",
-                    "page": 0,
-                    "size": 0,
-                    "quant": {
-                      "total": 0,
-                      "hasMore": true,
-                      "items": [
-                        {
-                          "strategyId": "",
-                          "name": "",
-                          "sinceCreateReturn": 0,
-                          "annualizedReturn": 0,
-                          "todayReturn": 0,
-                          "winRate": 0,
-                          "maxDrawdown": 0,
-                          "createdAt": 0,
-                          "establishedDays": 0,
-                          "curve": [
-                            {
-                              "date": "",
-                              "equity": 0,
-                              "benchmarkEquity": 0,
-                              "drawdown": 0
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    "cycle": {
-                      "total": 0,
-                      "hasMore": true,
-                      "items": [
-                        {
-                          "strategyId": "",
-                          "name": "",
-                          "signalCount": 0,
-                          "dayChangePct": 0,
-                          "bestAvgReturn": 0,
-                          "bestAvgPeriod": 0,
-                          "bestWinRate": 0,
-                          "bestWinPeriod": 0,
-                          "cumReturn": 0,
-                          "createdAt": 0
-                        }
-                      ]
-                    },
-                    "combo": {
-                      "total": 0,
-                      "hasMore": true,
-                      "items": [
-                        {
-                          "comboId": "",
-                          "name": "",
-                          "signalCount": 0,
-                          "dayChangePct": 0,
-                          "ret5d": 0,
-                          "ret10d": 0,
-                          "createdAt": 0
-                        }
-                      ]
-                    },
-                    "board": {
-                      "total": 0,
-                      "hasMore": true,
-                      "items": [
-                        {
-                          "strategyId": "",
-                          "name": "",
-                          "sinceCreateReturn": 0,
-                          "todayReturn": 0,
-                          "annualizedReturn": 0,
-                          "winRate": 0
-                        }
-                      ]
-                    },
-                    "hotQuant": [
-                      {
-                        "strategyId": "",
-                        "name": "",
-                        "sinceCreateReturn": 0,
-                        "annualizedReturn": 0,
-                        "todayReturn": 0,
-                        "winRate": 0,
-                        "maxDrawdown": 0,
-                        "createdAt": 0,
-                        "establishedDays": 0,
-                        "curve": [
-                          {
-                            "date": "",
-                            "equity": 0,
-                            "benchmarkEquity": 0,
-                            "drawdown": 0
-                          }
-                        ]
-                      }
-                    ],
-                    "hotCycle": [
-                      {
-                        "strategyId": "",
-                        "name": "",
-                        "signalCount": 0,
-                        "dayChangePct": 0,
-                        "bestAvgReturn": 0,
-                        "bestAvgPeriod": 0,
-                        "bestWinRate": 0,
-                        "bestWinPeriod": 0,
-                        "cumReturn": 0,
-                        "createdAt": 0
-                      }
-                    ],
-                    "hotCombos": [
-                      {
-                        "comboId": "",
-                        "name": "",
-                        "signalCount": 0,
-                        "dayChangePct": 0,
-                        "ret5d": 0,
-                        "ret10d": 0,
-                        "createdAt": 0
-                      }
-                    ],
-                    "hotBoards": [
-                      {
-                        "strategyId": "",
-                        "name": "",
-                        "sinceCreateReturn": 0,
-                        "todayReturn": 0,
-                        "annualizedReturn": 0,
-                        "winRate": 0
-                      }
-                    ]
-                  }
                 }
               }
             }
@@ -17414,28 +16262,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "strategyType": "",
-                      "strategyId": "",
-                      "running": true,
-                      "quoteFeedReady": true,
-                      "sellSignal": "",
-                      "sellOnIndicator": true,
-                      "holdingPeriodDays": 0,
-                      "stopLoss": 0,
-                      "takeProfit": 0,
-                      "lastTickAt": 0,
-                      "lastTickMs": 0,
-                      "lastError": ""
-                    }
-                  ]
                 }
               }
             }
@@ -17826,26 +16652,6 @@
                       "lastError": ""
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyType": "",
-                    "strategyId": "",
-                    "running": true,
-                    "quoteFeedReady": true,
-                    "sellSignal": "",
-                    "sellOnIndicator": true,
-                    "holdingPeriodDays": 0,
-                    "stopLoss": 0,
-                    "takeProfit": 0,
-                    "lastTickAt": 0,
-                    "lastTickMs": 0,
-                    "lastError": ""
-                  }
                 }
               }
             }
@@ -18125,18 +16931,6 @@
                       "stopped": true,
                       "running": false
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "strategyType": "quant",
-                    "stopped": true,
-                    "running": false
                   }
                 }
               }
@@ -18590,26 +17384,6 @@
                       "lastError": ""
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyType": "",
-                    "strategyId": "",
-                    "running": true,
-                    "quoteFeedReady": true,
-                    "sellSignal": "",
-                    "sellOnIndicator": true,
-                    "holdingPeriodDays": 0,
-                    "stopLoss": 0,
-                    "takeProfit": 0,
-                    "lastTickAt": 0,
-                    "lastTickMs": 0,
-                    "lastError": ""
-                  }
                 }
               }
             }
@@ -19023,30 +17797,6 @@
                       }
                     ]
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": [
-                    {
-                      "strategyType": "",
-                      "strategyId": "",
-                      "running": true,
-                      "quoteFeedReady": true,
-                      "holdingPeriods": [
-                        0
-                      ],
-                      "lastTickAt": 0,
-                      "lastTickMs": 0,
-                      "lastError": "",
-                      "lastBlock": "",
-                      "cash": 0,
-                      "equity": 0,
-                      "marketValue": 0
-                    }
-                  ]
                 }
               }
             }
@@ -19443,28 +18193,6 @@
                       "marketValue": 0
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyType": "",
-                    "strategyId": "",
-                    "running": true,
-                    "quoteFeedReady": true,
-                    "holdingPeriods": [
-                      0
-                    ],
-                    "lastTickAt": 0,
-                    "lastTickMs": 0,
-                    "lastError": "",
-                    "lastBlock": "",
-                    "cash": 0,
-                    "equity": 0,
-                    "marketValue": 0
-                  }
                 }
               }
             }
@@ -19744,18 +18472,6 @@
                       "stopped": true,
                       "running": false
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "strategyType": "cycle",
-                    "stopped": true,
-                    "running": false
                   }
                 }
               }
@@ -20214,28 +18930,6 @@
                       "equity": 0,
                       "marketValue": 0
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyType": "",
-                    "strategyId": "",
-                    "running": true,
-                    "quoteFeedReady": true,
-                    "holdingPeriods": [
-                      0
-                    ],
-                    "lastTickAt": 0,
-                    "lastTickMs": 0,
-                    "lastError": "",
-                    "lastBlock": "",
-                    "cash": 0,
-                    "equity": 0,
-                    "marketValue": 0
                   }
                 }
               }
@@ -20900,70 +19594,6 @@
                       }
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "backtestId": "",
-                    "name": "",
-                    "factorNames": "",
-                    "totalReturn": 0,
-                    "winRate": 0,
-                    "createdAt": 0,
-                    "request": {
-                      "name": "",
-                      "config": {
-                        "startDate": "",
-                        "endDate": "",
-                        "benchmarkCode": "",
-                        "buyPriority": "",
-                        "buySignal": "",
-                        "sellSignal": "",
-                        "holdingPeriodDays": 0,
-                        "initialCash": 0
-                      },
-                      "factorCombo": {
-                        "combineMode": "",
-                        "factors": [
-                          {
-                            "factorId": "",
-                            "op": ""
-                          }
-                        ]
-                      },
-                      "calcType": "0",
-                      "gltFactorGroupItemList": [
-                        {
-                          "calcType": "0",
-                          "gltFactorGroupDetailList": [
-                            {
-                              "factorId": "",
-                              "factorName": "",
-                              "isExclude": "0"
-                            }
-                          ]
-                        }
-                      ],
-                      "start": 0
-                    },
-                    "result": {
-                      "jobId": "",
-                      "benchmarkCode": "",
-                      "candidateCount": 0,
-                      "tradingDays": 0,
-                      "loadMs": 0,
-                      "computeMs": 0,
-                      "initialCash": 0,
-                      "finalEquity": 0,
-                      "totalReturn": 0,
-                      "benchmarkReturn": 0,
-                      "maxDrawdown": 0,
-                      "annualizedReturn": 0
-                    }
-                  }
                 }
               }
             }
@@ -21588,26 +20218,6 @@
                       "annualizedReturn": 0,
                       "todayReturn": 0
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "description": "",
-                    "createdAt": 0,
-                    "lastRunAt": 0,
-                    "lastStatus": "",
-                    "lastError": "",
-                    "asOfDate": "",
-                    "totalReturn": 0,
-                    "sinceCreateReturn": 0,
-                    "annualizedReturn": 0,
-                    "todayReturn": 0
                   }
                 }
               }
@@ -22239,56 +20849,6 @@
                         ],
                         "start": 0
                       }
-                    }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "backtestId": "",
-                    "name": "",
-                    "factorNames": "",
-                    "bestAvgReturn": 0,
-                    "bestAvgPeriod": 0,
-                    "bestWinRate": 0,
-                    "bestWinPeriod": 0,
-                    "signalCount": 0,
-                    "startDate": "",
-                    "endDate": "",
-                    "createdAt": 0,
-                    "request": {
-                      "holdingPeriods": [
-                        0
-                      ],
-                      "startDate": "",
-                      "endDate": "",
-                      "lookbackYears": 0,
-                      "factorCombo": {
-                        "combineMode": "",
-                        "factors": [
-                          {
-                            "factorId": "",
-                            "op": ""
-                          }
-                        ]
-                      },
-                      "calcType": "0",
-                      "gltFactorGroupItemList": [
-                        {
-                          "calcType": "0",
-                          "gltFactorGroupDetailList": [
-                            {
-                              "factorId": "",
-                              "factorName": "",
-                              "isExclude": "0"
-                            }
-                          ]
-                        }
-                      ],
-                      "start": 0
                     }
                   }
                 }
@@ -22967,26 +21527,6 @@
                       "publicFlag": true
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "strategyId": "",
-                    "name": "",
-                    "signalCount": 0,
-                    "dayChangePct": 0,
-                    "bestAvgReturn": 0,
-                    "bestAvgPeriod": 0,
-                    "bestWinRate": 0,
-                    "bestWinPeriod": 0,
-                    "cumReturn": 0,
-                    "createdAt": 0,
-                    "description": "",
-                    "publicFlag": true
-                  }
                 }
               }
             }
@@ -23575,84 +22115,6 @@
                       "earliestDate": ""
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "lookbackPresets": [
-                      {
-                        "id": "",
-                        "label": "",
-                        "years": 0,
-                        "code": "",
-                        "name": ""
-                      }
-                    ],
-                    "benchmarks": [
-                      {
-                        "id": "",
-                        "label": "",
-                        "years": 0,
-                        "code": "",
-                        "name": ""
-                      }
-                    ],
-                    "buyPriority": [
-                      {
-                        "id": "",
-                        "label": "",
-                        "years": 0,
-                        "code": "",
-                        "name": ""
-                      }
-                    ],
-                    "buySignal": [
-                      {
-                        "id": "",
-                        "label": "",
-                        "years": 0,
-                        "code": "",
-                        "name": ""
-                      }
-                    ],
-                    "sellSignal": [
-                      {
-                        "id": "",
-                        "label": "",
-                        "years": 0,
-                        "code": "",
-                        "name": ""
-                      }
-                    ],
-                    "positionMode": [
-                      {
-                        "id": "",
-                        "label": "",
-                        "years": 0,
-                        "code": "",
-                        "name": ""
-                      }
-                    ],
-                    "positionRatioOptions": [
-                      0
-                    ],
-                    "maxStockWeightOptions": [
-                      0
-                    ],
-                    "maxHoldingsOptions": [
-                      0
-                    ],
-                    "maxDailyBuysOptions": [
-                      0
-                    ],
-                    "executionNotes": [
-                      ""
-                    ],
-                    "earliestDate": ""
-                  }
                 }
               }
             }
@@ -24113,26 +22575,6 @@
                       "annualizedReturn": 0
                     }
                   }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "jobId": "",
-                    "benchmarkCode": "",
-                    "candidateCount": 0,
-                    "tradingDays": 0,
-                    "loadMs": 0,
-                    "computeMs": 0,
-                    "initialCash": 0,
-                    "finalEquity": 0,
-                    "totalReturn": 0,
-                    "benchmarkReturn": 0,
-                    "maxDrawdown": 0,
-                    "annualizedReturn": 0
-                  }
                 }
               }
             }
@@ -24462,23 +22904,6 @@
                       "buyTiming": "",
                       "sellTiming": ""
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "holdingPeriods": [
-                      0
-                    ],
-                    "maxHoldingPeriods": 0,
-                    "minHoldingPeriodDays": 0,
-                    "maxHoldingPeriodDays": 0,
-                    "defaultLookbackYears": 0,
-                    "buyTiming": "",
-                    "sellTiming": ""
                   }
                 }
               }
@@ -24912,65 +23337,6 @@
                         }
                       ]
                     }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "jobId": "",
-                    "startDate": "",
-                    "endDate": "",
-                    "holdingPeriods": [
-                      0
-                    ],
-                    "signalCount": 0,
-                    "bestAvgReturn": {
-                      "holdingPeriodDays": 0,
-                      "avgReturnPct": 0,
-                      "winRatePct": 0,
-                      "label": ""
-                    },
-                    "bestWinRate": {
-                      "holdingPeriodDays": 0,
-                      "avgReturnPct": 0,
-                      "winRatePct": 0,
-                      "label": ""
-                    },
-                    "periodStats": [
-                      {
-                        "holdingPeriodDays": 0,
-                        "avgReturnPct": 0,
-                        "maxReturnPct": 0,
-                        "minReturnPct": 0,
-                        "avgWinReturnPct": 0,
-                        "avgLossReturnPct": 0,
-                        "payoffRatio": 0,
-                        "winRatePct": 0,
-                        "closedCount": 0,
-                        "openCount": 0,
-                        "bestAvgReturn": true,
-                        "bestWinRate": true
-                      }
-                    ],
-                    "trades": [
-                      {
-                        "holdingPeriodDays": 0,
-                        "code": "",
-                        "name": "",
-                        "buyDate": "",
-                        "buyTime": "",
-                        "sellDate": "",
-                        "sellTime": "",
-                        "buyPrice": 0,
-                        "sellPrice": 0,
-                        "costPrice": 0,
-                        "returnPct": 0,
-                        "closed": true
-                      }
-                    ]
                   }
                 }
               }
