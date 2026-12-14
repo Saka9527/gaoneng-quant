@@ -1028,7 +1028,7 @@
           "External Product"
         ],
         "summary": "热门量化策略",
-        "description": "热门量化策略。成功 data 复用 QuantCard（可含 curve）。",
+        "description": "热门量化策略。成功 data 为 QuantCard 数组。",
         "operationId": "hotQuant",
         "responses": {
           "200": {
@@ -1247,74 +1247,11 @@
                     },
                     "data": {
                       "type": "array",
-                      "description": "热门周期策略，按累计收益排序",
+                      "description": "CycleCard 列表",
                       "items": {
-                        "type": "object",
-                        "description": "周期策略卡片",
-                        "properties": {
-                          "strategyId": {
-                            "type": "string",
-                            "description": "策略编号"
-                          },
-                          "name": {
-                            "type": "string",
-                            "description": "策略名称"
-                          },
-                          "signalCount": {
-                            "type": "integer",
-                            "description": "今日信号数"
-                          },
-                          "dayChangePct": {
-                            "type": "number",
-                            "description": "日涨幅"
-                          },
-                          "bestAvgReturn": {
-                            "type": "number",
-                            "description": "最优平均涨幅"
-                          },
-                          "bestAvgPeriod": {
-                            "type": "integer",
-                            "description": "最优平均涨幅对应的持股天数"
-                          },
-                          "bestWinRate": {
-                            "type": "number",
-                            "description": "最大上涨概率"
-                          },
-                          "bestWinPeriod": {
-                            "type": "integer",
-                            "description": "最大上涨概率对应的持股天数"
-                          },
-                          "cumReturn": {
-                            "type": "number",
-                            "description": "累计收益"
-                          },
-                          "createdAt": {
-                            "type": "integer",
-                            "description": "创建时间，毫秒"
-                          }
-                        }
+                        "$ref": "#/components/schemas/CycleCard"
                       }
                     }
-                  },
-                  "example": {
-                    "result": {
-                      "code": 0,
-                      "msg": "查询成功"
-                    },
-                    "data": [
-                      {
-                        "strategyId": "",
-                        "name": "",
-                        "signalCount": 0,
-                        "dayChangePct": 0,
-                        "bestAvgReturn": 0,
-                        "bestAvgPeriod": 0,
-                        "bestWinRate": 0,
-                        "bestWinPeriod": 0,
-                        "cumReturn": 0,
-                        "createdAt": 0
-                      }
-                    ]
                   }
                 }
               }
@@ -1780,32 +1717,6 @@
                           "establishedDays": {
                             "type": "integer",
                             "description": "成立天数"
-                          },
-                          "curve": {
-                            "type": "array",
-                            "description": "收益曲线",
-                            "items": {
-                              "type": "object",
-                              "description": "净值曲线上的一个点",
-                              "properties": {
-                                "date": {
-                                  "type": "string",
-                                  "description": "交易日"
-                                },
-                                "equity": {
-                                  "type": "number",
-                                  "description": "策略净值"
-                                },
-                                "benchmarkEquity": {
-                                  "type": "number",
-                                  "description": "基准净值"
-                                },
-                                "drawdown": {
-                                  "type": "number",
-                                  "description": "当日回撤"
-                                }
-                              }
-                            }
                           }
                         }
                       }
@@ -1826,15 +1737,7 @@
                         "winRate": 0,
                         "maxDrawdown": 0,
                         "createdAt": 0,
-                        "establishedDays": 0,
-                        "curve": [
-                          {
-                            "date": "",
-                            "equity": 0,
-                            "benchmarkEquity": 0,
-                            "drawdown": 0
-                          }
-                        ]
+                        "establishedDays": 0
                       }
                     ]
                   }
@@ -9444,8 +9347,8 @@
         "tags": [
           "External Product"
         ],
-        "summary": "搜索未输入时的热门推荐",
-        "description": "搜索未输入时的热门推荐",
+        "summary": "搜索热门推荐",
+        "description": "搜索未输入时的热门推荐。data 含 hotQuant、hotCycle、hotCombos、hotBoards。",
         "operationId": "searchHome",
         "responses": {
           "200": {
@@ -9472,268 +9375,7 @@
                       }
                     },
                     "data": {
-                      "type": "object",
-                      "description": "搜索首页推荐",
-                      "properties": {
-                        "hotQuant": {
-                          "type": "array",
-                          "description": "热门量化策略",
-                          "items": {
-                            "type": "object",
-                            "description": "量化策略卡片",
-                            "properties": {
-                              "strategyId": {
-                                "type": "string",
-                                "description": "策略编号"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "策略名称"
-                              },
-                              "sinceCreateReturn": {
-                                "type": "number",
-                                "description": "创建后收益"
-                              },
-                              "annualizedReturn": {
-                                "type": "number",
-                                "description": "年化收益"
-                              },
-                              "todayReturn": {
-                                "type": "number",
-                                "description": "今日收益"
-                              },
-                              "winRate": {
-                                "type": "number",
-                                "description": "胜率"
-                              },
-                              "maxDrawdown": {
-                                "type": "number",
-                                "description": "最大回撤"
-                              },
-                              "createdAt": {
-                                "type": "integer",
-                                "description": "创建时间，毫秒"
-                              },
-                              "establishedDays": {
-                                "type": "integer",
-                                "description": "成立天数"
-                              },
-                              "curve": {
-                                "type": "array",
-                                "description": "收益曲线",
-                                "items": {
-                                  "type": "object",
-                                  "description": "净值曲线上的一个点",
-                                  "properties": {
-                                    "date": {
-                                      "type": "string",
-                                      "description": "交易日"
-                                    },
-                                    "equity": {
-                                      "type": "number",
-                                      "description": "策略净值"
-                                    },
-                                    "benchmarkEquity": {
-                                      "type": "number",
-                                      "description": "基准净值"
-                                    },
-                                    "drawdown": {
-                                      "type": "number",
-                                      "description": "当日回撤"
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "hotCycle": {
-                          "type": "array",
-                          "description": "热门周期策略",
-                          "items": {
-                            "type": "object",
-                            "description": "周期策略卡片",
-                            "properties": {
-                              "strategyId": {
-                                "type": "string",
-                                "description": "策略编号"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "策略名称"
-                              },
-                              "signalCount": {
-                                "type": "integer",
-                                "description": "今日信号数"
-                              },
-                              "dayChangePct": {
-                                "type": "number",
-                                "description": "日涨幅"
-                              },
-                              "bestAvgReturn": {
-                                "type": "number",
-                                "description": "最优平均涨幅"
-                              },
-                              "bestAvgPeriod": {
-                                "type": "integer",
-                                "description": "最优平均涨幅对应的持股天数"
-                              },
-                              "bestWinRate": {
-                                "type": "number",
-                                "description": "最大上涨概率"
-                              },
-                              "bestWinPeriod": {
-                                "type": "integer",
-                                "description": "最大上涨概率对应的持股天数"
-                              },
-                              "cumReturn": {
-                                "type": "number",
-                                "description": "累计收益"
-                              },
-                              "createdAt": {
-                                "type": "integer",
-                                "description": "创建时间，毫秒"
-                              }
-                            }
-                          }
-                        },
-                        "hotCombos": {
-                          "type": "array",
-                          "description": "热门动态组合",
-                          "items": {
-                            "type": "object",
-                            "description": "动态组合卡片",
-                            "properties": {
-                              "comboId": {
-                                "type": "string",
-                                "description": "组合编号"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "组合名称"
-                              },
-                              "signalCount": {
-                                "type": "integer",
-                                "description": "今日信号数"
-                              },
-                              "dayChangePct": {
-                                "type": "number",
-                                "description": "日涨幅"
-                              },
-                              "ret5d": {
-                                "type": "number",
-                                "description": "5 日涨幅"
-                              },
-                              "ret10d": {
-                                "type": "number",
-                                "description": "10 日涨幅"
-                              },
-                              "createdAt": {
-                                "type": "integer",
-                                "description": "创建时间，毫秒"
-                              }
-                            }
-                          }
-                        },
-                        "hotBoards": {
-                          "type": "array",
-                          "description": "热门榜单策略",
-                          "items": {
-                            "type": "object",
-                            "description": "榜单策略卡片",
-                            "properties": {
-                              "strategyId": {
-                                "type": "string",
-                                "description": "策略编号"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "策略名称"
-                              },
-                              "sinceCreateReturn": {
-                                "type": "number",
-                                "description": "创建后收益"
-                              },
-                              "todayReturn": {
-                                "type": "number",
-                                "description": "今日收益"
-                              },
-                              "annualizedReturn": {
-                                "type": "number",
-                                "description": "年化收益"
-                              },
-                              "winRate": {
-                                "type": "number",
-                                "description": "胜率"
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "example": {
-                    "result": {
-                      "code": 0,
-                      "msg": "查询成功"
-                    },
-                    "data": {
-                      "hotQuant": [
-                        {
-                          "strategyId": "",
-                          "name": "",
-                          "sinceCreateReturn": 0,
-                          "annualizedReturn": 0,
-                          "todayReturn": 0,
-                          "winRate": 0,
-                          "maxDrawdown": 0,
-                          "createdAt": 0,
-                          "establishedDays": 0,
-                          "curve": [
-                            {
-                              "date": "",
-                              "equity": 0,
-                              "benchmarkEquity": 0,
-                              "drawdown": 0
-                            }
-                          ]
-                        }
-                      ],
-                      "hotCycle": [
-                        {
-                          "strategyId": "",
-                          "name": "",
-                          "signalCount": 0,
-                          "dayChangePct": 0,
-                          "bestAvgReturn": 0,
-                          "bestAvgPeriod": 0,
-                          "bestWinRate": 0,
-                          "bestWinPeriod": 0,
-                          "cumReturn": 0,
-                          "createdAt": 0
-                        }
-                      ],
-                      "hotCombos": [
-                        {
-                          "comboId": "",
-                          "name": "",
-                          "signalCount": 0,
-                          "dayChangePct": 0,
-                          "ret5d": 0,
-                          "ret10d": 0,
-                          "createdAt": 0
-                        }
-                      ],
-                      "hotBoards": [
-                        {
-                          "strategyId": "",
-                          "name": "",
-                          "sinceCreateReturn": 0,
-                          "todayReturn": 0,
-                          "annualizedReturn": 0,
-                          "winRate": 0
-                        }
-                      ]
+                      "$ref": "#/components/schemas/SearchHome"
                     }
                   }
                 }
@@ -9892,8 +9534,8 @@
         "tags": [
           "External Product"
         ],
-        "summary": "搜索量化策略、周期策略、动态组合和榜单策略",
-        "description": "搜索量化策略、周期策略、动态组合和榜单策略",
+        "summary": "搜索",
+        "description": "搜索量化策略、周期策略、动态组合和榜单策略。未输入关键词时复用热门推荐结构。",
         "operationId": "search",
         "responses": {
           "200": {
@@ -9993,32 +9635,6 @@
                                   "establishedDays": {
                                     "type": "integer",
                                     "description": "成立天数"
-                                  },
-                                  "curve": {
-                                    "type": "array",
-                                    "description": "收益曲线",
-                                    "items": {
-                                      "type": "object",
-                                      "description": "净值曲线上的一个点",
-                                      "properties": {
-                                        "date": {
-                                          "type": "string",
-                                          "description": "交易日"
-                                        },
-                                        "equity": {
-                                          "type": "number",
-                                          "description": "策略净值"
-                                        },
-                                        "benchmarkEquity": {
-                                          "type": "number",
-                                          "description": "基准净值"
-                                        },
-                                        "drawdown": {
-                                          "type": "number",
-                                          "description": "当日回撤"
-                                        }
-                                      }
-                                    }
                                   }
                                 }
                               }
@@ -10231,32 +9847,6 @@
                               "establishedDays": {
                                 "type": "integer",
                                 "description": "成立天数"
-                              },
-                              "curve": {
-                                "type": "array",
-                                "description": "收益曲线",
-                                "items": {
-                                  "type": "object",
-                                  "description": "净值曲线上的一个点",
-                                  "properties": {
-                                    "date": {
-                                      "type": "string",
-                                      "description": "交易日"
-                                    },
-                                    "equity": {
-                                      "type": "number",
-                                      "description": "策略净值"
-                                    },
-                                    "benchmarkEquity": {
-                                      "type": "number",
-                                      "description": "基准净值"
-                                    },
-                                    "drawdown": {
-                                      "type": "number",
-                                      "description": "当日回撤"
-                                    }
-                                  }
-                                }
                               }
                             }
                           }
@@ -10409,15 +9999,7 @@
                             "winRate": 0,
                             "maxDrawdown": 0,
                             "createdAt": 0,
-                            "establishedDays": 0,
-                            "curve": [
-                              {
-                                "date": "",
-                                "equity": 0,
-                                "benchmarkEquity": 0,
-                                "drawdown": 0
-                              }
-                            ]
+                            "establishedDays": 0
                           }
                         ]
                       },
@@ -10478,15 +10060,7 @@
                           "winRate": 0,
                           "maxDrawdown": 0,
                           "createdAt": 0,
-                          "establishedDays": 0,
-                          "curve": [
-                            {
-                              "date": "",
-                              "equity": 0,
-                              "benchmarkEquity": 0,
-                              "drawdown": 0
-                            }
-                          ]
+                          "establishedDays": 0
                         }
                       ],
                       "hotCycle": [
@@ -19009,7 +18583,7 @@
       },
       "CycleCard": {
         "type": "object",
-        "description": "周期策略列表卡片（列表与广场共用）",
+        "description": "周期策略列表卡片",
         "properties": {
           "strategyId": {
             "type": "string",
@@ -19032,7 +18606,6 @@
             "description": "最优平均涨幅"
           },
           "bestAvgPeriod": {
-            "type": "integer",
             "description": "最优平均涨幅对应的持股天数"
           },
           "bestWinRate": {
@@ -19040,7 +18613,6 @@
             "description": "最大上涨概率"
           },
           "bestWinPeriod": {
-            "type": "integer",
             "description": "最大上涨概率对应的持股天数"
           },
           "cumReturn": {
@@ -19055,7 +18627,7 @@
       },
       "QuantCard": {
         "type": "object",
-        "description": "量化策略列表卡片（列表/广场/热门共用）",
+        "description": "量化策略列表卡片",
         "properties": {
           "strategyId": {
             "type": "string",
@@ -19075,7 +18647,7 @@
           },
           "todayReturn": {
             "type": "number",
-            "description": "今日收益"
+            "description": "日涨幅"
           },
           "winRate": {
             "type": "number",
@@ -19092,31 +18664,103 @@
           "establishedDays": {
             "type": "integer",
             "description": "成立天数"
+          }
+        }
+      },
+      "ComboCard": {
+        "type": "object",
+        "description": "动态组合列表卡片",
+        "properties": {
+          "comboId": {
+            "type": "string",
+            "description": "组合编号"
           },
-          "curve": {
+          "name": {
+            "type": "string",
+            "description": "组合名称"
+          },
+          "signalCount": {
+            "type": "integer",
+            "description": "今日信号数"
+          },
+          "dayChangePct": {
+            "type": "number",
+            "description": "日涨幅"
+          },
+          "ret5d": {
+            "type": "number",
+            "description": "近 5 日收益"
+          },
+          "ret10d": {
+            "type": "number",
+            "description": "近 10 日收益"
+          },
+          "createdAt": {
+            "type": "integer",
+            "description": "创建时间，毫秒"
+          }
+        }
+      },
+      "BoardCard": {
+        "type": "object",
+        "description": "榜单策略列表卡片",
+        "properties": {
+          "strategyId": {
+            "type": "string",
+            "description": "策略编号"
+          },
+          "name": {
+            "type": "string",
+            "description": "策略名称"
+          },
+          "sinceCreateReturn": {
+            "type": "number",
+            "description": "创建后收益"
+          },
+          "todayReturn": {
+            "type": "number",
+            "description": "日涨幅"
+          },
+          "annualizedReturn": {
+            "type": "number",
+            "description": "年化收益"
+          },
+          "winRate": {
+            "type": "number",
+            "description": "胜率"
+          }
+        }
+      },
+      "SearchHome": {
+        "type": "object",
+        "description": "搜索页热门推荐",
+        "properties": {
+          "hotQuant": {
             "type": "array",
-            "description": "收益曲线",
+            "description": "热门量化策略",
             "items": {
-              "type": "object",
-              "description": "净值曲线上的一个点",
-              "properties": {
-                "date": {
-                  "type": "string",
-                  "description": "交易日"
-                },
-                "equity": {
-                  "type": "number",
-                  "description": "策略净值"
-                },
-                "benchmarkEquity": {
-                  "type": "number",
-                  "description": "基准净值"
-                },
-                "drawdown": {
-                  "type": "number",
-                  "description": "当日回撤"
-                }
-              }
+              "$ref": "#/components/schemas/QuantCard"
+            }
+          },
+          "hotCycle": {
+            "type": "array",
+            "description": "热门周期策略",
+            "items": {
+              "$ref": "#/components/schemas/CycleCard"
+            }
+          },
+          "hotCombos": {
+            "type": "array",
+            "description": "热门动态组合",
+            "items": {
+              "$ref": "#/components/schemas/ComboCard"
+            }
+          },
+          "hotBoards": {
+            "type": "array",
+            "description": "热门榜单策略",
+            "items": {
+              "$ref": "#/components/schemas/BoardCard"
             }
           }
         }
