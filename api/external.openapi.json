@@ -14404,8 +14404,8 @@
         "tags": [
           "External Quant Engine"
         ],
-        "summary": "交易模型的可选项和默认配置",
-        "description": "交易模型的可选项和默认配置",
+        "summary": "交易模型配置",
+        "description": "交易模型的可选项和默认配置。positionMode 仅含 id/label/tip；回看年数见 lookbackPresets，对比指数见 benchmarks。",
         "operationId": "portfolioMeta",
         "responses": {
           "200": {
@@ -14432,268 +14432,7 @@
                       }
                     },
                     "data": {
-                      "type": "object",
-                      "description": "量化回测交易模型配置",
-                      "properties": {
-                        "lookbackPresets": {
-                          "type": "array",
-                          "description": "回测周期选项",
-                          "items": {
-                            "type": "object",
-                            "description": "一个可选项",
-                            "properties": {
-                              "id": {
-                                "type": "string",
-                                "description": "选项编号"
-                              },
-                              "label": {
-                                "type": "string",
-                                "description": "选项名称"
-                              },
-                              "years": {
-                                "type": "integer",
-                                "description": "回看年数"
-                              },
-                              "code": {
-                                "type": "string",
-                                "description": "指数代码"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "指数名称"
-                              }
-                            }
-                          }
-                        },
-                        "benchmarks": {
-                          "type": "array",
-                          "description": "对比指数选项",
-                          "items": {
-                            "type": "object",
-                            "description": "一个可选项",
-                            "properties": {
-                              "id": {
-                                "type": "string",
-                                "description": "选项编号"
-                              },
-                              "label": {
-                                "type": "string",
-                                "description": "选项名称"
-                              },
-                              "years": {
-                                "type": "integer",
-                                "description": "回看年数"
-                              },
-                              "code": {
-                                "type": "string",
-                                "description": "指数代码"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "指数名称"
-                              }
-                            }
-                          }
-                        },
-                        "buyPriority": {
-                          "type": "array",
-                          "description": "买入排序选项",
-                          "items": {
-                            "type": "object",
-                            "description": "一个可选项",
-                            "properties": {
-                              "id": {
-                                "type": "string",
-                                "description": "选项编号"
-                              },
-                              "label": {
-                                "type": "string",
-                                "description": "选项名称"
-                              },
-                              "years": {
-                                "type": "integer",
-                                "description": "回看年数"
-                              },
-                              "code": {
-                                "type": "string",
-                                "description": "指数代码"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "指数名称"
-                              }
-                            }
-                          }
-                        },
-                        "buySignal": {
-                          "type": "array",
-                          "description": "买入信号选项",
-                          "items": {
-                            "type": "object",
-                            "description": "一个可选项",
-                            "properties": {
-                              "id": {
-                                "type": "string",
-                                "description": "选项编号"
-                              },
-                              "label": {
-                                "type": "string",
-                                "description": "选项名称"
-                              },
-                              "years": {
-                                "type": "integer",
-                                "description": "回看年数"
-                              },
-                              "code": {
-                                "type": "string",
-                                "description": "指数代码"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "指数名称"
-                              }
-                            }
-                          }
-                        },
-                        "sellSignal": {
-                          "type": "array",
-                          "description": "卖出信号选项",
-                          "items": {
-                            "type": "object",
-                            "description": "一个可选项",
-                            "properties": {
-                              "id": {
-                                "type": "string",
-                                "description": "选项编号"
-                              },
-                              "label": {
-                                "type": "string",
-                                "description": "选项名称"
-                              },
-                              "years": {
-                                "type": "integer",
-                                "description": "回看年数"
-                              },
-                              "code": {
-                                "type": "string",
-                                "description": "指数代码"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "指数名称"
-                              }
-                            }
-                          }
-                        },
-                        "positionMode": {
-                          "type": "array",
-                          "description": "交易仓位选项",
-                          "items": {
-                            "type": "object",
-                            "description": "一个可选项",
-                            "properties": {
-                              "id": {
-                                "type": "string",
-                                "description": "选项编号"
-                              },
-                              "label": {
-                                "type": "string",
-                                "description": "选项名称"
-                              },
-                              "years": {
-                                "type": "integer",
-                                "description": "回看年数"
-                              },
-                              "code": {
-                                "type": "string",
-                                "description": "指数代码"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "指数名称"
-                              }
-                            }
-                          }
-                        },
-                        "positionRatioOptions": {
-                          "type": "array",
-                          "description": "仓位比例选项",
-                          "items": {
-                            "type": "number",
-                            "description": "仓位比例"
-                          }
-                        },
-                        "maxStockWeightOptions": {
-                          "type": "array",
-                          "description": "单只最大仓位选项",
-                          "items": {
-                            "type": "number",
-                            "description": "单只最大仓位"
-                          }
-                        },
-                        "maxHoldingsOptions": {
-                          "type": "array",
-                          "description": "账户最大持股数选项",
-                          "items": {
-                            "type": "integer",
-                            "description": "最大持股数"
-                          }
-                        },
-                        "maxDailyBuysOptions": {
-                          "type": "array",
-                          "description": "单日最大买入数选项",
-                          "items": {
-                            "type": "integer",
-                            "description": "单日最大买入数"
-                          }
-                        },
-                        "executionNotes": {
-                          "type": "array",
-                          "description": "执行说明",
-                          "items": {
-                            "type": "string",
-                            "description": "说明文字"
-                          }
-                        },
-                        "earliestDate": {
-                          "type": "string",
-                          "description": "可选的最早回测日期"
-                        },
-                        "defaults": {
-                          "type": "object",
-                          "description": "默认交易设置",
-                          "properties": {
-                            "lookbackYears": {
-                              "type": "string",
-                              "description": "默认回看年数"
-                            },
-                            "benchmarkCode": {
-                              "type": "string",
-                              "description": "默认对比指数"
-                            },
-                            "buyPriority": {
-                              "type": "string",
-                              "description": "默认买入排序"
-                            },
-                            "buySignal": {
-                              "type": "string",
-                              "description": "默认买入信号"
-                            },
-                            "sellSignal": {
-                              "type": "string",
-                              "description": "默认卖出信号"
-                            },
-                            "holdingPeriodDays": {
-                              "type": "string",
-                              "description": "默认持股周期"
-                            },
-                            "initialCash": {
-                              "type": "string",
-                              "description": "默认初始资金"
-                            }
-                          }
-                        }
-                      }
+                      "$ref": "#/components/schemas/QuantMetaView"
                     }
                   },
                   "example": {
@@ -14704,74 +14443,66 @@
                     "data": {
                       "lookbackPresets": [
                         {
-                          "id": "",
-                          "label": "",
-                          "years": 0,
-                          "code": "",
-                          "name": ""
+                          "id": "3Y",
+                          "years": 3,
+                          "label": "近3年"
                         }
                       ],
                       "benchmarks": [
                         {
-                          "id": "",
-                          "label": "",
-                          "years": 0,
-                          "code": "",
-                          "name": ""
+                          "code": "000300",
+                          "name": "沪深300"
                         }
                       ],
                       "buyPriority": [
                         {
-                          "id": "",
-                          "label": "",
-                          "years": 0,
-                          "code": "",
-                          "name": ""
+                          "id": "MOMENTUM",
+                          "label": "动量优先"
                         }
                       ],
                       "buySignal": [
                         {
-                          "id": "",
-                          "label": "",
-                          "years": 0,
-                          "code": "",
-                          "name": ""
+                          "id": "NEXT_OPEN",
+                          "label": "次日开盘"
                         }
                       ],
                       "sellSignal": [
                         {
-                          "id": "",
-                          "label": "",
-                          "years": 0,
-                          "code": "",
-                          "name": ""
+                          "id": "HOLD_PERIOD",
+                          "label": "持股到期"
                         }
                       ],
                       "positionMode": [
                         {
-                          "id": "",
-                          "label": "",
-                          "years": 0,
-                          "code": "",
-                          "name": ""
+                          "id": "TRADE",
+                          "label": "交易仓位",
+                          "tip": ""
                         }
                       ],
                       "positionRatioOptions": [
-                        0
+                        {
+                          "value": 1,
+                          "label": "满仓"
+                        }
                       ],
                       "maxStockWeightOptions": [
-                        0
+                        0.1
                       ],
                       "maxHoldingsOptions": [
-                        0
+                        10
                       ],
                       "maxDailyBuysOptions": [
-                        0
+                        5
                       ],
                       "executionNotes": [
-                        ""
+                        "T+1"
                       ],
-                      "earliestDate": ""
+                      "earliestDate": "2015-01-01",
+                      "defaults": {
+                        "lookbackYears": 3,
+                        "benchmarkCode": "000300",
+                        "positionMode": "TRADE"
+                      }
                     }
                   }
                 }
@@ -18762,6 +18493,239 @@
             "items": {
               "$ref": "#/components/schemas/BoardCard"
             }
+          }
+        }
+      },
+      "LookbackPreset": {
+        "type": "object",
+        "description": "回看年数选项",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "选项编号"
+          },
+          "years": {
+            "type": "integer",
+            "description": "回看年数"
+          },
+          "label": {
+            "type": "string",
+            "description": "显示名"
+          }
+        }
+      },
+      "BenchmarkOption": {
+        "type": "object",
+        "description": "对比指数选项",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "指数代码"
+          },
+          "name": {
+            "type": "string",
+            "description": "指数名称"
+          }
+        }
+      },
+      "LabeledIdOption": {
+        "type": "object",
+        "description": "编号与显示名选项",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "选项编号"
+          },
+          "label": {
+            "type": "string",
+            "description": "显示名"
+          }
+        }
+      },
+      "PositionModeOption": {
+        "type": "object",
+        "description": "仓位模式选项",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "选项编号"
+          },
+          "label": {
+            "type": "string",
+            "description": "显示名"
+          },
+          "tip": {
+            "type": "string",
+            "description": "补充说明"
+          }
+        }
+      },
+      "ValueLabelOption": {
+        "type": "object",
+        "description": "数值选项",
+        "properties": {
+          "value": {
+            "type": "number",
+            "description": "选项值"
+          },
+          "label": {
+            "type": "string",
+            "description": "显示名"
+          }
+        }
+      },
+      "QuantMetaView": {
+        "type": "object",
+        "description": "量化工作台元数据：各下拉选项与默认交易配置",
+        "properties": {
+          "lookbackPresets": {
+            "type": "array",
+            "description": "回看区间预设",
+            "items": {
+              "$ref": "#/components/schemas/LookbackPreset"
+            }
+          },
+          "benchmarks": {
+            "type": "array",
+            "description": "对比指数选项",
+            "items": {
+              "$ref": "#/components/schemas/BenchmarkOption"
+            }
+          },
+          "buyPriority": {
+            "type": "array",
+            "description": "买入优先级选项",
+            "items": {
+              "$ref": "#/components/schemas/LabeledIdOption"
+            }
+          },
+          "buySignal": {
+            "type": "array",
+            "description": "买入信号选项",
+            "items": {
+              "$ref": "#/components/schemas/LabeledIdOption"
+            }
+          },
+          "sellSignal": {
+            "type": "array",
+            "description": "卖出信号选项",
+            "items": {
+              "$ref": "#/components/schemas/LabeledIdOption"
+            }
+          },
+          "positionMode": {
+            "type": "array",
+            "description": "仓位模式选项",
+            "items": {
+              "$ref": "#/components/schemas/PositionModeOption"
+            }
+          },
+          "positionRatioOptions": {
+            "type": "array",
+            "description": "仓位比例选项",
+            "items": {
+              "$ref": "#/components/schemas/ValueLabelOption"
+            }
+          },
+          "maxStockWeightOptions": {
+            "type": "array",
+            "description": "单票最大权重选项",
+            "items": {
+              "type": "number"
+            }
+          },
+          "maxHoldingsOptions": {
+            "type": "array",
+            "description": "最大持仓数选项",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "maxDailyBuysOptions": {
+            "type": "array",
+            "description": "每日最大买入数选项",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "executionNotes": {
+            "type": "array",
+            "description": "成交说明",
+            "items": {
+              "type": "string"
+            }
+          },
+          "earliestDate": {
+            "type": "string",
+            "description": "最早可用日期"
+          },
+          "defaults": {
+            "description": "默认交易配置",
+            "$ref": "#/components/schemas/PortfolioTradeConfig"
+          }
+        },
+        "example": {
+          "lookbackPresets": [
+            {
+              "id": "3Y",
+              "years": 3,
+              "label": "近3年"
+            }
+          ],
+          "benchmarks": [
+            {
+              "code": "000300",
+              "name": "沪深300"
+            }
+          ],
+          "buyPriority": [
+            {
+              "id": "MOMENTUM",
+              "label": "动量优先"
+            }
+          ],
+          "buySignal": [
+            {
+              "id": "NEXT_OPEN",
+              "label": "次日开盘"
+            }
+          ],
+          "sellSignal": [
+            {
+              "id": "HOLD_PERIOD",
+              "label": "持股到期"
+            }
+          ],
+          "positionMode": [
+            {
+              "id": "TRADE",
+              "label": "交易仓位",
+              "tip": ""
+            }
+          ],
+          "positionRatioOptions": [
+            {
+              "value": 1,
+              "label": "满仓"
+            }
+          ],
+          "maxStockWeightOptions": [
+            0.1
+          ],
+          "maxHoldingsOptions": [
+            10
+          ],
+          "maxDailyBuysOptions": [
+            5
+          ],
+          "executionNotes": [
+            "T+1"
+          ],
+          "earliestDate": "2015-01-01",
+          "defaults": {
+            "lookbackYears": 3,
+            "benchmarkCode": "000300",
+            "positionMode": "TRADE"
           }
         }
       }
