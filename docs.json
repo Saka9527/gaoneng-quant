@@ -211,6 +211,7 @@
             "group": "外部",
             "pages": [
               "api/external/overview",
+              "api/external/schemas",
               {
                 "group": "周期策略",
                 "expanded": false,
