@@ -3889,12 +3889,12 @@
           },
           "takeProfit": {
             "type": "number",
-            "description": "止盈门槛：成本价收益率达到该比例后武装回落。0 关闭",
+            "description": "止盈门槛：成本价收益率达到该比例后启用回落。0 关闭",
             "format": "double"
           },
           "takeProfitTrail": {
             "type": "number",
-            "description": "止盈回落：武装后相对持仓期最高收益回落该比例则卖出。0 表示触及门槛即卖",
+            "description": "止盈回落：相对持仓期最高收益回落该比例则卖出。0 表示触及门槛即卖",
             "format": "double"
           },
           "peakTrail": {
