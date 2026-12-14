@@ -14507,6 +14507,14 @@
                             "type": "object",
                             "description": "一只持仓股票",
                             "properties": {
+                              "sec_code": {
+                                "type": "string",
+                                "description": "证券代码"
+                              },
+                              "sec_name": {
+                                "type": "string",
+                                "description": "证券名称"
+                              },
                               "weight_pct": {
                                 "type": "number",
                                 "description": "仓位占比"
@@ -14530,11 +14538,7 @@
                               "as_of_date": {
                                 "type": "string",
                                 "description": "持仓日期"
-                              },
-                              "code": "",
-                              "name": "",
-                              "changePct": 0,
-                              "tradeDate": ""
+                              }
                             }
                           }
                         }
@@ -14563,16 +14567,14 @@
                       ],
                       "positions": [
                         {
+                          "sec_code": "",
+                          "sec_name": "",
                           "weight_pct": 0,
                           "cost_price": 0,
                           "last_price": 0,
                           "pnl_pct": 0,
                           "industry": "",
-                          "as_of_date": "",
-                          "code": "",
-                          "name": "",
-                          "changePct": 0,
-                          "tradeDate": ""
+                          "as_of_date": ""
                         }
                       ]
                     }

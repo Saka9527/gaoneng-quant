@@ -214,7 +214,7 @@
               {
                 "group": "周期策略",
                 "expanded": false,
-                "openapi": "https://raw.githubusercontent.com/Saka9527/gaoneng-quant/main/api/external.openapi.json",
+                "openapi": "api/external.openapi.json",
                 "pages": [
                   "GET /api/gnquant/overview/cycle-hot-stocks",
                   "GET /api/gnquant/overview/cycle-leading-stocks",
@@ -238,7 +238,7 @@
               {
                 "group": "量化策略",
                 "expanded": false,
-                "openapi": "https://raw.githubusercontent.com/Saka9527/gaoneng-quant/main/api/external.openapi.json",
+                "openapi": "api/external.openapi.json",
                 "pages": [
                   "GET /api/gnquant/overview/quant-hot-stocks",
                   "GET /api/gnquant/overview/quant-leading-stocks",
@@ -263,7 +263,7 @@
               {
                 "group": "搜索",
                 "expanded": false,
-                "openapi": "https://raw.githubusercontent.com/Saka9527/gaoneng-quant/main/api/external.openapi.json",
+                "openapi": "api/external.openapi.json",
                 "pages": [
                   "GET /api/gnquant/search/home",
                   "GET /api/gnquant/search",
@@ -273,7 +273,7 @@
               {
                 "group": "量化回测",
                 "expanded": false,
-                "openapi": "https://raw.githubusercontent.com/Saka9527/gaoneng-quant/main/api/external.openapi.json",
+                "openapi": "api/external.openapi.json",
                 "pages": [
                   "GET /api/gnquant/quant/meta",
                   "api/portfolio-meta",
@@ -283,7 +283,7 @@
               {
                 "group": "周期回测",
                 "expanded": false,
-                "openapi": "https://raw.githubusercontent.com/Saka9527/gaoneng-quant/main/api/external.openapi.json",
+                "openapi": "api/external.openapi.json",
                 "pages": [
                   "GET /api/gnquant/cycle-engine/meta",
                   "POST /api/gnquant/cycle-engine/run"
@@ -292,7 +292,7 @@
               {
                 "group": "策略运行",
                 "expanded": false,
-                "openapi": "https://raw.githubusercontent.com/Saka9527/gaoneng-quant/main/api/external.openapi.json",
+                "openapi": "api/external.openapi.json",
                 "pages": [
                   "GET /api/gnquant/strategy-run/quant",
                   "POST /api/gnquant/strategy-run/quant/strategies/{strategyId}/start",
