@@ -2281,7 +2281,7 @@
           "External Product"
         ],
         "summary": "周期回测详情",
-        "description": "读取周期回测详情。成功 data 为 CycleBacktestDetail；保存接口返回同一模型。详见共用模型页。",
+        "description": "读取周期回测详情。成功 data 为 CycleBacktestDetail；保存接口返回同一模型。",
         "operationId": "cycleBacktest",
         "responses": {
           "200": {
@@ -5369,7 +5369,7 @@
           "External Product"
         ],
         "summary": "量化回测详情",
-        "description": "读取量化回测详情。成功 data 为 QuantBacktestDetail；保存接口返回同一模型。详见共用模型页。",
+        "description": "读取量化回测详情。成功 data 为 QuantBacktestDetail；保存接口返回同一模型。",
         "operationId": "quantBacktest",
         "responses": {
           "200": {
