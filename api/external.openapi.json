@@ -5334,6 +5334,35 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CycleStrategyRequest"
+              },
+              "example": {
+                "name": "我的周期策略",
+                "description": "多持股周期并行",
+                "publicFlag": true,
+                "shareFlag": true,
+                "config": {
+                  "lookbackYears": 1,
+                  "holdingPeriods": [
+                    1,
+                    2,
+                    5,
+                    10
+                  ],
+                  "calcType": "0",
+                  "gltFactorGroupItemList": [
+                    {
+                      "calcType": "0",
+                      "gltFactorGroupDetailList": [
+                        {
+                          "factorId": 1,
+                          "factorName": "1日资金净流入前50",
+                          "isExclude": "0"
+                        }
+                      ]
+                    }
+                  ],
+                  "start": 0
+                }
               }
             }
           }
@@ -8449,7 +8478,7 @@
         ],
         "requestBody": {
           "required": true,
-          "description": "名称、交易模型和因子组合",
+          "description": "名称、交易配置，以及同级 StockSet（calcType/gltFactorGroupItemList/start）",
           "content": {
             "application/json": {
               "schema": {
@@ -10332,6 +10361,36 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/QuantStrategyRequest"
+              },
+              "example": {
+                "name": "我的量化策略",
+                "description": "双均线金叉选股",
+                "publicFlag": true,
+                "shareFlag": true,
+                "config": {
+                  "lookbackYears": 3,
+                  "benchmarkCode": "000300",
+                  "buySignal": "SMA_GOLDEN",
+                  "sellSignal": "MA_DEATH",
+                  "holdingPeriodDays": 2,
+                  "initialCash": 1000000,
+                  "maxHoldings": 10,
+                  "maxDailyBuys": 2
+                },
+                "calcType": "0",
+                "gltFactorGroupItemList": [
+                  {
+                    "calcType": "0",
+                    "gltFactorGroupDetailList": [
+                      {
+                        "factorId": 1,
+                        "factorName": "1日资金净流入前50",
+                        "isExclude": "0"
+                      }
+                    ]
+                  }
+                ],
+                "start": 0
               }
             }
           }
@@ -18785,7 +18844,7 @@
         },
         "requestBody": {
           "required": true,
-          "description": "名称、交易模型和因子组合",
+          "description": "名称、交易配置，以及同级 StockSet（calcType/gltFactorGroupItemList/start）",
           "content": {
             "application/json": {
               "schema": {
@@ -19399,6 +19458,36 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/QuantStrategyRequest"
+              },
+              "example": {
+                "name": "我的量化策略",
+                "description": "双均线金叉选股",
+                "publicFlag": true,
+                "shareFlag": true,
+                "config": {
+                  "lookbackYears": 3,
+                  "benchmarkCode": "000300",
+                  "buySignal": "SMA_GOLDEN",
+                  "sellSignal": "MA_DEATH",
+                  "holdingPeriodDays": 2,
+                  "initialCash": 1000000,
+                  "maxHoldings": 10,
+                  "maxDailyBuys": 2
+                },
+                "calcType": "0",
+                "gltFactorGroupItemList": [
+                  {
+                    "calcType": "0",
+                    "gltFactorGroupDetailList": [
+                      {
+                        "factorId": 1,
+                        "factorName": "1日资金净流入前50",
+                        "isExclude": "0"
+                      }
+                    ]
+                  }
+                ],
+                "start": 0
               }
             }
           }
@@ -20642,6 +20731,35 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CycleStrategyRequest"
+              },
+              "example": {
+                "name": "我的周期策略",
+                "description": "多持股周期并行",
+                "publicFlag": true,
+                "shareFlag": true,
+                "config": {
+                  "lookbackYears": 1,
+                  "holdingPeriods": [
+                    1,
+                    2,
+                    5,
+                    10
+                  ],
+                  "calcType": "0",
+                  "gltFactorGroupItemList": [
+                    {
+                      "calcType": "0",
+                      "gltFactorGroupDetailList": [
+                        {
+                          "factorId": 1,
+                          "factorName": "1日资金净流入前50",
+                          "isExclude": "0"
+                        }
+                      ]
+                    }
+                  ],
+                  "start": 0
+                }
               }
             }
           }
@@ -21179,8 +21297,8 @@
         "tags": [
           "External Quant Engine"
         ],
-        "summary": "同步量化回测。摘要写入 bt_job，响应含全部成交，成交不落库",
-        "description": "同步量化回测。摘要写入 bt_job，响应含全部成交，成交不落库",
+        "summary": "同步组合回测预览；须提供 StockSet，按多因子成分回测",
+        "description": "同步量化回测预览。请求体为交易配置 + 同级 StockSet（calcType/gltFactorGroupItemList/start）；按日成分由多因子服务计算，不接受 。摘要写入 bt_job，成交不落库。",
         "operationId": "portfolioRun",
         "responses": {
           "200": {
@@ -21702,11 +21820,11 @@
         },
         "requestBody": {
           "required": true,
-          "description": "交易配置 + StockSet 选股字段（calcType/gltFactorGroupItemList/start）或 dailySelections",
+          "description": "交易配置 + StockSet 选股字段（calcType/gltFactorGroupItemList/start）",
           "content": {
             "application/json": {
               "schema": {
-                "description": "量化回测请求：交易配置与 StockSet 选股字段同级；也可传 dailySelections。不再接受旧版 factorCombo。",
+                "description": "量化回测请求：交易配置与 StockSet 同级。不接受 dailySelections / factorCombo。",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/PortfolioTradeConfig"
@@ -21720,7 +21838,7 @@
                       },
                       "gltFactorGroupItemList": {
                         "type": "array",
-                        "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+                        "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList，合计最多 10 个因子",
                         "items": {
                           "type": "object",
                           "properties": {
@@ -21756,21 +21874,35 @@
                         "description": "成分股详情起始下标，缺省从 0 开始",
                         "format": "int32"
                       }
-                    }
+                    },
+                    "required": [
+                      "calcType",
+                      "gltFactorGroupItemList"
+                    ]
                   }
                 ]
               },
               "example": {
-                "lookbackYears": 1,
+                "lookbackYears": 3,
                 "benchmarkCode": "000300",
-                "dailySelections": [
+                "buySignal": "SMA_GOLDEN",
+                "sellSignal": "MA_DEATH",
+                "holdingPeriodDays": 2,
+                "initialCash": 1000000,
+                "calcType": "0",
+                "gltFactorGroupItemList": [
                   {
-                    "date": "2024-01-02",
-                    "codes": [
-                      "600519"
+                    "calcType": "0",
+                    "gltFactorGroupDetailList": [
+                      {
+                        "factorId": 1,
+                        "factorName": "1日资金净流入前50",
+                        "isExclude": "0"
+                      }
                     ]
                   }
-                ]
+                ],
+                "start": 0
               }
             }
           }
@@ -22021,8 +22153,8 @@
         "tags": [
           "External Cycle Engine"
         ],
-        "summary": "同步周期策略回测：多持股周期统计和历史交易明细",
-        "description": "同步周期策略回测：多持股周期统计和历史交易明细",
+        "summary": "同步周期策略回测；须提供 StockSet",
+        "description": "一次计算多个持股周期。须提供 StockSet（calcType/gltFactorGroupItemList）；按日成分由多因子服务计算，请求不要传 。",
         "operationId": "cycleRun",
         "responses": {
           "200": {
@@ -22303,7 +22435,7 @@
             }
           },
           "400": {
-            "description": "缺少周期回测参数，或未提供 calcType/gltFactorGroupItemList 或 dailySelections，或持股周期不在 1~99 天",
+            "description": "缺少周期回测参数，或未提供 calcType/gltFactorGroupItemList ，或持股周期不在 1~99 天",
             "content": {
               "application/json": {
                 "schema": {
@@ -22500,7 +22632,7 @@
         },
         "requestBody": {
           "required": true,
-          "description": "周期配置",
+          "description": "周期回测配置（含 StockSet 选股字段）",
           "content": {
             "application/json": {
               "schema": {
@@ -22511,7 +22643,6 @@
                 "holdingPeriods": [
                   1,
                   2,
-                  3,
                   5,
                   10
                 ],
@@ -22619,7 +22750,7 @@
       },
       "PortfolioTradeConfig": {
         "type": "object",
-        "description": "交易配置",
+        "description": "交易配置。选股由请求中的 StockSet（calcType/gltFactorGroupItemList/start）在运行时展开为按日成分；不接受 。shortMa/longMa/limitRules/excludeSt/印花税取目录默认，不接受请求覆盖。",
         "properties": {
           "lookbackYears": {
             "type": "integer",
@@ -22706,13 +22837,6 @@
             "description": "每日最多买入",
             "format": "int32"
           },
-          "dailySelections": {
-            "type": "array",
-            "description": "回测区间内按日选股结果",
-            "items": {
-              "$ref": "#/components/schemas/DailySelection"
-            }
-          },
           "stopLoss": {
             "type": "number",
             "description": "止损：成本价收益率小于等于负该比例时卖出。0 关闭",
@@ -22737,7 +22861,7 @@
       },
       "CycleTradeConfig": {
         "type": "object",
-        "description": "周期策略回测请求。选股用 StockSet 字段（calcType/gltFactorGroupItemList/start）或 dailySelections，不再接受旧版选股结构。",
+        "description": "周期策略回测请求。须提供 StockSet（calcType/gltFactorGroupItemList/start）；按日成分由多因子服务按回测窗口计算，请求不要传 。",
         "properties": {
           "startDate": {
             "type": "string",
@@ -22760,20 +22884,13 @@
               "format": "int32"
             }
           },
-          "dailySelections": {
-            "type": "array",
-            "description": "按日选股结果",
-            "items": {
-              "$ref": "#/components/schemas/DailySelection"
-            }
-          },
           "calcType": {
             "type": "string",
             "description": "组间计算方式。0 为交集，1 为并集"
           },
           "gltFactorGroupItemList": {
             "type": "array",
-            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList，合计最多 10 个因子",
             "items": {
               "type": "object",
               "properties": {
@@ -22826,26 +22943,29 @@
               }
             ]
           }
-        }
+        },
+        "description": "保存/更新周期回测：name、config。选股条件在 config 的 StockSet 字段中；不接受 dailySelections / factorCombo。"
       },
       "CycleStrategyRequest": {
         "type": "object",
         "properties": {
           "name": {
             "type": "string",
-            "description": "名称"
+            "description": "策略名称，最多 10 字",
+            "maxLength": 10
           },
           "description": {
             "type": "string",
-            "description": "描述"
+            "description": "策略描述，最多 50 字",
+            "maxLength": 50
           },
           "publicFlag": {
             "type": "boolean",
-            "description": "是否公开"
+            "description": "是否公开。新建缺省 true；更新仅当传入时修改"
           },
           "shareFlag": {
             "type": "boolean",
-            "description": "是否分享到策略广场"
+            "description": "是否分享到策略广场。新建缺省 true；更新仅当传入时修改"
           },
           "config": {
             "description": "周期配置",
@@ -22854,6 +22974,36 @@
                 "$ref": "#/components/schemas/CycleTradeConfig"
               }
             ]
+          }
+        },
+        "description": "保存/更新周期策略。name 最多 10 字、description 最多 50 字；选股条件写在 config 的 calcType/gltFactorGroupItemList/start。新建时 publicFlag/shareFlag 缺省为 true。",
+        "example": {
+          "name": "我的周期策略",
+          "description": "多持股周期并行",
+          "publicFlag": true,
+          "shareFlag": true,
+          "config": {
+            "lookbackYears": 1,
+            "holdingPeriods": [
+              1,
+              2,
+              5,
+              10
+            ],
+            "calcType": "0",
+            "gltFactorGroupItemList": [
+              {
+                "calcType": "0",
+                "gltFactorGroupDetailList": [
+                  {
+                    "factorId": 1,
+                    "factorName": "1日资金净流入前50",
+                    "isExclude": "0"
+                  }
+                ]
+              }
+            ],
+            "start": 0
           }
         }
       },
@@ -22915,26 +23065,28 @@
             "format": "int32"
           }
         },
-        "description": "保存量化回测：名称、交易配置，以及 StockSet 选股字段（不再接受 factorCombo）"
+        "description": "保存/更新量化回测：name、config，以及同级 StockSet 选股字段。按日成分运行时计算，不接受 dailySelections / factorCombo。"
       },
       "QuantStrategyRequest": {
         "type": "object",
         "properties": {
           "name": {
             "type": "string",
-            "description": "策略名称，最多 10 字"
+            "description": "策略名称，最多 10 字",
+            "maxLength": 10
           },
           "description": {
             "type": "string",
-            "description": "策略描述，最多 50 字"
+            "description": "策略描述，最多 50 字",
+            "maxLength": 50
           },
           "publicFlag": {
             "type": "boolean",
-            "description": "是否公开"
+            "description": "是否公开。新建缺省 true；更新仅当传入时修改"
           },
           "shareFlag": {
             "type": "boolean",
-            "description": "是否分享到策略广场"
+            "description": "是否分享到策略广场。新建缺省 true；更新仅当传入时修改"
           },
           "config": {
             "description": "交易模型",
@@ -22950,7 +23102,7 @@
           },
           "gltFactorGroupItemList": {
             "type": "array",
-            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList，合计最多 10 个因子",
             "items": {
               "type": "object",
               "properties": {
@@ -22987,7 +23139,37 @@
             "format": "int32"
           }
         },
-        "description": "保存量化策略：名称、描述、公开/分享标记、交易配置，以及 StockSet 选股字段（不再接受 factorCombo）"
+        "description": "保存/更新量化策略。name 最多 10 字、description 最多 50 字；config 为交易模型；选股条件为同级 calcType/gltFactorGroupItemList/start。新建时 publicFlag/shareFlag 缺省为 true。",
+        "example": {
+          "name": "我的量化策略",
+          "description": "双均线金叉选股",
+          "publicFlag": true,
+          "shareFlag": true,
+          "config": {
+            "lookbackYears": 3,
+            "benchmarkCode": "000300",
+            "buySignal": "SMA_GOLDEN",
+            "sellSignal": "MA_DEATH",
+            "holdingPeriodDays": 2,
+            "initialCash": 1000000,
+            "maxHoldings": 10,
+            "maxDailyBuys": 2
+          },
+          "calcType": "0",
+          "gltFactorGroupItemList": [
+            {
+              "calcType": "0",
+              "gltFactorGroupDetailList": [
+                {
+                  "factorId": 1,
+                  "factorName": "1日资金净流入前50",
+                  "isExclude": "0"
+                }
+              ]
+            }
+          ],
+          "start": 0
+        }
       },
       "FactorComboSaveBody": {
         "type": "object",
