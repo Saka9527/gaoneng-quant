@@ -2471,34 +2471,6 @@
                               "type": "integer",
                               "description": "回看年数"
                             },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式，INTERSECT 或 UNION"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
                             "calcType": {
                               "type": "string",
                               "description": "组间计算方式。0 为交集，1 为并集"
@@ -2760,15 +2732,6 @@
                         "startDate": "",
                         "endDate": "",
                         "lookbackYears": 0,
-                        "factorCombo": {
-                          "combineMode": "",
-                          "factors": [
-                            {
-                              "factorId": "",
-                              "op": ""
-                            }
-                          ]
-                        },
                         "calcType": "0",
                         "gltFactorGroupItemList": [
                           {
@@ -3050,34 +3013,6 @@
                               "type": "integer",
                               "description": "回看年数"
                             },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式，INTERSECT 或 UNION"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
                             "calcType": {
                               "type": "string",
                               "description": "组间计算方式。0 为交集，1 为并集"
@@ -3339,15 +3274,6 @@
                         "startDate": "",
                         "endDate": "",
                         "lookbackYears": 0,
-                        "factorCombo": {
-                          "combineMode": "",
-                          "factors": [
-                            {
-                              "factorId": "",
-                              "op": ""
-                            }
-                          ]
-                        },
                         "calcType": "0",
                         "gltFactorGroupItemList": [
                           {
@@ -4580,34 +4506,6 @@
                               "type": "integer",
                               "description": "回看年数"
                             },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式，INTERSECT 或 UNION"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
                             "calcType": {
                               "type": "string",
                               "description": "组间计算方式。0 为交集，1 为并集"
@@ -5202,34 +5100,6 @@
                             "lookbackYears": {
                               "type": "integer",
                               "description": "回看年数"
-                            },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式，INTERSECT 或 UNION"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
                             },
                             "calcType": {
                               "type": "string",
@@ -5890,34 +5760,6 @@
                               "type": "integer",
                               "description": "回看年数"
                             },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式，INTERSECT 或 UNION"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
                             "calcType": {
                               "type": "string",
                               "description": "组间计算方式。0 为交集，1 为并集"
@@ -6574,34 +6416,6 @@
                             "lookbackYears": {
                               "type": "integer",
                               "description": "回看年数"
-                            },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式，INTERSECT 或 UNION"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
                             },
                             "calcType": {
                               "type": "string",
@@ -8121,34 +7935,6 @@
                                 }
                               }
                             },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
                             "calcType": {
                               "type": "string",
                               "description": "组间计算方式。0 为交集，1 为并集"
@@ -8475,15 +8261,6 @@
                           "sellSignal": "",
                           "holdingPeriodDays": 0,
                           "initialCash": 0
-                        },
-                        "factorCombo": {
-                          "combineMode": "",
-                          "factors": [
-                            {
-                              "factorId": "",
-                              "op": ""
-                            }
-                          ]
                         },
                         "calcType": "0",
                         "gltFactorGroupItemList": [
@@ -8782,34 +8559,6 @@
                                 }
                               }
                             },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
                             "calcType": {
                               "type": "string",
                               "description": "组间计算方式。0 为交集，1 为并集"
@@ -9136,15 +8885,6 @@
                           "sellSignal": "",
                           "holdingPeriodDays": 0,
                           "initialCash": 0
-                        },
-                        "factorCombo": {
-                          "combineMode": "",
-                          "factors": [
-                            {
-                              "factorId": "",
-                              "op": ""
-                            }
-                          ]
                         },
                         "calcType": "0",
                         "gltFactorGroupItemList": [
@@ -9569,7 +9309,7 @@
                           },
                           "factorCombo": {
                             "type": "object",
-                            "description": "因子组合",
+                            "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
                             "properties": {
                               "combineMode": {
                                 "type": "string",
@@ -9593,7 +9333,8 @@
                                   }
                                 }
                               }
-                            }
+                            },
+                            "deprecated": true
                           },
                           "stockSet": {
                             "type": "object",
@@ -10267,7 +10008,7 @@
                         },
                         "factorCombo": {
                           "type": "object",
-                          "description": "因子组合",
+                          "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
                           "properties": {
                             "combineMode": {
                               "type": "string",
@@ -10291,7 +10032,8 @@
                                 }
                               }
                             }
-                          }
+                          },
+                          "deprecated": true
                         },
                         "publicFlag": {
                           "type": "boolean",
@@ -10822,7 +10564,7 @@
                         },
                         "factorCombo": {
                           "type": "object",
-                          "description": "因子组合",
+                          "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
                           "properties": {
                             "combineMode": {
                               "type": "string",
@@ -10846,7 +10588,8 @@
                                 }
                               }
                             }
-                          }
+                          },
+                          "deprecated": true
                         },
                         "publicFlag": {
                           "type": "boolean",
@@ -11441,7 +11184,7 @@
                         },
                         "factorCombo": {
                           "type": "object",
-                          "description": "因子组合",
+                          "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
                           "properties": {
                             "combineMode": {
                               "type": "string",
@@ -11465,7 +11208,8 @@
                                 }
                               }
                             }
-                          }
+                          },
+                          "deprecated": true
                         },
                         "publicFlag": {
                           "type": "boolean",
@@ -12058,7 +11802,7 @@
                         },
                         "factorCombo": {
                           "type": "object",
-                          "description": "因子组合",
+                          "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
                           "properties": {
                             "combineMode": {
                               "type": "string",
@@ -12082,7 +11826,8 @@
                                 }
                               }
                             }
-                          }
+                          },
+                          "deprecated": true
                         },
                         "publicFlag": {
                           "type": "boolean",
@@ -16058,10 +15803,6 @@
                         "type": "object",
                         "description": "量化策略运行会话",
                         "properties": {
-                          "strategyType": {
-                            "type": "string",
-                            "description": "策略类型，固定为 quant"
-                          },
                           "strategyId": {
                             "type": "string",
                             "description": "策略编号"
@@ -16249,7 +15990,6 @@
                     },
                     "data": [
                       {
-                        "strategyType": "",
                         "strategyId": "",
                         "running": true,
                         "quoteFeedReady": true,
@@ -16451,10 +16191,6 @@
                       "type": "object",
                       "description": "量化策略运行会话",
                       "properties": {
-                        "strategyType": {
-                          "type": "string",
-                          "description": "策略类型，固定为 quant"
-                        },
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
@@ -16640,7 +16376,6 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyType": "",
                       "strategyId": "",
                       "running": true,
                       "quoteFeedReady": true,
@@ -16907,10 +16642,6 @@
                           "type": "string",
                           "description": "策略编号"
                         },
-                        "strategyType": {
-                          "type": "string",
-                          "description": "策略类型，quant 或 cycle"
-                        },
                         "stopped": {
                           "type": "boolean",
                           "description": "是否已停止"
@@ -16929,7 +16660,6 @@
                     },
                     "data": {
                       "strategyId": "",
-                      "strategyType": "quant",
                       "stopped": true,
                       "running": false
                     }
@@ -17183,10 +16913,6 @@
                       "type": "object",
                       "description": "量化策略运行会话",
                       "properties": {
-                        "strategyType": {
-                          "type": "string",
-                          "description": "策略类型，固定为 quant"
-                        },
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
@@ -17372,7 +17098,6 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyType": "",
                       "strategyId": "",
                       "running": true,
                       "quoteFeedReady": true,
@@ -17587,10 +17312,6 @@
                         "type": "object",
                         "description": "周期策略运行会话",
                         "properties": {
-                          "strategyType": {
-                            "type": "string",
-                            "description": "策略类型，固定为 cycle"
-                          },
                           "strategyId": {
                             "type": "string",
                             "description": "策略编号"
@@ -17782,7 +17503,6 @@
                     },
                     "data": [
                       {
-                        "strategyType": "",
                         "strategyId": "",
                         "running": true,
                         "quoteFeedReady": true,
@@ -17986,10 +17706,6 @@
                       "type": "object",
                       "description": "周期策略运行会话",
                       "properties": {
-                        "strategyType": {
-                          "type": "string",
-                          "description": "策略类型，固定为 cycle"
-                        },
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
@@ -18179,7 +17895,6 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyType": "",
                       "strategyId": "",
                       "running": true,
                       "quoteFeedReady": true,
@@ -18448,10 +18163,6 @@
                           "type": "string",
                           "description": "策略编号"
                         },
-                        "strategyType": {
-                          "type": "string",
-                          "description": "策略类型，quant 或 cycle"
-                        },
                         "stopped": {
                           "type": "boolean",
                           "description": "是否已停止"
@@ -18470,7 +18181,6 @@
                     },
                     "data": {
                       "strategyId": "",
-                      "strategyType": "cycle",
                       "stopped": true,
                       "running": false
                     }
@@ -18724,10 +18434,6 @@
                       "type": "object",
                       "description": "周期策略运行会话",
                       "properties": {
-                        "strategyType": {
-                          "type": "string",
-                          "description": "策略类型，固定为 cycle"
-                        },
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
@@ -18917,7 +18623,6 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyType": "",
                       "strategyId": "",
                       "running": true,
                       "quoteFeedReady": true,
@@ -19198,34 +18903,6 @@
                                 "initialCash": {
                                   "type": "number",
                                   "description": "初始资金"
-                                }
-                              }
-                            },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
                                 }
                               }
                             },
@@ -19555,15 +19232,6 @@
                           "sellSignal": "",
                           "holdingPeriodDays": 0,
                           "initialCash": 0
-                        },
-                        "factorCombo": {
-                          "combineMode": "",
-                          "factors": [
-                            {
-                              "factorId": "",
-                              "op": ""
-                            }
-                          ]
                         },
                         "calcType": "0",
                         "gltFactorGroupItemList": [
@@ -19974,7 +19642,7 @@
                         },
                         "factorCombo": {
                           "type": "object",
-                          "description": "因子组合",
+                          "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
                           "properties": {
                             "combineMode": {
                               "type": "string",
@@ -19998,7 +19666,8 @@
                                 }
                               }
                             }
-                          }
+                          },
+                          "deprecated": true
                         },
                         "publicFlag": {
                           "type": "boolean",
@@ -20538,34 +20207,6 @@
                               "type": "integer",
                               "description": "回看年数"
                             },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式，INTERSECT 或 UNION"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
                             "calcType": {
                               "type": "string",
                               "description": "组间计算方式。0 为交集，1 为并集"
@@ -20827,15 +20468,6 @@
                         "startDate": "",
                         "endDate": "",
                         "lookbackYears": 0,
-                        "factorCombo": {
-                          "combineMode": "",
-                          "factors": [
-                            {
-                              "factorId": "",
-                              "op": ""
-                            }
-                          ]
-                        },
                         "calcType": "0",
                         "gltFactorGroupItemList": [
                           {
@@ -21177,34 +20809,6 @@
                             "lookbackYears": {
                               "type": "integer",
                               "description": "回看年数"
-                            },
-                            "factorCombo": {
-                              "type": "object",
-                              "description": "因子组合",
-                              "properties": {
-                                "combineMode": {
-                                  "type": "string",
-                                  "description": "组合方式，INTERSECT 或 UNION"
-                                },
-                                "factors": {
-                                  "type": "array",
-                                  "description": "因子条件",
-                                  "items": {
-                                    "type": "object",
-                                    "description": "一个因子条件",
-                                    "properties": {
-                                      "factorId": {
-                                        "type": "string",
-                                        "description": "因子编号"
-                                      },
-                                      "op": {
-                                        "type": "string",
-                                        "description": "比较方式"
-                                      }
-                                    }
-                                  }
-                                }
-                              }
                             },
                             "calcType": {
                               "type": "string",
@@ -22796,11 +22400,63 @@
         },
         "requestBody": {
           "required": true,
-          "description": "交易配置",
+          "description": "交易配置 + StockSet 选股字段（calcType/gltFactorGroupItemList/start）或 dailySelections",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PortfolioTradeConfig"
+                "description": "量化回测请求：交易配置与 StockSet 选股字段同级；也可传 dailySelections。不再接受旧版 factorCombo。",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PortfolioTradeConfig"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "calcType": {
+                        "type": "string",
+                        "description": "组间计算方式。0 为交集，1 为并集"
+                      },
+                      "gltFactorGroupItemList": {
+                        "type": "array",
+                        "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "calcType": {
+                              "type": "string",
+                              "description": "组内计算方式。0 为交集，1 为并集"
+                            },
+                            "gltFactorGroupDetailList": {
+                              "type": "array",
+                              "description": "分组内的因子",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "factorId": {
+                                    "description": "因子编号"
+                                  },
+                                  "factorName": {
+                                    "type": "string",
+                                    "description": "因子名称"
+                                  },
+                                  "isExclude": {
+                                    "type": "string",
+                                    "description": "1 表示排除该因子命中的股票，其余为纳入"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "start": {
+                        "type": "integer",
+                        "description": "成分股详情起始下标，缺省从 0 开始",
+                        "format": "int32"
+                      }
+                    }
+                  }
+                ]
               },
               "example": {
                 "lookbackYears": 1,
@@ -23345,7 +23001,7 @@
             }
           },
           "400": {
-            "description": "缺少周期回测参数，或未提供 factorCombo / dailySelections，或持股周期不在 1~99 天",
+            "description": "缺少周期回测参数，或未提供 calcType/gltFactorGroupItemList 或 dailySelections，或持股周期不在 1~99 天",
             "content": {
               "application/json": {
                 "schema": {
@@ -23639,7 +23295,9 @@
               "$ref": "#/components/schemas/FactorCondition"
             }
           }
-        }
+        },
+        "deprecated": true,
+        "description": "旧版因子组合。外部请求已改为 StockSet（calcType/gltFactorGroupItemList/start）；仅历史数据与 factor-service 迁移可能出现。"
       },
       "DailySelection": {
         "type": "object",
@@ -23772,54 +23430,12 @@
             "type": "number",
             "description": "回落卖出：买入后即以持仓最高收益为基准回落该比例则卖出，无止盈门槛。0 关闭",
             "format": "double"
-          },
-          "calcType": {
-            "type": "string",
-            "description": "组间计算方式。0 为交集，1 为并集"
-          },
-          "gltFactorGroupItemList": {
-            "type": "array",
-            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
-            "items": {
-              "type": "object",
-              "properties": {
-                "calcType": {
-                  "type": "string",
-                  "description": "组内计算方式。0 为交集，1 为并集"
-                },
-                "gltFactorGroupDetailList": {
-                  "type": "array",
-                  "description": "分组内的因子",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "factorId": {
-                        "description": "因子编号"
-                      },
-                      "factorName": {
-                        "type": "string",
-                        "description": "因子名称"
-                      },
-                      "isExclude": {
-                        "type": "string",
-                        "description": "1 表示排除该因子命中的股票，其余为纳入"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "start": {
-            "type": "integer",
-            "description": "成分股详情起始下标，缺省从 0 开始",
-            "format": "int32"
           }
         }
       },
       "CycleTradeConfig": {
         "type": "object",
-        "description": "周期策略回测配置。须提供 calcType、gltFactorGroupItemList、start，或 dailySelections",
+        "description": "周期策略回测请求。选股用 StockSet 字段（calcType/gltFactorGroupItemList/start）或 dailySelections，不再接受旧版选股结构。",
         "properties": {
           "startDate": {
             "type": "string",
@@ -23841,14 +23457,6 @@
               "type": "integer",
               "format": "int32"
             }
-          },
-          "factorCombo": {
-            "description": "因子组合",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorCombo"
-              }
-            ]
           },
           "dailySelections": {
             "type": "array",
@@ -23962,14 +23570,6 @@
               }
             ]
           },
-          "factorCombo": {
-            "description": "因子组合",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorCombo"
-              }
-            ]
-          },
           "calcType": {
             "type": "string",
             "description": "组间计算方式。0 为交集，1 为并集"
@@ -24012,7 +23612,8 @@
             "description": "成分股详情起始下标，缺省从 0 开始",
             "format": "int32"
           }
-        }
+        },
+        "description": "保存量化回测：名称、交易配置，以及 StockSet 选股字段（不再接受 factorCombo）"
       },
       "QuantStrategyRequest": {
         "type": "object",
@@ -24041,13 +23642,57 @@
               }
             ]
           },
-          "factorCombo": {
-            "description": "因子组合。刷新时按日拉取成分",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorCombo"
+          "calcType": {
+            "type": "string",
+            "description": "组间计算方式。0 为交集，1 为并集"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+            "items": {
+              "type": "object",
+              "properties": {
+                "calcType": {
+                  "type": "string",
+                  "description": "组内计算方式。0 为交集，1 为并集"
+                },
+                "gltFactorGroupDetailList": {
+                  "type": "array",
+                  "description": "分组内的因子",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "factorId": {
+                        "description": "因子编号"
+                      },
+                      "factorName": {
+                        "type": "string",
+                        "description": "因子名称"
+                      },
+                      "isExclude": {
+                        "type": "string",
+                        "description": "1 表示排除该因子命中的股票，其余为纳入"
+                      }
+                    }
+                  }
+                }
               }
-            ]
+            }
+          },
+          "start": {
+            "type": "integer",
+            "description": "成分股详情起始下标，缺省从 0 开始",
+            "format": "int32"
+          }
+        },
+        "description": "保存量化策略：名称、描述、公开/分享标记、交易配置，以及 StockSet 选股字段（不再接受 factorCombo）"
+      },
+      "FactorComboSaveBody": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "组合名称"
           },
           "calcType": {
             "type": "string",
@@ -24093,23 +23738,6 @@
           }
         }
       },
-      "FactorComboSaveBody": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "组合名称"
-          },
-          "config": {
-            "description": "因子组合配置",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorCombo"
-              }
-            ]
-          }
-        }
-      },
       "ConstituentsBody": {
         "type": "object",
         "properties": {
@@ -24121,13 +23749,47 @@
             "type": "string",
             "description": "结束日。缺省为今天，不能早于 from"
           },
-          "config": {
-            "description": "因子组合",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/FactorCombo"
+          "calcType": {
+            "type": "string",
+            "description": "组间计算方式。0 为交集，1 为并集"
+          },
+          "gltFactorGroupItemList": {
+            "type": "array",
+            "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
+            "items": {
+              "type": "object",
+              "properties": {
+                "calcType": {
+                  "type": "string",
+                  "description": "组内计算方式。0 为交集，1 为并集"
+                },
+                "gltFactorGroupDetailList": {
+                  "type": "array",
+                  "description": "分组内的因子",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "factorId": {
+                        "description": "因子编号"
+                      },
+                      "factorName": {
+                        "type": "string",
+                        "description": "因子名称"
+                      },
+                      "isExclude": {
+                        "type": "string",
+                        "description": "1 表示排除该因子命中的股票，其余为纳入"
+                      }
+                    }
+                  }
+                }
               }
-            ]
+            }
+          },
+          "start": {
+            "type": "integer",
+            "description": "成分股详情起始下标，缺省从 0 开始",
+            "format": "int32"
           }
         }
       },
