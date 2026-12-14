@@ -4686,12 +4686,12 @@
         "tags": [
           "External Product"
         ],
-        "summary": "更新周期策略参数",
-        "description": "更新周期策略参数",
+        "summary": "更新周期策略参数（仅返回操作结果）",
+        "description": "更新周期策略的名称、描述或参数；data 仅含 strategyId、success、updatedAt。",
         "operationId": "updateCycleStrategy",
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "成功；data 为策略写操作确认",
             "content": {
               "application/json": {
                 "schema": {
@@ -4715,384 +4715,26 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "周期策略详情",
+                      "description": "策略写操作确认（不返回回测详情）",
                       "properties": {
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
                         },
-                        "name": {
-                          "type": "string",
-                          "description": "策略名称"
-                        },
-                        "signalCount": {
-                          "type": "integer",
-                          "description": "今日信号数"
-                        },
-                        "dayChangePct": {
-                          "type": "number",
-                          "description": "日涨幅"
-                        },
-                        "bestAvgReturn": {
-                          "type": "number",
-                          "description": "最优平均涨幅"
-                        },
-                        "bestAvgPeriod": {
-                          "type": "integer",
-                          "description": "最优平均涨幅对应的持股天数"
-                        },
-                        "bestWinRate": {
-                          "type": "number",
-                          "description": "最大上涨概率"
-                        },
-                        "bestWinPeriod": {
-                          "type": "integer",
-                          "description": "最大上涨概率对应的持股天数"
-                        },
-                        "cumReturn": {
-                          "type": "number",
-                          "description": "累计收益"
-                        },
-                        "createdAt": {
-                          "type": "integer",
-                          "description": "创建时间，毫秒"
-                        },
-                        "description": {
-                          "type": "string",
-                          "description": "策略描述"
-                        },
-                        "publicFlag": {
+                        "success": {
                           "type": "boolean",
-                          "description": "是否公开"
+                          "description": "是否成功"
                         },
-                        "shareFlag": {
-                          "type": "boolean",
-                          "description": "是否分享到策略广场"
-                        },
-                        "request": {
-                          "type": "object",
-                          "description": "保存时的回测参数",
-                          "properties": {
-                            "holdingPeriods": {
-                              "type": "array",
-                              "description": "持股周期",
-                              "items": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              }
-                            },
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "lookbackYears": {
-                              "type": "integer",
-                              "description": "回看年数"
-                            },
-                            "calcType": {
-                              "type": "string",
-                              "description": "组间计算方式。0 为交集，1 为并集"
-                            },
-                            "gltFactorGroupItemList": {
-                              "type": "array",
-                              "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "calcType": {
-                                    "type": "string",
-                                    "description": "组内计算方式。0 为交集，1 为并集"
-                                  },
-                                  "gltFactorGroupDetailList": {
-                                    "type": "array",
-                                    "description": "分组内的因子",
-                                    "items": {
-                                      "type": "object",
-                                      "properties": {
-                                        "factorId": {
-                                          "description": "因子编号"
-                                        },
-                                        "factorName": {
-                                          "type": "string",
-                                          "description": "因子名称"
-                                        },
-                                        "isExclude": {
-                                          "type": "string",
-                                          "description": "1 表示排除该因子命中的股票，其余为纳入"
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "start": {
-                              "type": "integer",
-                              "description": "成分股详情起始下标，缺省从 0 开始",
-                              "format": "int32"
-                            }
-                          }
-                        },
-                        "result": {
-                          "type": "object",
-                          "description": "周期回测结果",
-                          "properties": {
-                            "jobId": {
-                              "type": "string",
-                              "description": "本次计算编号"
-                            },
-                            "startDate": {
-                              "type": "string",
-                              "description": "回测开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "回测结束日期"
-                            },
-                            "holdingPeriods": {
-                              "type": "array",
-                              "description": "参与计算的持股周期",
-                              "items": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              }
-                            },
-                            "signalCount": {
-                              "type": "integer",
-                              "description": "历史信号次数"
-                            },
-                            "bestAvgReturn": {
-                              "type": "object",
-                              "description": "最优周期摘要",
-                              "properties": {
-                                "holdingPeriodDays": {
-                                  "type": "integer",
-                                  "description": "持股天数"
-                                },
-                                "avgReturnPct": {
-                                  "type": "number",
-                                  "description": "平均涨幅，百分数"
-                                },
-                                "winRatePct": {
-                                  "type": "number",
-                                  "description": "上涨概率，百分数"
-                                },
-                                "label": {
-                                  "type": "string",
-                                  "description": "展示文案"
-                                }
-                              }
-                            },
-                            "bestWinRate": {
-                              "type": "object",
-                              "description": "最优周期摘要",
-                              "properties": {
-                                "holdingPeriodDays": {
-                                  "type": "integer",
-                                  "description": "持股天数"
-                                },
-                                "avgReturnPct": {
-                                  "type": "number",
-                                  "description": "平均涨幅，百分数"
-                                },
-                                "winRatePct": {
-                                  "type": "number",
-                                  "description": "上涨概率，百分数"
-                                },
-                                "label": {
-                                  "type": "string",
-                                  "description": "展示文案"
-                                }
-                              }
-                            },
-                            "periodStats": {
-                              "type": "array",
-                              "description": "各持股周期统计",
-                              "items": {
-                                "type": "object",
-                                "description": "一个持股周期的统计",
-                                "properties": {
-                                  "holdingPeriodDays": {
-                                    "type": "integer",
-                                    "description": "持股天数"
-                                  },
-                                  "avgReturnPct": {
-                                    "type": "number",
-                                    "description": "平均区间涨幅，百分数"
-                                  },
-                                  "maxReturnPct": {
-                                    "type": "number",
-                                    "description": "最大涨跌幅，百分数"
-                                  },
-                                  "minReturnPct": {
-                                    "type": "number",
-                                    "description": "最小涨跌幅，百分数"
-                                  },
-                                  "avgWinReturnPct": {
-                                    "type": "number",
-                                    "description": "上涨交易的平均涨跌幅"
-                                  },
-                                  "avgLossReturnPct": {
-                                    "type": "number",
-                                    "description": "下跌交易的平均涨跌幅"
-                                  },
-                                  "payoffRatio": {
-                                    "type": "number",
-                                    "description": "盈亏比"
-                                  },
-                                  "winRatePct": {
-                                    "type": "number",
-                                    "description": "上涨概率，百分数"
-                                  },
-                                  "closedCount": {
-                                    "type": "integer",
-                                    "description": "已平仓笔数"
-                                  },
-                                  "openCount": {
-                                    "type": "integer",
-                                    "description": "未平仓笔数"
-                                  },
-                                  "bestAvgReturn": {
-                                    "type": "boolean",
-                                    "description": "是否为最优平均涨幅周期"
-                                  },
-                                  "bestWinRate": {
-                                    "type": "boolean",
-                                    "description": "是否为最大上涨概率周期"
-                                  }
-                                }
-                              }
-                            },
-                            "trades": {
-                              "type": "array",
-                              "description": "历史交易明细",
-                              "items": {
-                                "type": "object",
-                                "description": "周期回测的一笔交易",
-                                "properties": {
-                                  "holdingPeriodDays": {
-                                    "type": "integer",
-                                    "description": "持股天数"
-                                  },
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "buyDate": {
-                                    "type": "string",
-                                    "description": "买入日期"
-                                  },
-                                  "buyTime": {
-                                    "type": "string",
-                                    "description": "买入时刻"
-                                  },
-                                  "sellDate": {
-                                    "type": "string",
-                                    "description": "卖出日期，未平仓为空"
-                                  },
-                                  "sellTime": {
-                                    "type": "string",
-                                    "description": "卖出时刻，未平仓为空"
-                                  },
-                                  "buyPrice": {
-                                    "type": "number",
-                                    "description": "买入价"
-                                  },
-                                  "sellPrice": {
-                                    "type": "number",
-                                    "description": "卖出价，未平仓为空"
-                                  },
-                                  "costPrice": {
-                                    "type": "number",
-                                    "description": "成本价"
-                                  },
-                                  "returnPct": {
-                                    "type": "number",
-                                    "description": "单次收益率，未平仓为空"
-                                  },
-                                  "closed": {
-                                    "type": "boolean",
-                                    "description": "是否已平仓"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "todaySignals": {
-                          "type": "object",
-                          "description": "今日信号",
-                          "properties": {
-                            "date": {
-                              "type": "string",
-                              "description": "信号日期"
-                            },
-                            "count": {
-                              "type": "integer",
-                              "description": "信号数量"
-                            },
-                            "items": {
-                              "type": "array",
-                              "description": "信号股票",
-                              "items": {
-                                "type": "object",
-                                "description": "一只信号股票",
-                                "properties": {
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "changePct": {
-                                    "type": "number",
-                                    "description": "涨跌幅"
-                                  },
-                                  "tradeDate": {
-                                    "type": "string",
-                                    "description": "信号日期"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "curve": {
-                          "type": "array",
-                          "description": "收益分析曲线",
-                          "items": {
-                            "type": "object",
-                            "description": "曲线上的一天",
-                            "properties": {
-                              "date": {
-                                "type": "string",
-                                "description": "日期"
-                              },
-                              "returnPct": {
-                                "type": "number",
-                                "description": "累计收益率，百分数"
-                              }
-                            }
-                          }
-                        },
-                        "benchmark": {
-                          "type": "string",
-                          "description": "对比指数代码"
-                        },
-                        "riskHint": {
-                          "type": "string",
-                          "description": "风险提示"
+                        "updatedAt": {
+                          "type": "integer",
+                          "description": "操作时间，毫秒",
+                          "format": "int64"
                         }
+                      },
+                      "example": {
+                        "strategyId": "cs_demo",
+                        "success": true,
+                        "updatedAt": 1734160000000
                       }
                     }
                   },
@@ -5102,18 +4744,9 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyId": "",
-                      "name": "",
-                      "signalCount": 0,
-                      "dayChangePct": 0,
-                      "bestAvgReturn": 0,
-                      "bestAvgPeriod": 0,
-                      "bestWinRate": 0,
-                      "bestWinPeriod": 0,
-                      "cumReturn": 0,
-                      "createdAt": 0,
-                      "description": "",
-                      "publicFlag": true
+                      "strategyId": "cs_demo",
+                      "success": true,
+                      "updatedAt": 1734160000000
                     }
                   }
                 }
@@ -5374,12 +5007,12 @@
         "tags": [
           "External Product"
         ],
-        "summary": "公开或撤销公开周期策略",
-        "description": "公开或撤销公开周期策略",
+        "summary": "公开或撤销公开周期策略（仅返回操作结果）",
+        "description": "设置周期策略是否公开；data 仅含 strategyId、success、updatedAt。",
         "operationId": "cyclePublic",
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "成功；data 为策略写操作确认",
             "content": {
               "application/json": {
                 "schema": {
@@ -5403,384 +5036,26 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "周期策略详情",
+                      "description": "策略写操作确认（不返回回测详情）",
                       "properties": {
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
                         },
-                        "name": {
-                          "type": "string",
-                          "description": "策略名称"
-                        },
-                        "signalCount": {
-                          "type": "integer",
-                          "description": "今日信号数"
-                        },
-                        "dayChangePct": {
-                          "type": "number",
-                          "description": "日涨幅"
-                        },
-                        "bestAvgReturn": {
-                          "type": "number",
-                          "description": "最优平均涨幅"
-                        },
-                        "bestAvgPeriod": {
-                          "type": "integer",
-                          "description": "最优平均涨幅对应的持股天数"
-                        },
-                        "bestWinRate": {
-                          "type": "number",
-                          "description": "最大上涨概率"
-                        },
-                        "bestWinPeriod": {
-                          "type": "integer",
-                          "description": "最大上涨概率对应的持股天数"
-                        },
-                        "cumReturn": {
-                          "type": "number",
-                          "description": "累计收益"
-                        },
-                        "createdAt": {
-                          "type": "integer",
-                          "description": "创建时间，毫秒"
-                        },
-                        "description": {
-                          "type": "string",
-                          "description": "策略描述"
-                        },
-                        "publicFlag": {
+                        "success": {
                           "type": "boolean",
-                          "description": "是否公开"
+                          "description": "是否成功"
                         },
-                        "shareFlag": {
-                          "type": "boolean",
-                          "description": "是否分享到策略广场"
-                        },
-                        "request": {
-                          "type": "object",
-                          "description": "保存时的回测参数",
-                          "properties": {
-                            "holdingPeriods": {
-                              "type": "array",
-                              "description": "持股周期",
-                              "items": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              }
-                            },
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "lookbackYears": {
-                              "type": "integer",
-                              "description": "回看年数"
-                            },
-                            "calcType": {
-                              "type": "string",
-                              "description": "组间计算方式。0 为交集，1 为并集"
-                            },
-                            "gltFactorGroupItemList": {
-                              "type": "array",
-                              "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "calcType": {
-                                    "type": "string",
-                                    "description": "组内计算方式。0 为交集，1 为并集"
-                                  },
-                                  "gltFactorGroupDetailList": {
-                                    "type": "array",
-                                    "description": "分组内的因子",
-                                    "items": {
-                                      "type": "object",
-                                      "properties": {
-                                        "factorId": {
-                                          "description": "因子编号"
-                                        },
-                                        "factorName": {
-                                          "type": "string",
-                                          "description": "因子名称"
-                                        },
-                                        "isExclude": {
-                                          "type": "string",
-                                          "description": "1 表示排除该因子命中的股票，其余为纳入"
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "start": {
-                              "type": "integer",
-                              "description": "成分股详情起始下标，缺省从 0 开始",
-                              "format": "int32"
-                            }
-                          }
-                        },
-                        "result": {
-                          "type": "object",
-                          "description": "周期回测结果",
-                          "properties": {
-                            "jobId": {
-                              "type": "string",
-                              "description": "本次计算编号"
-                            },
-                            "startDate": {
-                              "type": "string",
-                              "description": "回测开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "回测结束日期"
-                            },
-                            "holdingPeriods": {
-                              "type": "array",
-                              "description": "参与计算的持股周期",
-                              "items": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              }
-                            },
-                            "signalCount": {
-                              "type": "integer",
-                              "description": "历史信号次数"
-                            },
-                            "bestAvgReturn": {
-                              "type": "object",
-                              "description": "最优周期摘要",
-                              "properties": {
-                                "holdingPeriodDays": {
-                                  "type": "integer",
-                                  "description": "持股天数"
-                                },
-                                "avgReturnPct": {
-                                  "type": "number",
-                                  "description": "平均涨幅，百分数"
-                                },
-                                "winRatePct": {
-                                  "type": "number",
-                                  "description": "上涨概率，百分数"
-                                },
-                                "label": {
-                                  "type": "string",
-                                  "description": "展示文案"
-                                }
-                              }
-                            },
-                            "bestWinRate": {
-                              "type": "object",
-                              "description": "最优周期摘要",
-                              "properties": {
-                                "holdingPeriodDays": {
-                                  "type": "integer",
-                                  "description": "持股天数"
-                                },
-                                "avgReturnPct": {
-                                  "type": "number",
-                                  "description": "平均涨幅，百分数"
-                                },
-                                "winRatePct": {
-                                  "type": "number",
-                                  "description": "上涨概率，百分数"
-                                },
-                                "label": {
-                                  "type": "string",
-                                  "description": "展示文案"
-                                }
-                              }
-                            },
-                            "periodStats": {
-                              "type": "array",
-                              "description": "各持股周期统计",
-                              "items": {
-                                "type": "object",
-                                "description": "一个持股周期的统计",
-                                "properties": {
-                                  "holdingPeriodDays": {
-                                    "type": "integer",
-                                    "description": "持股天数"
-                                  },
-                                  "avgReturnPct": {
-                                    "type": "number",
-                                    "description": "平均区间涨幅，百分数"
-                                  },
-                                  "maxReturnPct": {
-                                    "type": "number",
-                                    "description": "最大涨跌幅，百分数"
-                                  },
-                                  "minReturnPct": {
-                                    "type": "number",
-                                    "description": "最小涨跌幅，百分数"
-                                  },
-                                  "avgWinReturnPct": {
-                                    "type": "number",
-                                    "description": "上涨交易的平均涨跌幅"
-                                  },
-                                  "avgLossReturnPct": {
-                                    "type": "number",
-                                    "description": "下跌交易的平均涨跌幅"
-                                  },
-                                  "payoffRatio": {
-                                    "type": "number",
-                                    "description": "盈亏比"
-                                  },
-                                  "winRatePct": {
-                                    "type": "number",
-                                    "description": "上涨概率，百分数"
-                                  },
-                                  "closedCount": {
-                                    "type": "integer",
-                                    "description": "已平仓笔数"
-                                  },
-                                  "openCount": {
-                                    "type": "integer",
-                                    "description": "未平仓笔数"
-                                  },
-                                  "bestAvgReturn": {
-                                    "type": "boolean",
-                                    "description": "是否为最优平均涨幅周期"
-                                  },
-                                  "bestWinRate": {
-                                    "type": "boolean",
-                                    "description": "是否为最大上涨概率周期"
-                                  }
-                                }
-                              }
-                            },
-                            "trades": {
-                              "type": "array",
-                              "description": "历史交易明细",
-                              "items": {
-                                "type": "object",
-                                "description": "周期回测的一笔交易",
-                                "properties": {
-                                  "holdingPeriodDays": {
-                                    "type": "integer",
-                                    "description": "持股天数"
-                                  },
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "buyDate": {
-                                    "type": "string",
-                                    "description": "买入日期"
-                                  },
-                                  "buyTime": {
-                                    "type": "string",
-                                    "description": "买入时刻"
-                                  },
-                                  "sellDate": {
-                                    "type": "string",
-                                    "description": "卖出日期，未平仓为空"
-                                  },
-                                  "sellTime": {
-                                    "type": "string",
-                                    "description": "卖出时刻，未平仓为空"
-                                  },
-                                  "buyPrice": {
-                                    "type": "number",
-                                    "description": "买入价"
-                                  },
-                                  "sellPrice": {
-                                    "type": "number",
-                                    "description": "卖出价，未平仓为空"
-                                  },
-                                  "costPrice": {
-                                    "type": "number",
-                                    "description": "成本价"
-                                  },
-                                  "returnPct": {
-                                    "type": "number",
-                                    "description": "单次收益率，未平仓为空"
-                                  },
-                                  "closed": {
-                                    "type": "boolean",
-                                    "description": "是否已平仓"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "todaySignals": {
-                          "type": "object",
-                          "description": "今日信号",
-                          "properties": {
-                            "date": {
-                              "type": "string",
-                              "description": "信号日期"
-                            },
-                            "count": {
-                              "type": "integer",
-                              "description": "信号数量"
-                            },
-                            "items": {
-                              "type": "array",
-                              "description": "信号股票",
-                              "items": {
-                                "type": "object",
-                                "description": "一只信号股票",
-                                "properties": {
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "changePct": {
-                                    "type": "number",
-                                    "description": "涨跌幅"
-                                  },
-                                  "tradeDate": {
-                                    "type": "string",
-                                    "description": "信号日期"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "curve": {
-                          "type": "array",
-                          "description": "收益分析曲线",
-                          "items": {
-                            "type": "object",
-                            "description": "曲线上的一天",
-                            "properties": {
-                              "date": {
-                                "type": "string",
-                                "description": "日期"
-                              },
-                              "returnPct": {
-                                "type": "number",
-                                "description": "累计收益率，百分数"
-                              }
-                            }
-                          }
-                        },
-                        "benchmark": {
-                          "type": "string",
-                          "description": "对比指数代码"
-                        },
-                        "riskHint": {
-                          "type": "string",
-                          "description": "风险提示"
+                        "updatedAt": {
+                          "type": "integer",
+                          "description": "操作时间，毫秒",
+                          "format": "int64"
                         }
+                      },
+                      "example": {
+                        "strategyId": "cs_demo",
+                        "success": true,
+                        "updatedAt": 1734160000000
                       }
                     }
                   },
@@ -5790,18 +5065,9 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyId": "",
-                      "name": "",
-                      "signalCount": 0,
-                      "dayChangePct": 0,
-                      "bestAvgReturn": 0,
-                      "bestAvgPeriod": 0,
-                      "bestWinRate": 0,
-                      "bestWinPeriod": 0,
-                      "cumReturn": 0,
-                      "createdAt": 0,
-                      "description": "",
-                      "publicFlag": true
+                      "strategyId": "cs_demo",
+                      "success": true,
+                      "updatedAt": 1734160000000
                     }
                   }
                 }
@@ -6031,12 +5297,12 @@
         "tags": [
           "External Product"
         ],
-        "summary": "分享或撤销分享周期策略",
-        "description": "分享或撤销分享周期策略",
+        "summary": "分享或撤销分享周期策略（仅返回操作结果）",
+        "description": "设置周期策略是否分享到策略广场；data 仅含 strategyId、success、updatedAt。",
         "operationId": "cycleShare",
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "成功；data 为策略写操作确认",
             "content": {
               "application/json": {
                 "schema": {
@@ -6060,384 +5326,26 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "周期策略详情",
+                      "description": "策略写操作确认（不返回回测详情）",
                       "properties": {
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
                         },
-                        "name": {
-                          "type": "string",
-                          "description": "策略名称"
-                        },
-                        "signalCount": {
-                          "type": "integer",
-                          "description": "今日信号数"
-                        },
-                        "dayChangePct": {
-                          "type": "number",
-                          "description": "日涨幅"
-                        },
-                        "bestAvgReturn": {
-                          "type": "number",
-                          "description": "最优平均涨幅"
-                        },
-                        "bestAvgPeriod": {
-                          "type": "integer",
-                          "description": "最优平均涨幅对应的持股天数"
-                        },
-                        "bestWinRate": {
-                          "type": "number",
-                          "description": "最大上涨概率"
-                        },
-                        "bestWinPeriod": {
-                          "type": "integer",
-                          "description": "最大上涨概率对应的持股天数"
-                        },
-                        "cumReturn": {
-                          "type": "number",
-                          "description": "累计收益"
-                        },
-                        "createdAt": {
-                          "type": "integer",
-                          "description": "创建时间，毫秒"
-                        },
-                        "description": {
-                          "type": "string",
-                          "description": "策略描述"
-                        },
-                        "publicFlag": {
+                        "success": {
                           "type": "boolean",
-                          "description": "是否公开"
+                          "description": "是否成功"
                         },
-                        "shareFlag": {
-                          "type": "boolean",
-                          "description": "是否分享到策略广场"
-                        },
-                        "request": {
-                          "type": "object",
-                          "description": "保存时的回测参数",
-                          "properties": {
-                            "holdingPeriods": {
-                              "type": "array",
-                              "description": "持股周期",
-                              "items": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              }
-                            },
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "lookbackYears": {
-                              "type": "integer",
-                              "description": "回看年数"
-                            },
-                            "calcType": {
-                              "type": "string",
-                              "description": "组间计算方式。0 为交集，1 为并集"
-                            },
-                            "gltFactorGroupItemList": {
-                              "type": "array",
-                              "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "calcType": {
-                                    "type": "string",
-                                    "description": "组内计算方式。0 为交集，1 为并集"
-                                  },
-                                  "gltFactorGroupDetailList": {
-                                    "type": "array",
-                                    "description": "分组内的因子",
-                                    "items": {
-                                      "type": "object",
-                                      "properties": {
-                                        "factorId": {
-                                          "description": "因子编号"
-                                        },
-                                        "factorName": {
-                                          "type": "string",
-                                          "description": "因子名称"
-                                        },
-                                        "isExclude": {
-                                          "type": "string",
-                                          "description": "1 表示排除该因子命中的股票，其余为纳入"
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "start": {
-                              "type": "integer",
-                              "description": "成分股详情起始下标，缺省从 0 开始",
-                              "format": "int32"
-                            }
-                          }
-                        },
-                        "result": {
-                          "type": "object",
-                          "description": "周期回测结果",
-                          "properties": {
-                            "jobId": {
-                              "type": "string",
-                              "description": "本次计算编号"
-                            },
-                            "startDate": {
-                              "type": "string",
-                              "description": "回测开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "回测结束日期"
-                            },
-                            "holdingPeriods": {
-                              "type": "array",
-                              "description": "参与计算的持股周期",
-                              "items": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              }
-                            },
-                            "signalCount": {
-                              "type": "integer",
-                              "description": "历史信号次数"
-                            },
-                            "bestAvgReturn": {
-                              "type": "object",
-                              "description": "最优周期摘要",
-                              "properties": {
-                                "holdingPeriodDays": {
-                                  "type": "integer",
-                                  "description": "持股天数"
-                                },
-                                "avgReturnPct": {
-                                  "type": "number",
-                                  "description": "平均涨幅，百分数"
-                                },
-                                "winRatePct": {
-                                  "type": "number",
-                                  "description": "上涨概率，百分数"
-                                },
-                                "label": {
-                                  "type": "string",
-                                  "description": "展示文案"
-                                }
-                              }
-                            },
-                            "bestWinRate": {
-                              "type": "object",
-                              "description": "最优周期摘要",
-                              "properties": {
-                                "holdingPeriodDays": {
-                                  "type": "integer",
-                                  "description": "持股天数"
-                                },
-                                "avgReturnPct": {
-                                  "type": "number",
-                                  "description": "平均涨幅，百分数"
-                                },
-                                "winRatePct": {
-                                  "type": "number",
-                                  "description": "上涨概率，百分数"
-                                },
-                                "label": {
-                                  "type": "string",
-                                  "description": "展示文案"
-                                }
-                              }
-                            },
-                            "periodStats": {
-                              "type": "array",
-                              "description": "各持股周期统计",
-                              "items": {
-                                "type": "object",
-                                "description": "一个持股周期的统计",
-                                "properties": {
-                                  "holdingPeriodDays": {
-                                    "type": "integer",
-                                    "description": "持股天数"
-                                  },
-                                  "avgReturnPct": {
-                                    "type": "number",
-                                    "description": "平均区间涨幅，百分数"
-                                  },
-                                  "maxReturnPct": {
-                                    "type": "number",
-                                    "description": "最大涨跌幅，百分数"
-                                  },
-                                  "minReturnPct": {
-                                    "type": "number",
-                                    "description": "最小涨跌幅，百分数"
-                                  },
-                                  "avgWinReturnPct": {
-                                    "type": "number",
-                                    "description": "上涨交易的平均涨跌幅"
-                                  },
-                                  "avgLossReturnPct": {
-                                    "type": "number",
-                                    "description": "下跌交易的平均涨跌幅"
-                                  },
-                                  "payoffRatio": {
-                                    "type": "number",
-                                    "description": "盈亏比"
-                                  },
-                                  "winRatePct": {
-                                    "type": "number",
-                                    "description": "上涨概率，百分数"
-                                  },
-                                  "closedCount": {
-                                    "type": "integer",
-                                    "description": "已平仓笔数"
-                                  },
-                                  "openCount": {
-                                    "type": "integer",
-                                    "description": "未平仓笔数"
-                                  },
-                                  "bestAvgReturn": {
-                                    "type": "boolean",
-                                    "description": "是否为最优平均涨幅周期"
-                                  },
-                                  "bestWinRate": {
-                                    "type": "boolean",
-                                    "description": "是否为最大上涨概率周期"
-                                  }
-                                }
-                              }
-                            },
-                            "trades": {
-                              "type": "array",
-                              "description": "历史交易明细",
-                              "items": {
-                                "type": "object",
-                                "description": "周期回测的一笔交易",
-                                "properties": {
-                                  "holdingPeriodDays": {
-                                    "type": "integer",
-                                    "description": "持股天数"
-                                  },
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "buyDate": {
-                                    "type": "string",
-                                    "description": "买入日期"
-                                  },
-                                  "buyTime": {
-                                    "type": "string",
-                                    "description": "买入时刻"
-                                  },
-                                  "sellDate": {
-                                    "type": "string",
-                                    "description": "卖出日期，未平仓为空"
-                                  },
-                                  "sellTime": {
-                                    "type": "string",
-                                    "description": "卖出时刻，未平仓为空"
-                                  },
-                                  "buyPrice": {
-                                    "type": "number",
-                                    "description": "买入价"
-                                  },
-                                  "sellPrice": {
-                                    "type": "number",
-                                    "description": "卖出价，未平仓为空"
-                                  },
-                                  "costPrice": {
-                                    "type": "number",
-                                    "description": "成本价"
-                                  },
-                                  "returnPct": {
-                                    "type": "number",
-                                    "description": "单次收益率，未平仓为空"
-                                  },
-                                  "closed": {
-                                    "type": "boolean",
-                                    "description": "是否已平仓"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "todaySignals": {
-                          "type": "object",
-                          "description": "今日信号",
-                          "properties": {
-                            "date": {
-                              "type": "string",
-                              "description": "信号日期"
-                            },
-                            "count": {
-                              "type": "integer",
-                              "description": "信号数量"
-                            },
-                            "items": {
-                              "type": "array",
-                              "description": "信号股票",
-                              "items": {
-                                "type": "object",
-                                "description": "一只信号股票",
-                                "properties": {
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "changePct": {
-                                    "type": "number",
-                                    "description": "涨跌幅"
-                                  },
-                                  "tradeDate": {
-                                    "type": "string",
-                                    "description": "信号日期"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "curve": {
-                          "type": "array",
-                          "description": "收益分析曲线",
-                          "items": {
-                            "type": "object",
-                            "description": "曲线上的一天",
-                            "properties": {
-                              "date": {
-                                "type": "string",
-                                "description": "日期"
-                              },
-                              "returnPct": {
-                                "type": "number",
-                                "description": "累计收益率，百分数"
-                              }
-                            }
-                          }
-                        },
-                        "benchmark": {
-                          "type": "string",
-                          "description": "对比指数代码"
-                        },
-                        "riskHint": {
-                          "type": "string",
-                          "description": "风险提示"
+                        "updatedAt": {
+                          "type": "integer",
+                          "description": "操作时间，毫秒",
+                          "format": "int64"
                         }
+                      },
+                      "example": {
+                        "strategyId": "cs_demo",
+                        "success": true,
+                        "updatedAt": 1734160000000
                       }
                     }
                   },
@@ -6447,18 +5355,9 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyId": "",
-                      "name": "",
-                      "signalCount": 0,
-                      "dayChangePct": 0,
-                      "bestAvgReturn": 0,
-                      "bestAvgPeriod": 0,
-                      "bestWinRate": 0,
-                      "bestWinPeriod": 0,
-                      "cumReturn": 0,
-                      "createdAt": 0,
-                      "description": "",
-                      "publicFlag": true
+                      "strategyId": "cs_demo",
+                      "success": true,
+                      "updatedAt": 1734160000000
                     }
                   }
                 }
@@ -9752,12 +8651,12 @@
         "tags": [
           "External Product"
         ],
-        "summary": "更新量化策略",
-        "description": "更新量化策略",
+        "summary": "更新量化策略（仅返回操作结果）",
+        "description": "更新量化策略的名称、描述、参数或标记；data 仅含 strategyId、success、updatedAt。",
         "operationId": "updateQuantStrategy",
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "成功；data 为策略写操作确认",
             "content": {
               "application/json": {
                 "schema": {
@@ -9781,345 +8680,26 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "量化策略详情",
+                      "description": "策略写操作确认（不返回回测详情）",
                       "properties": {
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
                         },
-                        "name": {
-                          "type": "string",
-                          "description": "策略名称"
-                        },
-                        "description": {
-                          "type": "string",
-                          "description": "策略描述"
-                        },
-                        "createdAt": {
-                          "type": "integer",
-                          "description": "创建时间，毫秒"
-                        },
-                        "lastRunAt": {
-                          "type": "integer",
-                          "description": "最近刷新时间，毫秒"
-                        },
-                        "lastStatus": {
-                          "type": "string",
-                          "description": "最近刷新状态"
-                        },
-                        "lastError": {
-                          "type": "string",
-                          "description": "最近刷新失败原因"
-                        },
-                        "asOfDate": {
-                          "type": "string",
-                          "description": "收益截止日期"
-                        },
-                        "totalReturn": {
-                          "type": "number",
-                          "description": "累计收益"
-                        },
-                        "sinceCreateReturn": {
-                          "type": "number",
-                          "description": "创建后收益"
-                        },
-                        "annualizedReturn": {
-                          "type": "number",
-                          "description": "年化收益"
-                        },
-                        "todayReturn": {
-                          "type": "number",
-                          "description": "今日收益"
-                        },
-                        "benchmarkReturn": {
-                          "type": "number",
-                          "description": "基准收益"
-                        },
-                        "winRate": {
-                          "type": "number",
-                          "description": "胜率"
-                        },
-                        "payoffRatio": {
-                          "type": "number",
-                          "description": "盈亏比"
-                        },
-                        "maxDrawdown": {
-                          "type": "number",
-                          "description": "最大回撤"
-                        },
-                        "sharpeRatio": {
-                          "type": "number",
-                          "description": "夏普比率"
-                        },
-                        "runningDays": {
-                          "type": "integer",
-                          "description": "运行天数"
-                        },
-                        "holdingCount": {
-                          "type": "integer",
-                          "description": "持仓数量"
-                        },
-                        "config": {
-                          "type": "object",
-                          "description": "交易设置",
-                          "properties": {
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "benchmarkCode": {
-                              "type": "string",
-                              "description": "对比指数"
-                            },
-                            "buyPriority": {
-                              "type": "string",
-                              "description": "买入排序"
-                            },
-                            "sellSignal": {
-                              "type": "string",
-                              "description": "卖出信号"
-                            },
-                            "holdingPeriodDays": {
-                              "type": "integer",
-                              "description": "持股周期"
-                            },
-                            "initialCash": {
-                              "type": "number",
-                              "description": "初始资金"
-                            }
-                          }
-                        },
-                        "factorCombo": {
-                          "type": "object",
-                          "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
-                          "properties": {
-                            "combineMode": {
-                              "type": "string",
-                              "description": "组合方式"
-                            },
-                            "factors": {
-                              "type": "array",
-                              "description": "因子条件",
-                              "items": {
-                                "type": "object",
-                                "description": "一个因子条件",
-                                "properties": {
-                                  "factorId": {
-                                    "type": "string",
-                                    "description": "因子编号"
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "description": "比较方式"
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          "deprecated": true
-                        },
-                        "publicFlag": {
+                        "success": {
                           "type": "boolean",
-                          "description": "是否公开"
+                          "description": "是否成功"
                         },
-                        "shareFlag": {
-                          "type": "boolean",
-                          "description": "是否分享到策略广场"
-                        },
-                        "riskHint": {
-                          "type": "string",
-                          "description": "风险提示"
-                        },
-                        "result": {
-                          "type": "object",
-                          "description": "创建以来的收益快照",
-                          "properties": {
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "createdDate": {
-                              "type": "string",
-                              "description": "创建日期"
-                            },
-                            "asOfDate": {
-                              "type": "string",
-                              "description": "统计截止日期"
-                            },
-                            "benchmarkCode": {
-                              "type": "string",
-                              "description": "对比指数"
-                            },
-                            "totalReturn": {
-                              "type": "number",
-                              "description": "累计收益"
-                            },
-                            "sinceCreateReturn": {
-                              "type": "number",
-                              "description": "创建后收益"
-                            },
-                            "annualizedReturn": {
-                              "type": "number",
-                              "description": "年化收益"
-                            },
-                            "todayReturn": {
-                              "type": "number",
-                              "description": "今日收益"
-                            },
-                            "maxDrawdown": {
-                              "type": "number",
-                              "description": "最大回撤"
-                            },
-                            "equityCurve": {
-                              "type": "array",
-                              "description": "收益曲线",
-                              "items": {
-                                "type": "object",
-                                "description": "净值曲线上的一个点",
-                                "properties": {
-                                  "date": {
-                                    "type": "string",
-                                    "description": "交易日"
-                                  },
-                                  "equity": {
-                                    "type": "number",
-                                    "description": "策略净值"
-                                  },
-                                  "benchmarkEquity": {
-                                    "type": "number",
-                                    "description": "基准净值"
-                                  },
-                                  "drawdown": {
-                                    "type": "number",
-                                    "description": "当日回撤"
-                                  }
-                                }
-                              }
-                            },
-                            "holdings": {
-                              "type": "array",
-                              "description": "期末持仓",
-                              "items": {
-                                "type": "object",
-                                "description": "持仓快照中的一只股票",
-                                "properties": {
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "shares": {
-                                    "type": "number",
-                                    "description": "持仓股数"
-                                  },
-                                  "cost": {
-                                    "type": "number",
-                                    "description": "持仓成本"
-                                  },
-                                  "costPrice": {
-                                    "type": "number",
-                                    "description": "成本价"
-                                  },
-                                  "price": {
-                                    "type": "number",
-                                    "description": "最新价"
-                                  },
-                                  "marketValue": {
-                                    "type": "number",
-                                    "description": "市值"
-                                  },
-                                  "holdDays": {
-                                    "type": "integer",
-                                    "description": "持有天数"
-                                  },
-                                  "openTime": {
-                                    "type": "string",
-                                    "description": "建仓时间"
-                                  },
-                                  "weight": {
-                                    "type": "number",
-                                    "description": "仓位占比"
-                                  },
-                                  "pnlPct": {
-                                    "type": "number",
-                                    "description": "盈亏比例"
-                                  },
-                                  "positionPnlPct": {
-                                    "type": "number",
-                                    "description": "持仓盈亏比例"
-                                  },
-                                  "changePct": {
-                                    "type": "number",
-                                    "description": "涨跌幅"
-                                  },
-                                  "industry": {
-                                    "type": "string",
-                                    "description": "行业"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "stockSet": {
-                          "type": "object",
-                          "description": "多因子组合选股条件。保存了因子分组时返回该结构",
-                          "properties": {
-                            "calcType": {
-                              "type": "string",
-                              "description": "组间计算方式。0 为交集，1 为并集"
-                            },
-                            "gltFactorGroupItemList": {
-                              "type": "array",
-                              "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "calcType": {
-                                    "type": "string",
-                                    "description": "组内计算方式。0 为交集，1 为并集"
-                                  },
-                                  "gltFactorGroupDetailList": {
-                                    "type": "array",
-                                    "description": "分组内的因子",
-                                    "items": {
-                                      "type": "object",
-                                      "properties": {
-                                        "factorId": {
-                                          "description": "因子编号"
-                                        },
-                                        "factorName": {
-                                          "type": "string",
-                                          "description": "因子名称"
-                                        },
-                                        "isExclude": {
-                                          "type": "string",
-                                          "description": "1 表示排除该因子命中的股票，其余为纳入"
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "start": {
-                              "type": "integer",
-                              "description": "成分股详情起始下标，缺省从 0 开始",
-                              "format": "int32"
-                            }
-                          }
+                        "updatedAt": {
+                          "type": "integer",
+                          "description": "操作时间，毫秒",
+                          "format": "int64"
                         }
+                      },
+                      "example": {
+                        "strategyId": "cs_demo",
+                        "success": true,
+                        "updatedAt": 1734160000000
                       }
                     }
                   },
@@ -10129,18 +8709,9 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyId": "",
-                      "name": "",
-                      "description": "",
-                      "createdAt": 0,
-                      "lastRunAt": 0,
-                      "lastStatus": "",
-                      "lastError": "",
-                      "asOfDate": "",
-                      "totalReturn": 0,
-                      "sinceCreateReturn": 0,
-                      "annualizedReturn": 0,
-                      "todayReturn": 0
+                      "strategyId": "cs_demo",
+                      "success": true,
+                      "updatedAt": 1734160000000
                     }
                   }
                 }
@@ -10402,12 +8973,12 @@
         "tags": [
           "External Product"
         ],
-        "summary": "公开或撤销公开量化策略",
-        "description": "公开或撤销公开量化策略",
+        "summary": "公开或撤销公开量化策略（仅返回操作结果）",
+        "description": "设置量化策略是否公开；data 仅含 strategyId、success、updatedAt。",
         "operationId": "quantPublic",
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "成功；data 为策略写操作确认",
             "content": {
               "application/json": {
                 "schema": {
@@ -10431,345 +9002,26 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "量化策略详情",
+                      "description": "策略写操作确认（不返回回测详情）",
                       "properties": {
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
                         },
-                        "name": {
-                          "type": "string",
-                          "description": "策略名称"
-                        },
-                        "description": {
-                          "type": "string",
-                          "description": "策略描述"
-                        },
-                        "createdAt": {
-                          "type": "integer",
-                          "description": "创建时间，毫秒"
-                        },
-                        "lastRunAt": {
-                          "type": "integer",
-                          "description": "最近刷新时间，毫秒"
-                        },
-                        "lastStatus": {
-                          "type": "string",
-                          "description": "最近刷新状态"
-                        },
-                        "lastError": {
-                          "type": "string",
-                          "description": "最近刷新失败原因"
-                        },
-                        "asOfDate": {
-                          "type": "string",
-                          "description": "收益截止日期"
-                        },
-                        "totalReturn": {
-                          "type": "number",
-                          "description": "累计收益"
-                        },
-                        "sinceCreateReturn": {
-                          "type": "number",
-                          "description": "创建后收益"
-                        },
-                        "annualizedReturn": {
-                          "type": "number",
-                          "description": "年化收益"
-                        },
-                        "todayReturn": {
-                          "type": "number",
-                          "description": "今日收益"
-                        },
-                        "benchmarkReturn": {
-                          "type": "number",
-                          "description": "基准收益"
-                        },
-                        "winRate": {
-                          "type": "number",
-                          "description": "胜率"
-                        },
-                        "payoffRatio": {
-                          "type": "number",
-                          "description": "盈亏比"
-                        },
-                        "maxDrawdown": {
-                          "type": "number",
-                          "description": "最大回撤"
-                        },
-                        "sharpeRatio": {
-                          "type": "number",
-                          "description": "夏普比率"
-                        },
-                        "runningDays": {
-                          "type": "integer",
-                          "description": "运行天数"
-                        },
-                        "holdingCount": {
-                          "type": "integer",
-                          "description": "持仓数量"
-                        },
-                        "config": {
-                          "type": "object",
-                          "description": "交易设置",
-                          "properties": {
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "benchmarkCode": {
-                              "type": "string",
-                              "description": "对比指数"
-                            },
-                            "buyPriority": {
-                              "type": "string",
-                              "description": "买入排序"
-                            },
-                            "sellSignal": {
-                              "type": "string",
-                              "description": "卖出信号"
-                            },
-                            "holdingPeriodDays": {
-                              "type": "integer",
-                              "description": "持股周期"
-                            },
-                            "initialCash": {
-                              "type": "number",
-                              "description": "初始资金"
-                            }
-                          }
-                        },
-                        "factorCombo": {
-                          "type": "object",
-                          "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
-                          "properties": {
-                            "combineMode": {
-                              "type": "string",
-                              "description": "组合方式"
-                            },
-                            "factors": {
-                              "type": "array",
-                              "description": "因子条件",
-                              "items": {
-                                "type": "object",
-                                "description": "一个因子条件",
-                                "properties": {
-                                  "factorId": {
-                                    "type": "string",
-                                    "description": "因子编号"
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "description": "比较方式"
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          "deprecated": true
-                        },
-                        "publicFlag": {
+                        "success": {
                           "type": "boolean",
-                          "description": "是否公开"
+                          "description": "是否成功"
                         },
-                        "shareFlag": {
-                          "type": "boolean",
-                          "description": "是否分享到策略广场"
-                        },
-                        "riskHint": {
-                          "type": "string",
-                          "description": "风险提示"
-                        },
-                        "result": {
-                          "type": "object",
-                          "description": "创建以来的收益快照",
-                          "properties": {
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "createdDate": {
-                              "type": "string",
-                              "description": "创建日期"
-                            },
-                            "asOfDate": {
-                              "type": "string",
-                              "description": "统计截止日期"
-                            },
-                            "benchmarkCode": {
-                              "type": "string",
-                              "description": "对比指数"
-                            },
-                            "totalReturn": {
-                              "type": "number",
-                              "description": "累计收益"
-                            },
-                            "sinceCreateReturn": {
-                              "type": "number",
-                              "description": "创建后收益"
-                            },
-                            "annualizedReturn": {
-                              "type": "number",
-                              "description": "年化收益"
-                            },
-                            "todayReturn": {
-                              "type": "number",
-                              "description": "今日收益"
-                            },
-                            "maxDrawdown": {
-                              "type": "number",
-                              "description": "最大回撤"
-                            },
-                            "equityCurve": {
-                              "type": "array",
-                              "description": "收益曲线",
-                              "items": {
-                                "type": "object",
-                                "description": "净值曲线上的一个点",
-                                "properties": {
-                                  "date": {
-                                    "type": "string",
-                                    "description": "交易日"
-                                  },
-                                  "equity": {
-                                    "type": "number",
-                                    "description": "策略净值"
-                                  },
-                                  "benchmarkEquity": {
-                                    "type": "number",
-                                    "description": "基准净值"
-                                  },
-                                  "drawdown": {
-                                    "type": "number",
-                                    "description": "当日回撤"
-                                  }
-                                }
-                              }
-                            },
-                            "holdings": {
-                              "type": "array",
-                              "description": "期末持仓",
-                              "items": {
-                                "type": "object",
-                                "description": "持仓快照中的一只股票",
-                                "properties": {
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "shares": {
-                                    "type": "number",
-                                    "description": "持仓股数"
-                                  },
-                                  "cost": {
-                                    "type": "number",
-                                    "description": "持仓成本"
-                                  },
-                                  "costPrice": {
-                                    "type": "number",
-                                    "description": "成本价"
-                                  },
-                                  "price": {
-                                    "type": "number",
-                                    "description": "最新价"
-                                  },
-                                  "marketValue": {
-                                    "type": "number",
-                                    "description": "市值"
-                                  },
-                                  "holdDays": {
-                                    "type": "integer",
-                                    "description": "持有天数"
-                                  },
-                                  "openTime": {
-                                    "type": "string",
-                                    "description": "建仓时间"
-                                  },
-                                  "weight": {
-                                    "type": "number",
-                                    "description": "仓位占比"
-                                  },
-                                  "pnlPct": {
-                                    "type": "number",
-                                    "description": "盈亏比例"
-                                  },
-                                  "positionPnlPct": {
-                                    "type": "number",
-                                    "description": "持仓盈亏比例"
-                                  },
-                                  "changePct": {
-                                    "type": "number",
-                                    "description": "涨跌幅"
-                                  },
-                                  "industry": {
-                                    "type": "string",
-                                    "description": "行业"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "stockSet": {
-                          "type": "object",
-                          "description": "多因子组合选股条件。保存了因子分组时返回该结构",
-                          "properties": {
-                            "calcType": {
-                              "type": "string",
-                              "description": "组间计算方式。0 为交集，1 为并集"
-                            },
-                            "gltFactorGroupItemList": {
-                              "type": "array",
-                              "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "calcType": {
-                                    "type": "string",
-                                    "description": "组内计算方式。0 为交集，1 为并集"
-                                  },
-                                  "gltFactorGroupDetailList": {
-                                    "type": "array",
-                                    "description": "分组内的因子",
-                                    "items": {
-                                      "type": "object",
-                                      "properties": {
-                                        "factorId": {
-                                          "description": "因子编号"
-                                        },
-                                        "factorName": {
-                                          "type": "string",
-                                          "description": "因子名称"
-                                        },
-                                        "isExclude": {
-                                          "type": "string",
-                                          "description": "1 表示排除该因子命中的股票，其余为纳入"
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "start": {
-                              "type": "integer",
-                              "description": "成分股详情起始下标，缺省从 0 开始",
-                              "format": "int32"
-                            }
-                          }
+                        "updatedAt": {
+                          "type": "integer",
+                          "description": "操作时间，毫秒",
+                          "format": "int64"
                         }
+                      },
+                      "example": {
+                        "strategyId": "cs_demo",
+                        "success": true,
+                        "updatedAt": 1734160000000
                       }
                     }
                   },
@@ -10779,18 +9031,9 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyId": "",
-                      "name": "",
-                      "description": "",
-                      "createdAt": 0,
-                      "lastRunAt": 0,
-                      "lastStatus": "",
-                      "lastError": "",
-                      "asOfDate": "",
-                      "totalReturn": 0,
-                      "sinceCreateReturn": 0,
-                      "annualizedReturn": 0,
-                      "todayReturn": 0
+                      "strategyId": "cs_demo",
+                      "success": true,
+                      "updatedAt": 1734160000000
                     }
                   }
                 }
@@ -11020,12 +9263,12 @@
         "tags": [
           "External Product"
         ],
-        "summary": "分享或撤销分享量化策略",
-        "description": "分享或撤销分享量化策略",
+        "summary": "分享或撤销分享量化策略（仅返回操作结果）",
+        "description": "设置量化策略是否分享到策略广场；data 仅含 strategyId、success、updatedAt。",
         "operationId": "quantShare",
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "成功；data 为策略写操作确认",
             "content": {
               "application/json": {
                 "schema": {
@@ -11049,345 +9292,26 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "量化策略详情",
+                      "description": "策略写操作确认（不返回回测详情）",
                       "properties": {
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
                         },
-                        "name": {
-                          "type": "string",
-                          "description": "策略名称"
-                        },
-                        "description": {
-                          "type": "string",
-                          "description": "策略描述"
-                        },
-                        "createdAt": {
-                          "type": "integer",
-                          "description": "创建时间，毫秒"
-                        },
-                        "lastRunAt": {
-                          "type": "integer",
-                          "description": "最近刷新时间，毫秒"
-                        },
-                        "lastStatus": {
-                          "type": "string",
-                          "description": "最近刷新状态"
-                        },
-                        "lastError": {
-                          "type": "string",
-                          "description": "最近刷新失败原因"
-                        },
-                        "asOfDate": {
-                          "type": "string",
-                          "description": "收益截止日期"
-                        },
-                        "totalReturn": {
-                          "type": "number",
-                          "description": "累计收益"
-                        },
-                        "sinceCreateReturn": {
-                          "type": "number",
-                          "description": "创建后收益"
-                        },
-                        "annualizedReturn": {
-                          "type": "number",
-                          "description": "年化收益"
-                        },
-                        "todayReturn": {
-                          "type": "number",
-                          "description": "今日收益"
-                        },
-                        "benchmarkReturn": {
-                          "type": "number",
-                          "description": "基准收益"
-                        },
-                        "winRate": {
-                          "type": "number",
-                          "description": "胜率"
-                        },
-                        "payoffRatio": {
-                          "type": "number",
-                          "description": "盈亏比"
-                        },
-                        "maxDrawdown": {
-                          "type": "number",
-                          "description": "最大回撤"
-                        },
-                        "sharpeRatio": {
-                          "type": "number",
-                          "description": "夏普比率"
-                        },
-                        "runningDays": {
-                          "type": "integer",
-                          "description": "运行天数"
-                        },
-                        "holdingCount": {
-                          "type": "integer",
-                          "description": "持仓数量"
-                        },
-                        "config": {
-                          "type": "object",
-                          "description": "交易设置",
-                          "properties": {
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "benchmarkCode": {
-                              "type": "string",
-                              "description": "对比指数"
-                            },
-                            "buyPriority": {
-                              "type": "string",
-                              "description": "买入排序"
-                            },
-                            "sellSignal": {
-                              "type": "string",
-                              "description": "卖出信号"
-                            },
-                            "holdingPeriodDays": {
-                              "type": "integer",
-                              "description": "持股周期"
-                            },
-                            "initialCash": {
-                              "type": "number",
-                              "description": "初始资金"
-                            }
-                          }
-                        },
-                        "factorCombo": {
-                          "type": "object",
-                          "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
-                          "properties": {
-                            "combineMode": {
-                              "type": "string",
-                              "description": "组合方式"
-                            },
-                            "factors": {
-                              "type": "array",
-                              "description": "因子条件",
-                              "items": {
-                                "type": "object",
-                                "description": "一个因子条件",
-                                "properties": {
-                                  "factorId": {
-                                    "type": "string",
-                                    "description": "因子编号"
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "description": "比较方式"
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          "deprecated": true
-                        },
-                        "publicFlag": {
+                        "success": {
                           "type": "boolean",
-                          "description": "是否公开"
+                          "description": "是否成功"
                         },
-                        "shareFlag": {
-                          "type": "boolean",
-                          "description": "是否分享到策略广场"
-                        },
-                        "riskHint": {
-                          "type": "string",
-                          "description": "风险提示"
-                        },
-                        "result": {
-                          "type": "object",
-                          "description": "创建以来的收益快照",
-                          "properties": {
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "createdDate": {
-                              "type": "string",
-                              "description": "创建日期"
-                            },
-                            "asOfDate": {
-                              "type": "string",
-                              "description": "统计截止日期"
-                            },
-                            "benchmarkCode": {
-                              "type": "string",
-                              "description": "对比指数"
-                            },
-                            "totalReturn": {
-                              "type": "number",
-                              "description": "累计收益"
-                            },
-                            "sinceCreateReturn": {
-                              "type": "number",
-                              "description": "创建后收益"
-                            },
-                            "annualizedReturn": {
-                              "type": "number",
-                              "description": "年化收益"
-                            },
-                            "todayReturn": {
-                              "type": "number",
-                              "description": "今日收益"
-                            },
-                            "maxDrawdown": {
-                              "type": "number",
-                              "description": "最大回撤"
-                            },
-                            "equityCurve": {
-                              "type": "array",
-                              "description": "收益曲线",
-                              "items": {
-                                "type": "object",
-                                "description": "净值曲线上的一个点",
-                                "properties": {
-                                  "date": {
-                                    "type": "string",
-                                    "description": "交易日"
-                                  },
-                                  "equity": {
-                                    "type": "number",
-                                    "description": "策略净值"
-                                  },
-                                  "benchmarkEquity": {
-                                    "type": "number",
-                                    "description": "基准净值"
-                                  },
-                                  "drawdown": {
-                                    "type": "number",
-                                    "description": "当日回撤"
-                                  }
-                                }
-                              }
-                            },
-                            "holdings": {
-                              "type": "array",
-                              "description": "期末持仓",
-                              "items": {
-                                "type": "object",
-                                "description": "持仓快照中的一只股票",
-                                "properties": {
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "shares": {
-                                    "type": "number",
-                                    "description": "持仓股数"
-                                  },
-                                  "cost": {
-                                    "type": "number",
-                                    "description": "持仓成本"
-                                  },
-                                  "costPrice": {
-                                    "type": "number",
-                                    "description": "成本价"
-                                  },
-                                  "price": {
-                                    "type": "number",
-                                    "description": "最新价"
-                                  },
-                                  "marketValue": {
-                                    "type": "number",
-                                    "description": "市值"
-                                  },
-                                  "holdDays": {
-                                    "type": "integer",
-                                    "description": "持有天数"
-                                  },
-                                  "openTime": {
-                                    "type": "string",
-                                    "description": "建仓时间"
-                                  },
-                                  "weight": {
-                                    "type": "number",
-                                    "description": "仓位占比"
-                                  },
-                                  "pnlPct": {
-                                    "type": "number",
-                                    "description": "盈亏比例"
-                                  },
-                                  "positionPnlPct": {
-                                    "type": "number",
-                                    "description": "持仓盈亏比例"
-                                  },
-                                  "changePct": {
-                                    "type": "number",
-                                    "description": "涨跌幅"
-                                  },
-                                  "industry": {
-                                    "type": "string",
-                                    "description": "行业"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "stockSet": {
-                          "type": "object",
-                          "description": "多因子组合选股条件。保存了因子分组时返回该结构",
-                          "properties": {
-                            "calcType": {
-                              "type": "string",
-                              "description": "组间计算方式。0 为交集，1 为并集"
-                            },
-                            "gltFactorGroupItemList": {
-                              "type": "array",
-                              "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "calcType": {
-                                    "type": "string",
-                                    "description": "组内计算方式。0 为交集，1 为并集"
-                                  },
-                                  "gltFactorGroupDetailList": {
-                                    "type": "array",
-                                    "description": "分组内的因子",
-                                    "items": {
-                                      "type": "object",
-                                      "properties": {
-                                        "factorId": {
-                                          "description": "因子编号"
-                                        },
-                                        "factorName": {
-                                          "type": "string",
-                                          "description": "因子名称"
-                                        },
-                                        "isExclude": {
-                                          "type": "string",
-                                          "description": "1 表示排除该因子命中的股票，其余为纳入"
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "start": {
-                              "type": "integer",
-                              "description": "成分股详情起始下标，缺省从 0 开始",
-                              "format": "int32"
-                            }
-                          }
+                        "updatedAt": {
+                          "type": "integer",
+                          "description": "操作时间，毫秒",
+                          "format": "int64"
                         }
+                      },
+                      "example": {
+                        "strategyId": "cs_demo",
+                        "success": true,
+                        "updatedAt": 1734160000000
                       }
                     }
                   },
@@ -11397,18 +9321,9 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyId": "",
-                      "name": "",
-                      "description": "",
-                      "createdAt": 0,
-                      "lastRunAt": 0,
-                      "lastStatus": "",
-                      "lastError": "",
-                      "asOfDate": "",
-                      "totalReturn": 0,
-                      "sinceCreateReturn": 0,
-                      "annualizedReturn": 0,
-                      "todayReturn": 0
+                      "strategyId": "cs_demo",
+                      "success": true,
+                      "updatedAt": 1734160000000
                     }
                   }
                 }
@@ -18860,12 +16775,12 @@
         "tags": [
           "External Product"
         ],
-        "summary": "保存量化策略",
-        "description": "保存量化策略",
+        "summary": "保存量化策略（仅返回操作结果）",
+        "description": "保存量化策略；data 仅含 strategyId、success、updatedAt，不返回策略详情。",
         "operationId": "saveQuantStrategy",
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "成功；data 为策略写操作确认",
             "content": {
               "application/json": {
                 "schema": {
@@ -18889,345 +16804,26 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "量化策略详情",
+                      "description": "策略写操作确认（不返回回测详情）",
                       "properties": {
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
                         },
-                        "name": {
-                          "type": "string",
-                          "description": "策略名称"
-                        },
-                        "description": {
-                          "type": "string",
-                          "description": "策略描述"
-                        },
-                        "createdAt": {
-                          "type": "integer",
-                          "description": "创建时间，毫秒"
-                        },
-                        "lastRunAt": {
-                          "type": "integer",
-                          "description": "最近刷新时间，毫秒"
-                        },
-                        "lastStatus": {
-                          "type": "string",
-                          "description": "最近刷新状态"
-                        },
-                        "lastError": {
-                          "type": "string",
-                          "description": "最近刷新失败原因"
-                        },
-                        "asOfDate": {
-                          "type": "string",
-                          "description": "收益截止日期"
-                        },
-                        "totalReturn": {
-                          "type": "number",
-                          "description": "累计收益"
-                        },
-                        "sinceCreateReturn": {
-                          "type": "number",
-                          "description": "创建后收益"
-                        },
-                        "annualizedReturn": {
-                          "type": "number",
-                          "description": "年化收益"
-                        },
-                        "todayReturn": {
-                          "type": "number",
-                          "description": "今日收益"
-                        },
-                        "benchmarkReturn": {
-                          "type": "number",
-                          "description": "基准收益"
-                        },
-                        "winRate": {
-                          "type": "number",
-                          "description": "胜率"
-                        },
-                        "payoffRatio": {
-                          "type": "number",
-                          "description": "盈亏比"
-                        },
-                        "maxDrawdown": {
-                          "type": "number",
-                          "description": "最大回撤"
-                        },
-                        "sharpeRatio": {
-                          "type": "number",
-                          "description": "夏普比率"
-                        },
-                        "runningDays": {
-                          "type": "integer",
-                          "description": "运行天数"
-                        },
-                        "holdingCount": {
-                          "type": "integer",
-                          "description": "持仓数量"
-                        },
-                        "config": {
-                          "type": "object",
-                          "description": "交易设置",
-                          "properties": {
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "benchmarkCode": {
-                              "type": "string",
-                              "description": "对比指数"
-                            },
-                            "buyPriority": {
-                              "type": "string",
-                              "description": "买入排序"
-                            },
-                            "sellSignal": {
-                              "type": "string",
-                              "description": "卖出信号"
-                            },
-                            "holdingPeriodDays": {
-                              "type": "integer",
-                              "description": "持股周期"
-                            },
-                            "initialCash": {
-                              "type": "number",
-                              "description": "初始资金"
-                            }
-                          }
-                        },
-                        "factorCombo": {
-                          "type": "object",
-                          "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
-                          "properties": {
-                            "combineMode": {
-                              "type": "string",
-                              "description": "组合方式"
-                            },
-                            "factors": {
-                              "type": "array",
-                              "description": "因子条件",
-                              "items": {
-                                "type": "object",
-                                "description": "一个因子条件",
-                                "properties": {
-                                  "factorId": {
-                                    "type": "string",
-                                    "description": "因子编号"
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "description": "比较方式"
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          "deprecated": true
-                        },
-                        "publicFlag": {
+                        "success": {
                           "type": "boolean",
-                          "description": "是否公开"
+                          "description": "是否成功"
                         },
-                        "shareFlag": {
-                          "type": "boolean",
-                          "description": "是否分享到策略广场"
-                        },
-                        "riskHint": {
-                          "type": "string",
-                          "description": "风险提示"
-                        },
-                        "result": {
-                          "type": "object",
-                          "description": "创建以来的收益快照",
-                          "properties": {
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "createdDate": {
-                              "type": "string",
-                              "description": "创建日期"
-                            },
-                            "asOfDate": {
-                              "type": "string",
-                              "description": "统计截止日期"
-                            },
-                            "benchmarkCode": {
-                              "type": "string",
-                              "description": "对比指数"
-                            },
-                            "totalReturn": {
-                              "type": "number",
-                              "description": "累计收益"
-                            },
-                            "sinceCreateReturn": {
-                              "type": "number",
-                              "description": "创建后收益"
-                            },
-                            "annualizedReturn": {
-                              "type": "number",
-                              "description": "年化收益"
-                            },
-                            "todayReturn": {
-                              "type": "number",
-                              "description": "今日收益"
-                            },
-                            "maxDrawdown": {
-                              "type": "number",
-                              "description": "最大回撤"
-                            },
-                            "equityCurve": {
-                              "type": "array",
-                              "description": "收益曲线",
-                              "items": {
-                                "type": "object",
-                                "description": "净值曲线上的一个点",
-                                "properties": {
-                                  "date": {
-                                    "type": "string",
-                                    "description": "交易日"
-                                  },
-                                  "equity": {
-                                    "type": "number",
-                                    "description": "策略净值"
-                                  },
-                                  "benchmarkEquity": {
-                                    "type": "number",
-                                    "description": "基准净值"
-                                  },
-                                  "drawdown": {
-                                    "type": "number",
-                                    "description": "当日回撤"
-                                  }
-                                }
-                              }
-                            },
-                            "holdings": {
-                              "type": "array",
-                              "description": "期末持仓",
-                              "items": {
-                                "type": "object",
-                                "description": "持仓快照中的一只股票",
-                                "properties": {
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "shares": {
-                                    "type": "number",
-                                    "description": "持仓股数"
-                                  },
-                                  "cost": {
-                                    "type": "number",
-                                    "description": "持仓成本"
-                                  },
-                                  "costPrice": {
-                                    "type": "number",
-                                    "description": "成本价"
-                                  },
-                                  "price": {
-                                    "type": "number",
-                                    "description": "最新价"
-                                  },
-                                  "marketValue": {
-                                    "type": "number",
-                                    "description": "市值"
-                                  },
-                                  "holdDays": {
-                                    "type": "integer",
-                                    "description": "持有天数"
-                                  },
-                                  "openTime": {
-                                    "type": "string",
-                                    "description": "建仓时间"
-                                  },
-                                  "weight": {
-                                    "type": "number",
-                                    "description": "仓位占比"
-                                  },
-                                  "pnlPct": {
-                                    "type": "number",
-                                    "description": "盈亏比例"
-                                  },
-                                  "positionPnlPct": {
-                                    "type": "number",
-                                    "description": "持仓盈亏比例"
-                                  },
-                                  "changePct": {
-                                    "type": "number",
-                                    "description": "涨跌幅"
-                                  },
-                                  "industry": {
-                                    "type": "string",
-                                    "description": "行业"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "stockSet": {
-                          "type": "object",
-                          "description": "多因子组合选股条件。保存了因子分组时返回该结构",
-                          "properties": {
-                            "calcType": {
-                              "type": "string",
-                              "description": "组间计算方式。0 为交集，1 为并集"
-                            },
-                            "gltFactorGroupItemList": {
-                              "type": "array",
-                              "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "calcType": {
-                                    "type": "string",
-                                    "description": "组内计算方式。0 为交集，1 为并集"
-                                  },
-                                  "gltFactorGroupDetailList": {
-                                    "type": "array",
-                                    "description": "分组内的因子",
-                                    "items": {
-                                      "type": "object",
-                                      "properties": {
-                                        "factorId": {
-                                          "description": "因子编号"
-                                        },
-                                        "factorName": {
-                                          "type": "string",
-                                          "description": "因子名称"
-                                        },
-                                        "isExclude": {
-                                          "type": "string",
-                                          "description": "1 表示排除该因子命中的股票，其余为纳入"
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "start": {
-                              "type": "integer",
-                              "description": "成分股详情起始下标，缺省从 0 开始",
-                              "format": "int32"
-                            }
-                          }
+                        "updatedAt": {
+                          "type": "integer",
+                          "description": "操作时间，毫秒",
+                          "format": "int64"
                         }
+                      },
+                      "example": {
+                        "strategyId": "cs_demo",
+                        "success": true,
+                        "updatedAt": 1734160000000
                       }
                     }
                   },
@@ -19237,18 +16833,9 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyId": "",
-                      "name": "",
-                      "description": "",
-                      "createdAt": 0,
-                      "lastRunAt": 0,
-                      "lastStatus": "",
-                      "lastError": "",
-                      "asOfDate": "",
-                      "totalReturn": 0,
-                      "sinceCreateReturn": 0,
-                      "annualizedReturn": 0,
-                      "todayReturn": 0
+                      "strategyId": "cs_demo",
+                      "success": true,
+                      "updatedAt": 1734160000000
                     }
                   }
                 }
@@ -20094,12 +17681,12 @@
         "tags": [
           "External Product"
         ],
-        "summary": "保存周期策略",
-        "description": "保存周期策略",
+        "summary": "保存周期策略（仅返回操作结果）",
+        "description": "保存周期策略；data 仅含 strategyId、success、updatedAt，不返回策略详情。",
         "operationId": "saveCycleStrategy",
         "responses": {
           "200": {
-            "description": "成功",
+            "description": "成功；data 为策略写操作确认",
             "content": {
               "application/json": {
                 "schema": {
@@ -20123,384 +17710,26 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "周期策略详情",
+                      "description": "策略写操作确认（不返回回测详情）",
                       "properties": {
                         "strategyId": {
                           "type": "string",
                           "description": "策略编号"
                         },
-                        "name": {
-                          "type": "string",
-                          "description": "策略名称"
-                        },
-                        "signalCount": {
-                          "type": "integer",
-                          "description": "今日信号数"
-                        },
-                        "dayChangePct": {
-                          "type": "number",
-                          "description": "日涨幅"
-                        },
-                        "bestAvgReturn": {
-                          "type": "number",
-                          "description": "最优平均涨幅"
-                        },
-                        "bestAvgPeriod": {
-                          "type": "integer",
-                          "description": "最优平均涨幅对应的持股天数"
-                        },
-                        "bestWinRate": {
-                          "type": "number",
-                          "description": "最大上涨概率"
-                        },
-                        "bestWinPeriod": {
-                          "type": "integer",
-                          "description": "最大上涨概率对应的持股天数"
-                        },
-                        "cumReturn": {
-                          "type": "number",
-                          "description": "累计收益"
-                        },
-                        "createdAt": {
-                          "type": "integer",
-                          "description": "创建时间，毫秒"
-                        },
-                        "description": {
-                          "type": "string",
-                          "description": "策略描述"
-                        },
-                        "publicFlag": {
+                        "success": {
                           "type": "boolean",
-                          "description": "是否公开"
+                          "description": "是否成功"
                         },
-                        "shareFlag": {
-                          "type": "boolean",
-                          "description": "是否分享到策略广场"
-                        },
-                        "request": {
-                          "type": "object",
-                          "description": "保存时的回测参数",
-                          "properties": {
-                            "holdingPeriods": {
-                              "type": "array",
-                              "description": "持股周期",
-                              "items": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              }
-                            },
-                            "startDate": {
-                              "type": "string",
-                              "description": "开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "结束日期"
-                            },
-                            "lookbackYears": {
-                              "type": "integer",
-                              "description": "回看年数"
-                            },
-                            "calcType": {
-                              "type": "string",
-                              "description": "组间计算方式。0 为交集，1 为并集"
-                            },
-                            "gltFactorGroupItemList": {
-                              "type": "array",
-                              "description": "因子分组。每组包含 calcType 和 gltFactorGroupDetailList",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "calcType": {
-                                    "type": "string",
-                                    "description": "组内计算方式。0 为交集，1 为并集"
-                                  },
-                                  "gltFactorGroupDetailList": {
-                                    "type": "array",
-                                    "description": "分组内的因子",
-                                    "items": {
-                                      "type": "object",
-                                      "properties": {
-                                        "factorId": {
-                                          "description": "因子编号"
-                                        },
-                                        "factorName": {
-                                          "type": "string",
-                                          "description": "因子名称"
-                                        },
-                                        "isExclude": {
-                                          "type": "string",
-                                          "description": "1 表示排除该因子命中的股票，其余为纳入"
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            },
-                            "start": {
-                              "type": "integer",
-                              "description": "成分股详情起始下标，缺省从 0 开始",
-                              "format": "int32"
-                            }
-                          }
-                        },
-                        "result": {
-                          "type": "object",
-                          "description": "周期回测结果",
-                          "properties": {
-                            "jobId": {
-                              "type": "string",
-                              "description": "本次计算编号"
-                            },
-                            "startDate": {
-                              "type": "string",
-                              "description": "回测开始日期"
-                            },
-                            "endDate": {
-                              "type": "string",
-                              "description": "回测结束日期"
-                            },
-                            "holdingPeriods": {
-                              "type": "array",
-                              "description": "参与计算的持股周期",
-                              "items": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              }
-                            },
-                            "signalCount": {
-                              "type": "integer",
-                              "description": "历史信号次数"
-                            },
-                            "bestAvgReturn": {
-                              "type": "object",
-                              "description": "最优周期摘要",
-                              "properties": {
-                                "holdingPeriodDays": {
-                                  "type": "integer",
-                                  "description": "持股天数"
-                                },
-                                "avgReturnPct": {
-                                  "type": "number",
-                                  "description": "平均涨幅，百分数"
-                                },
-                                "winRatePct": {
-                                  "type": "number",
-                                  "description": "上涨概率，百分数"
-                                },
-                                "label": {
-                                  "type": "string",
-                                  "description": "展示文案"
-                                }
-                              }
-                            },
-                            "bestWinRate": {
-                              "type": "object",
-                              "description": "最优周期摘要",
-                              "properties": {
-                                "holdingPeriodDays": {
-                                  "type": "integer",
-                                  "description": "持股天数"
-                                },
-                                "avgReturnPct": {
-                                  "type": "number",
-                                  "description": "平均涨幅，百分数"
-                                },
-                                "winRatePct": {
-                                  "type": "number",
-                                  "description": "上涨概率，百分数"
-                                },
-                                "label": {
-                                  "type": "string",
-                                  "description": "展示文案"
-                                }
-                              }
-                            },
-                            "periodStats": {
-                              "type": "array",
-                              "description": "各持股周期统计",
-                              "items": {
-                                "type": "object",
-                                "description": "一个持股周期的统计",
-                                "properties": {
-                                  "holdingPeriodDays": {
-                                    "type": "integer",
-                                    "description": "持股天数"
-                                  },
-                                  "avgReturnPct": {
-                                    "type": "number",
-                                    "description": "平均区间涨幅，百分数"
-                                  },
-                                  "maxReturnPct": {
-                                    "type": "number",
-                                    "description": "最大涨跌幅，百分数"
-                                  },
-                                  "minReturnPct": {
-                                    "type": "number",
-                                    "description": "最小涨跌幅，百分数"
-                                  },
-                                  "avgWinReturnPct": {
-                                    "type": "number",
-                                    "description": "上涨交易的平均涨跌幅"
-                                  },
-                                  "avgLossReturnPct": {
-                                    "type": "number",
-                                    "description": "下跌交易的平均涨跌幅"
-                                  },
-                                  "payoffRatio": {
-                                    "type": "number",
-                                    "description": "盈亏比"
-                                  },
-                                  "winRatePct": {
-                                    "type": "number",
-                                    "description": "上涨概率，百分数"
-                                  },
-                                  "closedCount": {
-                                    "type": "integer",
-                                    "description": "已平仓笔数"
-                                  },
-                                  "openCount": {
-                                    "type": "integer",
-                                    "description": "未平仓笔数"
-                                  },
-                                  "bestAvgReturn": {
-                                    "type": "boolean",
-                                    "description": "是否为最优平均涨幅周期"
-                                  },
-                                  "bestWinRate": {
-                                    "type": "boolean",
-                                    "description": "是否为最大上涨概率周期"
-                                  }
-                                }
-                              }
-                            },
-                            "trades": {
-                              "type": "array",
-                              "description": "历史交易明细",
-                              "items": {
-                                "type": "object",
-                                "description": "周期回测的一笔交易",
-                                "properties": {
-                                  "holdingPeriodDays": {
-                                    "type": "integer",
-                                    "description": "持股天数"
-                                  },
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "buyDate": {
-                                    "type": "string",
-                                    "description": "买入日期"
-                                  },
-                                  "buyTime": {
-                                    "type": "string",
-                                    "description": "买入时刻"
-                                  },
-                                  "sellDate": {
-                                    "type": "string",
-                                    "description": "卖出日期，未平仓为空"
-                                  },
-                                  "sellTime": {
-                                    "type": "string",
-                                    "description": "卖出时刻，未平仓为空"
-                                  },
-                                  "buyPrice": {
-                                    "type": "number",
-                                    "description": "买入价"
-                                  },
-                                  "sellPrice": {
-                                    "type": "number",
-                                    "description": "卖出价，未平仓为空"
-                                  },
-                                  "costPrice": {
-                                    "type": "number",
-                                    "description": "成本价"
-                                  },
-                                  "returnPct": {
-                                    "type": "number",
-                                    "description": "单次收益率，未平仓为空"
-                                  },
-                                  "closed": {
-                                    "type": "boolean",
-                                    "description": "是否已平仓"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "todaySignals": {
-                          "type": "object",
-                          "description": "今日信号",
-                          "properties": {
-                            "date": {
-                              "type": "string",
-                              "description": "信号日期"
-                            },
-                            "count": {
-                              "type": "integer",
-                              "description": "信号数量"
-                            },
-                            "items": {
-                              "type": "array",
-                              "description": "信号股票",
-                              "items": {
-                                "type": "object",
-                                "description": "一只信号股票",
-                                "properties": {
-                                  "code": {
-                                    "type": "string",
-                                    "description": "证券代码"
-                                  },
-                                  "name": {
-                                    "type": "string",
-                                    "description": "证券名称"
-                                  },
-                                  "changePct": {
-                                    "type": "number",
-                                    "description": "涨跌幅"
-                                  },
-                                  "tradeDate": {
-                                    "type": "string",
-                                    "description": "信号日期"
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        },
-                        "curve": {
-                          "type": "array",
-                          "description": "收益分析曲线",
-                          "items": {
-                            "type": "object",
-                            "description": "曲线上的一天",
-                            "properties": {
-                              "date": {
-                                "type": "string",
-                                "description": "日期"
-                              },
-                              "returnPct": {
-                                "type": "number",
-                                "description": "累计收益率，百分数"
-                              }
-                            }
-                          }
-                        },
-                        "benchmark": {
-                          "type": "string",
-                          "description": "对比指数代码"
-                        },
-                        "riskHint": {
-                          "type": "string",
-                          "description": "风险提示"
+                        "updatedAt": {
+                          "type": "integer",
+                          "description": "操作时间，毫秒",
+                          "format": "int64"
                         }
+                      },
+                      "example": {
+                        "strategyId": "cs_demo",
+                        "success": true,
+                        "updatedAt": 1734160000000
                       }
                     }
                   },
@@ -20510,18 +17739,9 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "strategyId": "",
-                      "name": "",
-                      "signalCount": 0,
-                      "dayChangePct": 0,
-                      "bestAvgReturn": 0,
-                      "bestAvgPeriod": 0,
-                      "bestWinRate": 0,
-                      "bestWinPeriod": 0,
-                      "cumReturn": 0,
-                      "createdAt": 0,
-                      "description": "",
-                      "publicFlag": true
+                      "strategyId": "cs_demo",
+                      "success": true,
+                      "updatedAt": 1734160000000
                     }
                   }
                 }
@@ -23518,6 +20738,30 @@
             "description": "更新时间，毫秒",
             "format": "int64"
           }
+        }
+      },
+      "StrategyOpAck": {
+        "type": "object",
+        "description": "策略写操作确认（保存 / 更新 / 公开 / 分享），不返回回测详情",
+        "properties": {
+          "strategyId": {
+            "type": "string",
+            "description": "策略编号"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "是否成功"
+          },
+          "updatedAt": {
+            "type": "integer",
+            "description": "操作时间，毫秒",
+            "format": "int64"
+          }
+        },
+        "example": {
+          "strategyId": "cs_demo",
+          "success": true,
+          "updatedAt": 1734160000000
         }
       }
     }

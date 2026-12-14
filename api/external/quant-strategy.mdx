@@ -28,13 +28,13 @@ description: "量化策略热门股、领涨股、热门排行、榜单、回测
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| POST | `/quant/strategies/save` | 保存量化策略。请求体为 `name`（≤10 字）、`description`（≤50 字）、`publicFlag`/`shareFlag`（新建缺省 true）、`config`，选股条件为同级 `calcType`、`gltFactorGroupItemList`、`start`；不接受 `dailySelections` |
+| POST | `/quant/strategies/save` | 保存量化策略。请求体为 `name`（≤10 字）、`description`（≤50 字）、`publicFlag`/`shareFlag`（新建缺省 true）、`config`，选股条件为同级 StockSet 字段。`data` 仅返回 `strategyId`、`success`、`updatedAt` |
 | GET | `/quant/strategies?ids=` | 按策略编号读取量化策略。新保存返回 `stockSet`；历史记录可能仍带已废弃的 `factorCombo` |
 | GET | `/quant/plaza` | 策略广场中的量化策略 |
 | GET | `/quant/strategies/{id}` | 量化策略详情。新保存返回 `stockSet`；历史记录可能仍带已废弃的 `factorCombo` |
-| PUT | `/quant/strategies/{id}` | 更新量化策略（可部分字段）。选股条件同样使用同级 `calcType`、`gltFactorGroupItemList`、`start`；不接受 `dailySelections` |
-| POST | `/quant/strategies/{id}/public?enabled=` | 公开或撤销公开量化策略 |
-| POST | `/quant/strategies/{id}/share?enabled=` | 分享或撤销分享量化策略 |
+| PUT | `/quant/strategies/{id}` | 更新量化策略（可部分字段）。选股条件同样使用同级 StockSet 字段。`data` 仅返回 `strategyId`、`success`、`updatedAt` |
+| POST | `/quant/strategies/{id}/public?enabled=` | 公开或撤销公开量化策略。`data` 仅返回 `strategyId`、`success`、`updatedAt` |
+| POST | `/quant/strategies/{id}/share?enabled=` | 分享或撤销分享量化策略。`data` 仅返回 `strategyId`、`success`、`updatedAt` |
 | GET | `/quant/strategies/{id}/positions` | 量化策略交易持仓。可选 `sort` |
 | GET | `/quant/strategies/{id}/rebalances` | 量化策略调仓记录。查询参数：`range`、`from`、`to`、`date`、`limit`（默认 20）、`offset`（默认 0）、`sort` |
 | GET | `/quant/strategies/{id}/selections` | 量化策略选股结果。查询参数：`date`、`limit`（默认 20）、`offset`（默认 0）、`sort` |
