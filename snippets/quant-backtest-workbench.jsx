@@ -711,7 +711,7 @@ export function QuantBacktestWorkbench() {
 
   async function loadMeta() {
     try {
-      const meta = await api("/api/gnquant/portfolio/meta");
+      const meta = await api("/api/gnquant/quant/meta");
       if (!meta) return;
       const opts = meta.options || meta;
       setLookbackOpts(
@@ -1044,7 +1044,7 @@ export function QuantBacktestWorkbench() {
           " 只"
       );
       const cfg = Object.assign(buildTradeConfig(years, sel.days), buildStockSetPayload());
-      const data = await api("/api/gnquant/portfolio/run", {
+      const data = await api("/api/gnquant/quant/run", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(cfg),
