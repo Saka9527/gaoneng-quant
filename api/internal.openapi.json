@@ -3767,8 +3767,7 @@
             }
           }
         },
-        "deprecated": true,
-        "description": "旧版因子组合。外部请求已改为 StockSet（calcType/gltFactorGroupItemList/start）；仅历史数据与 factor-service 迁移可能出现。"
+        "description": "因子组合（baseUniverseId / combineMode / factors）"
       },
       "DailySelection": {
         "type": "object",
@@ -3906,7 +3905,7 @@
       },
       "CycleTradeConfig": {
         "type": "object",
-        "description": "周期策略回测请求。选股用 StockSet 字段（calcType/gltFactorGroupItemList/start）或 dailySelections，不再接受旧版选股结构。",
+        "description": "周期策略回测请求。选股用 StockSet 字段（calcType/gltFactorGroupItemList/start）或 dailySelections。",
         "properties": {
           "startDate": {
             "type": "string",
@@ -4084,7 +4083,7 @@
             "format": "int32"
           }
         },
-        "description": "保存量化回测：名称、交易配置，以及 StockSet 选股字段（不再接受 factorCombo）"
+        "description": "保存量化回测：名称、交易配置，以及 StockSet 选股字段"
       },
       "QuantStrategyRequest": {
         "type": "object",
@@ -4156,7 +4155,7 @@
             "format": "int32"
           }
         },
-        "description": "保存量化策略：名称、描述、公开/分享标记、交易配置，以及 StockSet 选股字段（不再接受 factorCombo）"
+        "description": "保存量化策略：名称、描述、公开/分享标记、交易配置，以及 StockSet 选股字段"
       },
       "FactorComboSaveBody": {
         "type": "object",

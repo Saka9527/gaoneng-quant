@@ -8835,7 +8835,7 @@
                         },
                         "config": {
                           "type": "object",
-                          "description": "组合配置。当前保存为因子分组；较早记录仍可能是 combineMode 和 factors",
+                          "description": "组合配置（因子分组）",
                           "properties": {
                             "calcType": {
                               "type": "string",
@@ -8878,28 +8878,6 @@
                               "type": "integer",
                               "description": "成分股详情起始下标，缺省从 0 开始",
                               "format": "int32"
-                            },
-                            "combineMode": {
-                              "type": "string",
-                              "description": "较早记录的组合方式，INTERSECT 或 UNION"
-                            },
-                            "factors": {
-                              "type": "array",
-                              "description": "因子条件",
-                              "items": {
-                                "type": "object",
-                                "description": "一个因子条件",
-                                "properties": {
-                                  "factorId": {
-                                    "type": "string",
-                                    "description": "因子编号"
-                                  },
-                                  "op": {
-                                    "type": "string",
-                                    "description": "比较方式"
-                                  }
-                                }
-                              }
                             }
                           }
                         },
@@ -15905,7 +15883,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "description": "量化回测请求：交易配置与 StockSet 同级。不接受 dailySelections / factorCombo。",
+                "description": "量化回测请求：交易配置与 StockSet 同级。不接受 dailySelections。",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/PortfolioTradeConfig"
@@ -16790,29 +16768,6 @@
           }
         }
       },
-      "FactorCombo": {
-        "type": "object",
-        "properties": {
-          "baseUniverseId": {
-            "type": "string",
-            "description": "股票池。缺省为 all_a"
-          },
-          "combineMode": {
-            "type": "string",
-            "description": "INTERSECT 为交集，UNION 为并集。缺省为 INTERSECT"
-          },
-          "factors": {
-            "type": "array",
-            "maxItems": 10,
-            "description": "因子条件，最多 10 条",
-            "items": {
-              "$ref": "#/components/schemas/FactorCondition"
-            }
-          }
-        },
-        "deprecated": true,
-        "description": "旧版因子组合。外部请求已改为 StockSet（calcType/gltFactorGroupItemList/start）；仅历史数据与 factor-service 迁移可能出现。"
-      },
       "DailySelection": {
         "type": "object",
         "properties": {
@@ -17025,7 +16980,7 @@
             ]
           }
         },
-        "description": "保存/更新周期回测：name、config。选股条件在 config 的 StockSet 字段中；不接受 dailySelections / factorCombo。"
+        "description": "保存/更新周期回测：name、config。选股条件在 config 的 StockSet 字段中；不接受 dailySelections。"
       },
       "CycleStrategyRequest": {
         "type": "object",
@@ -17146,7 +17101,7 @@
             "format": "int32"
           }
         },
-        "description": "保存/更新量化回测：name、config，以及同级 StockSet 选股字段。按日成分运行时计算，不接受 dailySelections / factorCombo。"
+        "description": "保存/更新量化回测：name、config，以及同级 StockSet 选股字段。按日成分运行时计算，不接受 dailySelections。"
       },
       "QuantStrategyRequest": {
         "type": "object",
@@ -18851,35 +18806,6 @@
                 "description": "初始资金"
               }
             }
-          },
-          "factorCombo": {
-            "type": "object",
-            "description": "旧版因子组合（仅历史数据可能出现，新接口不再写入）",
-            "properties": {
-              "combineMode": {
-                "type": "string",
-                "description": "组合方式"
-              },
-              "factors": {
-                "type": "array",
-                "description": "因子条件",
-                "items": {
-                  "type": "object",
-                  "description": "一个因子条件",
-                  "properties": {
-                    "factorId": {
-                      "type": "string",
-                      "description": "因子编号"
-                    },
-                    "op": {
-                      "type": "string",
-                      "description": "比较方式"
-                    }
-                  }
-                }
-              }
-            },
-            "deprecated": true
           },
           "publicFlag": {
             "type": "boolean",
