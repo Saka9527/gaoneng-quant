@@ -1,15 +1,15 @@
 ---
 title: "周期回测外部接口"
 sidebarTitle: "周期回测"
-description: "周期策略：多持股周期并行回测。与量化组合回测分开。"
+description: "周期策略：多持股周期并行回测。与量化回测分开。"
 ---
 
-基础路径：`/api/gnquant/cycle`。
+基础路径：`/api/gnquant/cycle-engine`。这里是回测预览，不落产品表。持久化请用 `POST /api/gnquant/cycle/backtests/save`。
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | GET | `/meta` | 持股周期预设与约束，供定制页勾选 |
-| POST | `/run` | 同步周期策略回测，一次计算多个持股周期的统计和历史交易明细 |
+| POST | `/run` | 同步周期策略回测预览，一次计算多个持股周期的统计和历史交易明细 |
 
 `GET /meta` 返回：
 

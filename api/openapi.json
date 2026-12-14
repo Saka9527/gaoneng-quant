@@ -36,8 +36,8 @@
       "description": "选股因子交并集组合"
     },
     {
-      "name": "External Portfolio",
-      "description": "多标的组合回测（时间区间/对比指数/买卖择时/仓位控制）"
+      "name": "External Quant Engine",
+      "description": "多标的组合回测预览（时间区间/对比指数/买卖择时/仓位控制）"
     },
     {
       "name": "Internal Factor Catalog",
@@ -659,35 +659,6 @@
             }
           }
         }
-      },
-      "post": {
-        "tags": [
-          "External Product"
-        ],
-        "summary": "保存量化策略",
-        "operationId": "saveQuantStrategy",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/QuantStrategyRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
-                }
-              }
-            }
-          }
-        }
       }
     },
     "/api/gnquant/quant/strategies/{id}/share": {
@@ -800,69 +771,6 @@
             }
           }
         }
-      },
-      "post": {
-        "tags": [
-          "External Product"
-        ],
-        "summary": "保存量化策略回测",
-        "operationId": "saveQuantBacktest",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/QuantSaveRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/gnquant/portfolio/run": {
-      "post": {
-        "tags": [
-          "External Portfolio"
-        ],
-        "summary": "同步组合回测；摘要写入 bt_job，响应含全部成交，成交不落库",
-        "operationId": "run",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": {
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
-                }
-              }
-            }
-          }
-        }
       }
     },
     "/api/gnquant/cycle/strategies": {
@@ -892,35 +800,6 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiResponseListMapStringObject"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "External Product"
-        ],
-        "summary": "保存周期策略",
-        "operationId": "saveCycleStrategy",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CycleStrategyRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
@@ -1006,37 +885,6 @@
         }
       }
     },
-    "/api/gnquant/cycle/run": {
-      "post": {
-        "tags": [
-          "External Cycle Strategy"
-        ],
-        "summary": "同步周期策略回测：多持股周期统计 + 历史交易明细",
-        "operationId": "run_1",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CycleTradeConfig"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/gnquant/cycle/backtests": {
       "get": {
         "tags": [
@@ -1064,35 +912,6 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiResponseListMapStringObject"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "External Product"
-        ],
-        "summary": "保存周期策略回测",
-        "operationId": "saveCycleBacktest",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CycleSaveRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
@@ -1602,27 +1421,6 @@
         }
       }
     },
-    "/api/gnquant/portfolio/meta": {
-      "get": {
-        "tags": [
-          "External Portfolio"
-        ],
-        "summary": "回测交易模型配置枚举与默认值（对应选股回测右侧面板）",
-        "operationId": "meta",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/gnquant/overview/quant-leading-stocks": {
       "get": {
         "tags": [
@@ -1938,27 +1736,6 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiResponseListMapStringObject"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/gnquant/cycle/meta": {
-      "get": {
-        "tags": [
-          "External Cycle Strategy"
-        ],
-        "summary": "周期策略回测元数据（预设持股周期等）",
-        "operationId": "meta_1",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }
@@ -2401,6 +2178,237 @@
           }
         },
         "description": "周期策略运行持仓、待买入信号与已成交记录"
+      }
+    },
+    "/api/gnquant/cycle/backtests/save": {
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "保存周期策略回测",
+        "operationId": "saveCycleBacktest",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CycleSaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle/strategies/save": {
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "保存周期策略",
+        "operationId": "saveCycleStrategy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CycleStrategyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/quant/backtests/save": {
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "保存量化策略回测",
+        "operationId": "saveQuantBacktest",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuantSaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/quant/strategies/save": {
+      "post": {
+        "tags": [
+          "External Product"
+        ],
+        "summary": "保存量化策略",
+        "operationId": "saveQuantStrategy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuantStrategyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/quant/meta": {
+      "get": {
+        "tags": [
+          "External Quant Engine"
+        ],
+        "summary": "回测交易模型配置枚举与默认值（对应选股回测右侧面板）",
+        "operationId": "meta",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/quant/run": {
+      "post": {
+        "tags": [
+          "External Quant Engine"
+        ],
+        "summary": "同步组合回测；摘要写入 bt_job，响应含全部成交，成交不落库",
+        "operationId": "run",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle-engine/meta": {
+      "get": {
+        "tags": [
+          "External Cycle Strategy"
+        ],
+        "summary": "周期策略回测元数据（预设持股周期等）",
+        "operationId": "meta_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gnquant/cycle-engine/run": {
+      "post": {
+        "tags": [
+          "External Cycle Strategy"
+        ],
+        "summary": "同步周期策略回测：多持股周期统计 + 历史交易明细",
+        "operationId": "run_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CycleTradeConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
+                }
+              }
+            }
+          }
+        }
       }
     }
   },

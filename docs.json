@@ -219,12 +219,12 @@
                   "GET /api/gnquant/overview/cycle-hot-stocks",
                   "GET /api/gnquant/overview/cycle-leading-stocks",
                   "GET /api/gnquant/overview/hot-cycle",
-                  "POST /api/gnquant/cycle/backtests",
+                  "POST /api/gnquant/cycle/backtests/save",
                   "GET /api/gnquant/cycle/backtests",
                   "GET /api/gnquant/cycle/backtests/{id}",
                   "PUT /api/gnquant/cycle/backtests/{id}",
                   "GET /api/gnquant/cycle/backtests/{id}/trades",
-                  "POST /api/gnquant/cycle/strategies",
+                  "POST /api/gnquant/cycle/strategies/save",
                   "GET /api/gnquant/cycle/strategies",
                   "GET /api/gnquant/cycle/plaza",
                   "GET /api/gnquant/cycle/strategies/{id}",
@@ -244,11 +244,11 @@
                   "GET /api/gnquant/overview/quant-leading-stocks",
                   "GET /api/gnquant/overview/hot-quant",
                   "GET /api/gnquant/overview/quant-boards/{board}",
-                  "POST /api/gnquant/quant/backtests",
+                  "POST /api/gnquant/quant/backtests/save",
                   "GET /api/gnquant/quant/backtests",
                   "GET /api/gnquant/quant/backtests/{id}",
                   "PUT /api/gnquant/quant/backtests/{id}",
-                  "POST /api/gnquant/quant/strategies",
+                  "POST /api/gnquant/quant/strategies/save",
                   "GET /api/gnquant/quant/strategies",
                   "GET /api/gnquant/quant/plaza",
                   "GET /api/gnquant/quant/strategies/{id}",
@@ -271,13 +271,13 @@
                 ]
               },
               {
-                "group": "组合回测",
+                "group": "量化回测",
                 "expanded": false,
                 "openapi": "api/external.openapi.json",
                 "pages": [
-                  "GET /api/gnquant/portfolio/meta",
+                  "GET /api/gnquant/quant/meta",
                   "api/portfolio-meta",
-                  "POST /api/gnquant/portfolio/run"
+                  "POST /api/gnquant/quant/run"
                 ]
               },
               {
@@ -285,8 +285,8 @@
                 "expanded": false,
                 "openapi": "api/external.openapi.json",
                 "pages": [
-                  "GET /api/gnquant/cycle/meta",
-                  "POST /api/gnquant/cycle/run"
+                  "GET /api/gnquant/cycle-engine/meta",
+                  "POST /api/gnquant/cycle-engine/run"
                 ]
               },
               {
@@ -327,6 +327,16 @@
                   "POST /api/internal/universe/market-warmup",
                   "POST /api/internal/universe/market-backtest",
                   "POST /api/internal/sectors/refresh"
+                ]
+              },
+              {
+                "group": "监控",
+                "expanded": false,
+                "openapi": "api/internal.openapi.json",
+                "pages": [
+                  "GET /api/internal/monitor/external",
+                  "GET /api/internal/monitor/logs",
+                  "GET /api/internal/monitor/status"
                 ]
               },
               {

@@ -19,7 +19,7 @@ description: "量化策略热门股、领涨股、热门排行、榜单、回测
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| POST | `/quant/backtests` | 保存量化策略回测。请求体为 `name`、`config`，选股条件为 `calcType`、`gltFactorGroupItemList`、`start` |
+| POST | `/quant/backtests/save` | 保存量化策略回测。请求体为 `name`、`config`，选股条件为 `calcType`、`gltFactorGroupItemList`、`start` |
 | GET | `/quant/backtests?ids=` | 按回测编号读取量化策略回测列表 |
 | GET | `/quant/backtests/{id}` | 量化策略回测详情 |
 | PUT | `/quant/backtests/{id}` | 更新量化策略回测，覆盖原记录。选股条件同样使用 `calcType`、`gltFactorGroupItemList`、`start` |
@@ -28,7 +28,7 @@ description: "量化策略热门股、领涨股、热门排行、榜单、回测
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| POST | `/quant/strategies` | 保存量化策略。请求体为 `name`、`description`、`publicFlag`、`shareFlag`、`config`，选股条件为 `calcType`、`gltFactorGroupItemList`、`start` |
+| POST | `/quant/strategies/save` | 保存量化策略。请求体为 `name`、`description`、`publicFlag`、`shareFlag`、`config`，选股条件为 `calcType`、`gltFactorGroupItemList`、`start` |
 | GET | `/quant/strategies?ids=` | 按策略编号读取量化策略。保存了因子分组时返回 `stockSet`，较早记录返回 `factorCombo` |
 | GET | `/quant/plaza` | 策略广场中的量化策略 |
 | GET | `/quant/strategies/{id}` | 量化策略详情。保存了因子分组时返回 `stockSet`，较早记录返回 `factorCombo` |
@@ -39,4 +39,4 @@ description: "量化策略热门股、领涨股、热门排行、榜单、回测
 | GET | `/quant/strategies/{id}/rebalances` | 量化策略调仓记录。查询参数：`range`、`from`、`to`、`date`、`limit`（默认 20）、`offset`（默认 0）、`sort` |
 | GET | `/quant/strategies/{id}/selections` | 量化策略选股结果。查询参数：`date`、`limit`（默认 20）、`offset`（默认 0）、`sort` |
 
-交易模型枚举和同步回测见 [组合回测](/api/external/portfolio)。
+交易模型枚举和同步回测见 [量化回测](/api/external/portfolio)。

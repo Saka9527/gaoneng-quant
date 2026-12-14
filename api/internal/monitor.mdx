@@ -1,0 +1,15 @@
+---
+title: "内部监控接口"
+sidebarTitle: "监控"
+description: "外部接口统计、日志读取，以及监控组件连通状态。"
+---
+
+基础路径：`/api/internal/monitor`。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/external` | 外部接口调用统计和最近访问记录 |
+| GET | `/logs` | 读取最近日志。查询参数：`service`（`backtest` 或 `factor`，默认 `backtest`）、`lines`（默认 200） |
+| GET | `/status` | 监控组件连通状态，以及健康检查、Prometheus、日志等采集地址 |
+
+`GET /status` 还会返回 `logFile`，以及 `endpoints` 中的 `/actuator/health`、`/actuator/prometheus`、`/api/internal/monitor/external`、`/api/internal/monitor/logs` 等地址。

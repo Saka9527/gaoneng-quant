@@ -27,6 +27,10 @@
     {
       "name": "Internal Factors",
       "x-group": "因子"
+    },
+    {
+      "name": "Internal Monitor",
+      "x-group": "监控"
     }
   ],
   "paths": {
@@ -6614,6 +6618,413 @@
                 "$ref": "#/components/schemas/ConstituentsBody"
               }
             }
+          }
+        }
+      }
+    },
+    "/api/internal/monitor/external": {
+      "get": {
+        "tags": [
+          "Internal Monitor"
+        ],
+        "summary": "外部接口监控统计",
+        "description": "返回全部外部接口的调用统计和最近访问记录",
+        "operationId": "monitorExternal",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "外部接口调用统计",
+                      "additionalProperties": true
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {}
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-monitor/monitorExternal",
+          "metadata": {
+            "title": "外部接口监控统计",
+            "sidebarTitle": "外部接口监控统计"
+          }
+        }
+      }
+    },
+    "/api/internal/monitor/logs": {
+      "get": {
+        "tags": [
+          "Internal Monitor"
+        ],
+        "summary": "读取最近日志",
+        "description": "读取回测服务或因子服务的最近日志",
+        "operationId": "monitorLogs",
+        "parameters": [
+          {
+            "name": "service",
+            "in": "query",
+            "required": false,
+            "description": "日志来源。backtest 或 factor，缺省为 backtest",
+            "schema": {
+              "type": "string",
+              "default": "backtest"
+            }
+          },
+          {
+            "name": "lines",
+            "in": "query",
+            "required": false,
+            "description": "返回行数，缺省 200",
+            "schema": {
+              "type": "integer",
+              "default": 200,
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "日志片段",
+                      "properties": {
+                        "service": {
+                          "type": "string",
+                          "description": "日志服务名"
+                        },
+                        "file": {
+                          "type": "string",
+                          "description": "日志文件绝对路径"
+                        },
+                        "lines": {
+                          "type": "integer",
+                          "description": "返回行数"
+                        },
+                        "content": {
+                          "type": "array",
+                          "description": "日志行",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "service": "backtest",
+                      "file": "",
+                      "lines": 0,
+                      "content": []
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "service": "backtest",
+                    "file": "",
+                    "lines": 0,
+                    "content": []
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-monitor/monitorLogs",
+          "metadata": {
+            "title": "读取最近日志",
+            "sidebarTitle": "读取最近日志"
+          }
+        }
+      }
+    },
+    "/api/internal/monitor/status": {
+      "get": {
+        "tags": [
+          "Internal Monitor"
+        ],
+        "summary": "监控与日志组件状态",
+        "description": "返回监控组件状态，以及可供外部采集的地址",
+        "operationId": "monitorStatus",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "监控组件状态",
+                      "properties": {
+                        "prometheus": {
+                          "type": "object",
+                          "description": "Prometheus 连通探测",
+                          "additionalProperties": true
+                        },
+                        "admin": {
+                          "type": "object",
+                          "description": "Spring Boot Admin 连通探测",
+                          "additionalProperties": true
+                        },
+                        "endpoints": {
+                          "type": "object",
+                          "description": "常用监控与日志地址",
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        },
+                        "logFile": {
+                          "type": "string",
+                          "description": "回测服务日志文件绝对路径"
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "prometheus": {
+                        "url": "",
+                        "reachable": false
+                      },
+                      "admin": {
+                        "url": "",
+                        "reachable": false
+                      },
+                      "endpoints": {
+                        "health": "/actuator/health",
+                        "prometheus": "/actuator/prometheus",
+                        "external": "/api/internal/monitor/external",
+                        "logs": "/api/internal/monitor/logs"
+                      },
+                      "logFile": ""
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "prometheus": {
+                      "url": "",
+                      "reachable": false
+                    },
+                    "admin": {
+                      "url": "",
+                      "reachable": false
+                    },
+                    "endpoints": {
+                      "health": "/actuator/health",
+                      "prometheus": "/actuator/prometheus",
+                      "external": "/api/internal/monitor/external",
+                      "logs": "/api/internal/monitor/logs"
+                    },
+                    "logFile": ""
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/internal-monitor/monitorStatus",
+          "metadata": {
+            "title": "监控与日志组件状态",
+            "sidebarTitle": "监控与日志组件状态"
           }
         }
       }

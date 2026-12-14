@@ -49,7 +49,7 @@ curl -X POST http://127.0.0.1:8861/api/internal/universe/market-warmup \
   -d "{\"universeId\":\"all_a\",\"lookbackYears\":3,\"limit\":50}"
 
 # 组合回测
-curl -X POST http://127.0.0.1:8861/api/gnquant/portfolio/run \
+curl -X POST http://127.0.0.1:8861/api/gnquant/quant/run \
   -H "Content-Type: application/json" \
   -d "{\"warmupLimit\":50,\"lookbackYears\":3,\"benchmarkCode\":\"000300\"}"
 
