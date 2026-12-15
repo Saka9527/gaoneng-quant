@@ -1942,8 +1942,8 @@
         "tags": [
           "Internal Ops"
         ],
-        "summary": "从同花顺 stk_corp_ic 刷新板块行业成分到 gn_factor 和 gn_factor_signal",
-        "description": "从同花顺 stk_corp_ic 刷新板块行业成分到 gn_factor 和 gn_factor_signal",
+        "summary": "从同花顺 stk_corp_ic 刷新板块因子字典与成分个数到 gn_factor",
+        "description": "从同花顺 stk_corp_ic 刷新板块因子字典与成分个数到 gn_factor",
         "operationId": "refreshSectors",
         "responses": {
           "200": {

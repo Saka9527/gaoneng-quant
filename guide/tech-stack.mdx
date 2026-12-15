@@ -23,4 +23,4 @@ title: "技术选型"
 | 镜像 | MySQL `gngltdb` | DuckDB 的迁入来源，也是任务和产品表 |
 | 源库 | MySQL `lm_ths_db`，只读 | 同花顺原始表。`quant.ths.mode=ths` 时直接读 |
 | 日 K 缓存 | Caffeine + Redis | 只缓存日 K，键 `quant:bars:`，24 小时 |
-| 选股成分 | `membership.bin` 启动时装入内存 | 区间交并。页面预览仍读 `gn_factor_signal` 最新一日 |
+| 选股成分 | `membership.bin` 启动时装入内存 | 区间交并；日常追新用 `/membership/warmup` |

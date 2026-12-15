@@ -51,14 +51,14 @@ description: "内部刷新、行情同步和回测计算使用的表，不作为
 
 ## 选股服务内部数据
 
-选股服务读取 `gn_factor_signal` 生成成分快照，快照文件为 `membership.bin`。该文件只给内部成分查询使用。
+选股服务使用本地 DuckDB 重算可落地因子，并合并进 `membership.bin` 快照。该文件只给内部成分查询使用；因子信号表 `gn_factor_signal` 已下线。
 
 ## 读写关系
 
 - 内部 `POST /api/internal/product/refresh` 更新动态组合、周期策略和量化策略快照。
-- 内部因子目录读取 `gn_factor` 和 `gn_factor_signal`。内部 `POST /api/internal/product/factor-combo/save` 写入 `gn_factor_combo`。
+- 内部因子目录读取 `gn_factor`。内部 `POST /api/internal/product/factor-combo/save` 写入 `gn_factor_combo`。
 - 内部 `POST /api/internal/portfolio/strategies/refresh` 刷新量化策略收益、持仓、调仓和选股。
-- 内部 `POST /api/internal/sectors/refresh` 从 `stk_corp_ic` 刷新板块成分到 `gn_factor` 和 `gn_factor_signal`。
+- 内部 `POST /api/internal/sectors/refresh` 从 `stk_corp_ic` 刷新板块因子字典与成分个数到 `gn_factor`。
 - 内部预热和 DuckDB 同步写入本地行情表，供回测计算读取。
 - 量化策略运行和周期策略运行的会话、行情快照保存在进程内存中，不落业务表。
 

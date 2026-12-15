@@ -1,9 +1,9 @@
 ---
 title: "gn_factor（因子字典）"
-description: "索引：idx_gn_factor_cat (category_l1, category_l2)，idx_gn_factor_hot (hot_rank)。"
+description: "索引：idx_gn_factor_cat (category_l1, category_l2)。不含涨跌幅、区间收益、热门序。"
 ---
 
-- 说明: 因子字典。板块刷新和因子组合使用这张表
+- 说明: 因子字典（名称、分类、选股逻辑、来源）。板块刷新写入字典与成分个数；涨跌幅和区间收益由其他因子服务维护
 - 引擎: InnoDB
 
 | 字段 | 类型 | 说明 |
@@ -17,9 +17,5 @@ description: "索引：idx_gn_factor_cat (category_l1, category_l2)，idx_gn_fac
 | `status` | varchar(16) | `ONLINE` / `OFFLINE`，默认 ONLINE |
 | `source_type` | varchar(32) | `MANUAL` / `THS_SECTOR` / `THS_FLOW` / `THS_HOTMONEY` / `PROPRIETARY` |
 | `source_ref` | varchar(128) | 外部引用键 |
-| `signal_count` | int | 信号个数 |
-| `day_change_pct` | decimal(12,4) | 当日涨跌幅 |
-| `ret_1w` … `ret_ytd` | decimal(12,4) | 1 周、1 月、3 月、6 月、1 年、今年以来收益 |
-| `hot_rank` | int | 近 5 日涨幅热门排序，越小越热 |
+| `signal_count` | int | 最新信号日成分个数，默认 0 |
 | `updated_at` | datetime(3) | 自动更新 |
-

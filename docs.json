@@ -94,11 +94,7 @@
                   "data/gngltdb/gn_cycle_signal",
                   "data/gngltdb/gn_cycle_backtest",
                   "data/gngltdb/gn_factor_combo",
-                  "data/gngltdb/gn_factor",
-                  "data/gngltdb/gn_factor_signal",
-                  "data/gngltdb/gn_strategy",
-                  "data/gngltdb/gn_strategy_nav",
-                  "data/gngltdb/gn_strategy_position"
+                  "data/gngltdb/gn_factor"
                 ]
               }
             ]
