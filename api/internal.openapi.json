@@ -21,10 +21,6 @@
       "x-group": "产品刷新"
     },
     {
-      "name": "Internal Strategy Run",
-      "x-group": "策略运行行情"
-    },
-    {
       "name": "Internal Factors",
       "x-group": "因子"
     },
@@ -2201,131 +2197,6 @@
         }
       }
     },
-    "/api/internal/strategy-run/quotes": {
-      "post": {
-        "tags": [
-          "Internal Strategy Run"
-        ],
-        "summary": "向默认行情板推送最新价快照",
-        "description": "向默认行情板推送最新价快照",
-        "operationId": "publishQuotes",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "description": "统一响应",
-                  "properties": {
-                    "result": {
-                      "type": "object",
-                      "description": "业务结果",
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
-                          "format": "int32"
-                        },
-                        "msg": {
-                          "type": "string",
-                          "description": "说明。成功时为查询成功"
-                        }
-                      }
-                    },
-                    "data": {
-                      "type": "object",
-                      "description": "行情推送结果",
-                      "properties": {
-                        "accepted": {
-                          "type": "integer",
-                          "description": "接收的行情条数"
-                        },
-                        "available": {
-                          "type": "boolean",
-                          "description": "行情板是否可用"
-                        }
-                      }
-                    }
-                  },
-                  "example": {
-                    "result": {
-                      "code": 0,
-                      "msg": "查询成功"
-                    },
-                    "data": {
-                      "accepted": 0,
-                      "available": true
-                    }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "accepted": 0,
-                    "available": true
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "参数错误",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "接口不存在",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "未预期错误",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/internal-strategy-run/publishQuotes",
-          "metadata": {
-            "title": "推送策略运行行情",
-            "sidebarTitle": "推送策略运行行情"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "description": "行情快照列表",
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/RealtimeQuote"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/internal/product/factors": {
       "get": {
         "tags": [
@@ -4328,54 +4199,6 @@
           "keepAll": {
             "type": "boolean",
             "description": "是否保留全部结果"
-          }
-        }
-      },
-      "RealtimeQuote": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "证券代码"
-          },
-          "lastPrice": {
-            "type": "number",
-            "description": "最新价，未复权",
-            "format": "double"
-          },
-          "open": {
-            "type": "number",
-            "description": "今日开盘，可空",
-            "format": "double"
-          },
-          "high": {
-            "type": "number",
-            "description": "今日迄今最高，可空",
-            "format": "double"
-          },
-          "low": {
-            "type": "number",
-            "description": "今日迄今最低，可空",
-            "format": "double"
-          },
-          "prevClose": {
-            "type": "number",
-            "description": "昨收，可空",
-            "format": "double"
-          },
-          "limitDown": {
-            "type": "number",
-            "description": "跌停价，可空。有值且最新价触及则暂不卖",
-            "format": "double"
-          },
-          "suspended": {
-            "type": "boolean",
-            "description": "停牌或不可交易"
-          },
-          "epochMs": {
-            "type": "integer",
-            "description": "快照时间",
-            "format": "int64"
           }
         }
       },

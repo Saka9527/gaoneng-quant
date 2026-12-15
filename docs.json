@@ -348,14 +348,6 @@
                 ]
               },
               {
-                "group": "策略运行行情",
-                "expanded": false,
-                "openapi": "api/internal.openapi.json",
-                "pages": [
-                  "POST /api/internal/strategy-run/quotes"
-                ]
-              },
-              {
                 "group": "因子",
                 "expanded": false,
                 "openapi": "api/internal.openapi.json",

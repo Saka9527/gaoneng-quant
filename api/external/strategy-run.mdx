@@ -1,7 +1,7 @@
 ---
 title: "策略运行外部接口"
 sidebarTitle: "策略运行"
-description: "量化策略和周期策略分开运行。行情写入只放在内部接口。"
+description: "量化策略和周期策略分开运行。量化策略和周期策略分开运行。"
 ---
 
 会话保存在进程内存中，不落业务表。量化策略和周期策略分开启动、停止和查询，返回结构也分开。
@@ -32,4 +32,3 @@ description: "量化策略和周期策略分开运行。行情写入只放在内
 | POST | `/strategies/{strategyId}/stop` | 停止周期策略运行。`data` 返回 `strategyId`、`stopped` 和 `running` |
 | GET | `/strategies/{strategyId}` | 周期策略运行持仓、待买入信号与已成交记录 |
 
-行情快照由 [内部策略运行接口](/api/internal/strategy-run) 写入。
