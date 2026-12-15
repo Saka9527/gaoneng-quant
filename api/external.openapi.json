@@ -10296,8 +10296,8 @@
         "tags": [
           "External Strategy Run"
         ],
-        "summary": "进行中的量化策略运行会话",
-        "description": "进行中的量化策略运行会话",
+        "summary": "进行中的量化策略",
+        "description": "进行中的量化策略",
         "operationId": "listQuantStrategyRun",
         "responses": {
           "200": {
@@ -10675,8 +10675,8 @@
         "x-mint": {
           "href": "/api-reference/external-strategy-run/listQuantStrategyRun",
           "metadata": {
-            "title": "进行中的量化策略运行",
-            "sidebarTitle": "进行中的量化策略运行"
+            "title": "进行中的量化策略",
+            "sidebarTitle": "进行中的量化策略"
           }
         }
       }
@@ -10686,8 +10686,8 @@
         "tags": [
           "External Strategy Run"
         ],
-        "summary": "按量化策略持仓与交易设置启动策略运行",
-        "description": "按量化策略持仓与交易设置启动策略运行",
+        "summary": "启动量化策略",
+        "description": "启动量化策略",
         "operationId": "startQuantStrategyRun",
         "responses": {
           "200": {
@@ -11110,8 +11110,8 @@
         "x-mint": {
           "href": "/api-reference/external-strategy-run/startQuantStrategyRun",
           "metadata": {
-            "title": "启动量化策略运行",
-            "sidebarTitle": "启动量化策略运行"
+            "title": "启动量化策略",
+            "sidebarTitle": "启动量化策略"
           }
         },
         "parameters": [
@@ -11132,8 +11132,8 @@
         "tags": [
           "External Strategy Run"
         ],
-        "summary": "停止量化策略运行",
-        "description": "停止量化策略运行",
+        "summary": "停止量化策略",
+        "description": "停止量化策略",
         "operationId": "stopQuantStrategyRun",
         "responses": {
           "200": {
@@ -11384,8 +11384,8 @@
         "x-mint": {
           "href": "/api-reference/external-strategy-run/stopQuantStrategyRun",
           "metadata": {
-            "title": "停止量化策略运行",
-            "sidebarTitle": "停止量化策略运行"
+            "title": "停止量化策略",
+            "sidebarTitle": "停止量化策略"
           }
         },
         "parameters": [
@@ -11406,8 +11406,8 @@
         "tags": [
           "External Strategy Run"
         ],
-        "summary": "量化策略运行持仓、待卖原因与已成交记录",
-        "description": "量化策略运行持仓、待卖原因与已成交记录",
+        "summary": "量化策略状态",
+        "description": "量化策略状态",
         "operationId": "quantStrategyRunStatus",
         "responses": {
           "200": {
@@ -11779,8 +11779,8 @@
         "x-mint": {
           "href": "/api-reference/external-strategy-run/quantStrategyRunStatus",
           "metadata": {
-            "title": "量化策略运行状态",
-            "sidebarTitle": "量化策略运行状态"
+            "title": "量化策略状态",
+            "sidebarTitle": "量化策略状态"
           }
         },
         "parameters": [
@@ -11801,8 +11801,8 @@
         "tags": [
           "External Strategy Run"
         ],
-        "summary": "进行中的周期策略运行会话",
-        "description": "进行中的周期策略运行会话",
+        "summary": "进行中的周期策略",
+        "description": "进行中的周期策略",
         "operationId": "listCycleStrategyRun",
         "responses": {
           "200": {
@@ -12186,8 +12186,8 @@
         "x-mint": {
           "href": "/api-reference/external-strategy-run/listCycleStrategyRun",
           "metadata": {
-            "title": "进行中的周期策略运行",
-            "sidebarTitle": "进行中的周期策略运行"
+            "title": "进行中的周期策略",
+            "sidebarTitle": "进行中的周期策略"
           }
         }
       }
@@ -12197,8 +12197,8 @@
         "tags": [
           "External Strategy Run"
         ],
-        "summary": "按周期策略持仓与持股周期启动策略运行",
-        "description": "按周期策略持仓与持股周期启动策略运行",
+        "summary": "启动周期策略",
+        "description": "启动周期策略",
         "operationId": "startCycleStrategyRun",
         "responses": {
           "200": {
@@ -12627,8 +12627,8 @@
         "x-mint": {
           "href": "/api-reference/external-strategy-run/startCycleStrategyRun",
           "metadata": {
-            "title": "启动周期策略运行",
-            "sidebarTitle": "启动周期策略运行"
+            "title": "启动周期策略",
+            "sidebarTitle": "启动周期策略"
           }
         },
         "parameters": [
@@ -12649,8 +12649,8 @@
         "tags": [
           "External Strategy Run"
         ],
-        "summary": "停止周期策略运行",
-        "description": "停止周期策略运行",
+        "summary": "停止周期策略",
+        "description": "停止周期策略",
         "operationId": "stopCycleStrategyRun",
         "responses": {
           "200": {
@@ -12901,8 +12901,8 @@
         "x-mint": {
           "href": "/api-reference/external-strategy-run/stopCycleStrategyRun",
           "metadata": {
-            "title": "停止周期策略运行",
-            "sidebarTitle": "停止周期策略运行"
+            "title": "停止周期策略",
+            "sidebarTitle": "停止周期策略"
           }
         },
         "parameters": [
@@ -12923,8 +12923,8 @@
         "tags": [
           "External Strategy Run"
         ],
-        "summary": "周期策略运行持仓、待买入信号与已成交记录",
-        "description": "周期策略运行持仓、待买入信号与已成交记录",
+        "summary": "周期策略状态",
+        "description": "周期策略状态",
         "operationId": "cycleStrategyRunStatus",
         "responses": {
           "200": {
@@ -13302,8 +13302,8 @@
         "x-mint": {
           "href": "/api-reference/external-strategy-run/cycleStrategyRunStatus",
           "metadata": {
-            "title": "周期策略运行状态",
-            "sidebarTitle": "周期策略运行状态"
+            "title": "周期策略状态",
+            "sidebarTitle": "周期策略状态"
           }
         },
         "parameters": [
