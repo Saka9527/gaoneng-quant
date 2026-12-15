@@ -1,7 +1,7 @@
 ---
 title: "bt_portfolio_strategy（量化策略）"
 sidebarTitle: "bt_portfolio_strategy（量化策略）"
-description: "索引：idx_bt_ps_user (user_id, created_at)。"
+description: "索引：idx_bt_ps_created (created_at)。用户归属由其他项目按策略编号维护，本表不存 user_id。"
 ---
 
 - 说明: 量化策略的交易模型和因子组合，以及创建以来收益日更快照。保存时写入配置并立刻回测。刷新失败不覆盖上一份成功结果
@@ -10,14 +10,13 @@ description: "索引：idx_bt_ps_user (user_id, created_at)。"
 | 字段 | 类型 | 说明 |
 |------|------|------|
 | `strategy_id` | varchar(64) PK | 组合策略 ID |
-| `user_id` | varchar(64) | 用户标识 |
 | `name` | varchar(128) | 策略名称，最多 10 字 |
 | `description` | varchar(128) | 策略描述，最多 50 字 |
-| `config_json` | mediumtext | 交易模型 JSON |
-| `factor_combo_json` | mediumtext | 因子组合 JSON，刷新时按日拉取成分 |
-| `created_at` | bigint | 创建时间 epoch ms |
+| `config_json` | mediumtext | 交易模型 `PortfolioTradeConfig` JSON |
+| `factor_combo_json` | mediumtext | 选股条件 `StockSet` JSON；凌晨刷新用它拉按日成分 |
+| `created_at` | datetime(3) | 创建时间（收益窗口起点） |
 | `updated_at` | datetime(3) | 自动更新 |
-| `last_run_at` | bigint | 最近一次回测完成时间 |
+| `last_run_at` | datetime(3) | 最近一次回测完成时间 |
 | `last_status` | varchar(16) | `SUCCESS` / `FAILED` |
 | `last_error` | varchar(2000) | 最近一次失败原因 |
 | `as_of_date` | date | 最近一次回测截止日 |

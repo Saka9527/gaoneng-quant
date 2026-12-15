@@ -1,6 +1,6 @@
 ---
 title: "bt_job（回测任务）"
-description: "bt_job"
+description: "索引：idx_bt_job_created (created_at)，idx_bt_job_status (status)，idx_bt_job_dataset (dataset_id)，idx_bt_job_user (user_id, created_at)。"
 ---
 
 - 说明: 回测任务与结果
@@ -13,12 +13,12 @@ description: "bt_job"
 | `job_id` | varchar(64) PK | 任务 ID，如 `bt_xxxx` |
 | `status` | varchar(16) | PENDING / RUNNING / SUCCESS / FAILED |
 | `client_request_id` | varchar(128) | 客户端透传 |
-| `user_id` | varchar(64) | 用户标识。本服务不保存用户信息，按策略或任务编号取数 |
+| `user_id` | varchar(64) | 发起用户，来自请求头 `X-User-Id` |
 | `dataset_id` | varchar(128) | 组合任务里是股票池或因子组合标识，不再登记单票数据集 |
 | `strategy` | varchar(32) | 买入信号代码，如 `SMA_GOLDEN`、`UNIVERSE_RANK` |
 | `request_json` | mediumtext | 完整请求 |
-| `result_json` | longtext | 成功时的摘要 JSON。字段见 [同步量化回测预览](/api/external/portfolio)。曲线和成交是空数组 |
+| `result_json` | longtext | 成功时的摘要 JSON。字段见 [同步量化回测](/api/external/portfolio)。曲线和成交是空数组 |
 | `error_message` | varchar(2000) | 失败原因 |
-| `created_at` | bigint | epoch ms |
-| `finished_at` | bigint | epoch ms |
+| `created_at` | datetime(3) | 创建时间 |
+| `finished_at` | datetime(3) | 结束时间 |
 | `updated_at` | datetime(3) | 自动更新 |
