@@ -2697,58 +2697,7 @@
                           "type": "array",
                           "description": "本页记录",
                           "items": {
-                            "type": "object",
-                            "description": "周期回测的一笔交易",
-                            "properties": {
-                              "holdingPeriodDays": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              },
-                              "code": {
-                                "type": "string",
-                                "description": "证券代码"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "证券名称"
-                              },
-                              "buyDate": {
-                                "type": "string",
-                                "description": "买入日期"
-                              },
-                              "buyTime": {
-                                "type": "string",
-                                "description": "买入时刻"
-                              },
-                              "sellDate": {
-                                "type": "string",
-                                "description": "卖出日期，未平仓为空"
-                              },
-                              "sellTime": {
-                                "type": "string",
-                                "description": "卖出时刻，未平仓为空"
-                              },
-                              "buyPrice": {
-                                "type": "number",
-                                "description": "买入价"
-                              },
-                              "sellPrice": {
-                                "type": "number",
-                                "description": "卖出价，未平仓为空"
-                              },
-                              "costPrice": {
-                                "type": "number",
-                                "description": "成本价"
-                              },
-                              "returnPct": {
-                                "type": "number",
-                                "description": "单次收益率，未平仓为空"
-                              },
-                              "closed": {
-                                "type": "boolean",
-                                "description": "是否已平仓"
-                              }
-                            }
+                            "$ref": "#/components/schemas/CycleTradeItem"
                           }
                         }
                       }
@@ -2768,9 +2717,7 @@
                           "holdingPeriodDays": 0,
                           "code": "",
                           "name": "",
-                          "buyDate": "",
                           "buyTime": "",
-                          "sellDate": "",
                           "sellTime": "",
                           "buyPrice": 0,
                           "sellPrice": 0,
@@ -4713,58 +4660,7 @@
                           "type": "array",
                           "description": "本页记录",
                           "items": {
-                            "type": "object",
-                            "description": "周期回测的一笔交易",
-                            "properties": {
-                              "holdingPeriodDays": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              },
-                              "code": {
-                                "type": "string",
-                                "description": "证券代码"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "证券名称"
-                              },
-                              "buyDate": {
-                                "type": "string",
-                                "description": "买入日期"
-                              },
-                              "buyTime": {
-                                "type": "string",
-                                "description": "买入时刻"
-                              },
-                              "sellDate": {
-                                "type": "string",
-                                "description": "卖出日期，未平仓为空"
-                              },
-                              "sellTime": {
-                                "type": "string",
-                                "description": "卖出时刻，未平仓为空"
-                              },
-                              "buyPrice": {
-                                "type": "number",
-                                "description": "买入价"
-                              },
-                              "sellPrice": {
-                                "type": "number",
-                                "description": "卖出价，未平仓为空"
-                              },
-                              "costPrice": {
-                                "type": "number",
-                                "description": "成本价"
-                              },
-                              "returnPct": {
-                                "type": "number",
-                                "description": "单次收益率，未平仓为空"
-                              },
-                              "closed": {
-                                "type": "boolean",
-                                "description": "是否已平仓"
-                              }
-                            }
+                            "$ref": "#/components/schemas/CycleTradeItem"
                           }
                         }
                       }
@@ -4784,9 +4680,7 @@
                           "holdingPeriodDays": 0,
                           "code": "",
                           "name": "",
-                          "buyDate": "",
                           "buyTime": "",
-                          "sellDate": "",
                           "sellTime": "",
                           "buyPrice": 0,
                           "sellPrice": 0,
@@ -15270,8 +15164,8 @@
         "tags": [
           "External Cycle Engine"
         ],
-        "summary": "周期策略回测元数据，含预设持股周期",
-        "description": "周期策略回测元数据，含预设持股周期",
+        "summary": "周期回测元数据",
+        "description": "持股周期预设与约束",
         "operationId": "cycleMeta",
         "responses": {
           "200": {
@@ -15298,42 +15192,7 @@
                       }
                     },
                     "data": {
-                      "type": "object",
-                      "description": "周期回测参数选项",
-                      "properties": {
-                        "holdingPeriods": {
-                          "type": "array",
-                          "description": "预设持股周期",
-                          "items": {
-                            "type": "integer",
-                            "description": "持股天数"
-                          }
-                        },
-                        "maxHoldingPeriods": {
-                          "type": "integer",
-                          "description": "最多可选的持股周期数"
-                        },
-                        "minHoldingPeriodDays": {
-                          "type": "integer",
-                          "description": "自定义持股天数下限"
-                        },
-                        "maxHoldingPeriodDays": {
-                          "type": "integer",
-                          "description": "自定义持股天数上限"
-                        },
-                        "defaultLookbackYears": {
-                          "type": "integer",
-                          "description": "默认回看年数"
-                        },
-                        "buyTiming": {
-                          "type": "string",
-                          "description": "买入时点，NEXT_OPEN 表示次一交易日开盘"
-                        },
-                        "sellTiming": {
-                          "type": "string",
-                          "description": "卖出时点，HOLD_PERIOD_OPEN 表示持股期满后的开盘"
-                        }
-                      }
+                      "$ref": "#/components/schemas/CycleMetaView"
                     }
                   },
                   "example": {
@@ -15343,14 +15202,19 @@
                     },
                     "data": {
                       "holdingPeriods": [
-                        0
+                        1,
+                        2,
+                        3,
+                        5,
+                        10,
+                        20,
+                        30,
+                        60
                       ],
-                      "maxHoldingPeriods": 0,
-                      "minHoldingPeriodDays": 0,
-                      "maxHoldingPeriodDays": 0,
-                      "defaultLookbackYears": 0,
-                      "buyTiming": "",
-                      "sellTiming": ""
+                      "maxHoldingPeriods": 8,
+                      "minHoldingPeriodDays": 1,
+                      "maxHoldingPeriodDays": 99,
+                      "defaultLookbackYears": 1
                     }
                   }
                 }
@@ -15670,58 +15534,7 @@
                           "type": "array",
                           "description": "历史交易明细",
                           "items": {
-                            "type": "object",
-                            "description": "周期回测的一笔交易",
-                            "properties": {
-                              "holdingPeriodDays": {
-                                "type": "integer",
-                                "description": "持股天数"
-                              },
-                              "code": {
-                                "type": "string",
-                                "description": "证券代码"
-                              },
-                              "name": {
-                                "type": "string",
-                                "description": "证券名称"
-                              },
-                              "buyDate": {
-                                "type": "string",
-                                "description": "买入日期"
-                              },
-                              "buyTime": {
-                                "type": "string",
-                                "description": "买入时刻"
-                              },
-                              "sellDate": {
-                                "type": "string",
-                                "description": "卖出日期，未平仓为空"
-                              },
-                              "sellTime": {
-                                "type": "string",
-                                "description": "卖出时刻，未平仓为空"
-                              },
-                              "buyPrice": {
-                                "type": "number",
-                                "description": "买入价"
-                              },
-                              "sellPrice": {
-                                "type": "number",
-                                "description": "卖出价，未平仓为空"
-                              },
-                              "costPrice": {
-                                "type": "number",
-                                "description": "成本价"
-                              },
-                              "returnPct": {
-                                "type": "number",
-                                "description": "单次收益率，未平仓为空"
-                              },
-                              "closed": {
-                                "type": "boolean",
-                                "description": "是否已平仓"
-                              }
-                            }
+                            "$ref": "#/components/schemas/CycleTradeItem"
                           }
                         }
                       }
@@ -15773,9 +15586,7 @@
                           "holdingPeriodDays": 0,
                           "code": "",
                           "name": "",
-                          "buyDate": "",
                           "buyTime": "",
-                          "sellDate": "",
                           "sellTime": "",
                           "buyPrice": 0,
                           "sellPrice": 0,
@@ -17174,58 +16985,7 @@
                 "type": "array",
                 "description": "历史交易明细",
                 "items": {
-                  "type": "object",
-                  "description": "周期回测的一笔交易",
-                  "properties": {
-                    "holdingPeriodDays": {
-                      "type": "integer",
-                      "description": "持股天数"
-                    },
-                    "code": {
-                      "type": "string",
-                      "description": "证券代码"
-                    },
-                    "name": {
-                      "type": "string",
-                      "description": "证券名称"
-                    },
-                    "buyDate": {
-                      "type": "string",
-                      "description": "买入日期"
-                    },
-                    "buyTime": {
-                      "type": "string",
-                      "description": "买入时刻"
-                    },
-                    "sellDate": {
-                      "type": "string",
-                      "description": "卖出日期，未平仓为空"
-                    },
-                    "sellTime": {
-                      "type": "string",
-                      "description": "卖出时刻，未平仓为空"
-                    },
-                    "buyPrice": {
-                      "type": "number",
-                      "description": "买入价"
-                    },
-                    "sellPrice": {
-                      "type": "number",
-                      "description": "卖出价，未平仓为空"
-                    },
-                    "costPrice": {
-                      "type": "number",
-                      "description": "成本价"
-                    },
-                    "returnPct": {
-                      "type": "number",
-                      "description": "单次收益率，未平仓为空"
-                    },
-                    "closed": {
-                      "type": "boolean",
-                      "description": "是否已平仓"
-                    }
-                  }
+                  "$ref": "#/components/schemas/CycleTradeItem"
                 }
               }
             }
@@ -17490,58 +17250,7 @@
                 "type": "array",
                 "description": "历史交易明细",
                 "items": {
-                  "type": "object",
-                  "description": "周期回测的一笔交易",
-                  "properties": {
-                    "holdingPeriodDays": {
-                      "type": "integer",
-                      "description": "持股天数"
-                    },
-                    "code": {
-                      "type": "string",
-                      "description": "证券代码"
-                    },
-                    "name": {
-                      "type": "string",
-                      "description": "证券名称"
-                    },
-                    "buyDate": {
-                      "type": "string",
-                      "description": "买入日期"
-                    },
-                    "buyTime": {
-                      "type": "string",
-                      "description": "买入时刻"
-                    },
-                    "sellDate": {
-                      "type": "string",
-                      "description": "卖出日期，未平仓为空"
-                    },
-                    "sellTime": {
-                      "type": "string",
-                      "description": "卖出时刻，未平仓为空"
-                    },
-                    "buyPrice": {
-                      "type": "number",
-                      "description": "买入价"
-                    },
-                    "sellPrice": {
-                      "type": "number",
-                      "description": "卖出价，未平仓为空"
-                    },
-                    "costPrice": {
-                      "type": "number",
-                      "description": "成本价"
-                    },
-                    "returnPct": {
-                      "type": "number",
-                      "description": "单次收益率，未平仓为空"
-                    },
-                    "closed": {
-                      "type": "boolean",
-                      "description": "是否已平仓"
-                    }
-                  }
+                  "$ref": "#/components/schemas/CycleTradeItem"
                 }
               }
             }
@@ -18329,14 +18038,16 @@
             "description": "最优平均涨幅"
           },
           "bestAvgPeriod": {
-            "description": "最优平均涨幅对应的持股天数"
+            "description": "最优平均涨幅对应的持股天数",
+            "type": "integer"
           },
           "bestWinRate": {
             "type": "number",
             "description": "最大上涨概率"
           },
           "bestWinPeriod": {
-            "description": "最大上涨概率对应的持股天数"
+            "description": "最大上涨概率对应的持股天数",
+            "type": "integer"
           },
           "cumReturn": {
             "type": "number",
@@ -18718,6 +18429,81 @@
             "lookbackYears": 3,
             "benchmarkCode": "000300",
             "positionMode": "TRADE"
+          }
+        }
+      },
+      "CycleTradeItem": {
+        "type": "object",
+        "description": "周期回测成交明细",
+        "properties": {
+          "holdingPeriodDays": {
+            "type": "integer",
+            "description": "持股周期（天）"
+          },
+          "code": {
+            "type": "string",
+            "description": "证券代码"
+          },
+          "name": {
+            "type": "string",
+            "description": "证券简称"
+          },
+          "buyTime": {
+            "type": "string",
+            "description": "买入时间，YYYY-MM-DD HH:mm"
+          },
+          "sellTime": {
+            "type": "string",
+            "description": "卖出时间，YYYY-MM-DD HH:mm；未平仓为空"
+          },
+          "buyPrice": {
+            "type": "number",
+            "description": "买入价"
+          },
+          "sellPrice": {
+            "type": "number",
+            "description": "卖出价；未平仓为空"
+          },
+          "costPrice": {
+            "type": "number",
+            "description": "成本价"
+          },
+          "returnPct": {
+            "type": "number",
+            "description": "收益率（%）；未平仓为空"
+          },
+          "closed": {
+            "type": "boolean",
+            "description": "是否已平仓"
+          }
+        }
+      },
+      "CycleMetaView": {
+        "type": "object",
+        "description": "周期策略回测元数据",
+        "properties": {
+          "holdingPeriods": {
+            "type": "array",
+            "description": "持股周期预设（天）",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "maxHoldingPeriods": {
+            "type": "integer",
+            "description": "最大持股周期个数"
+          },
+          "minHoldingPeriodDays": {
+            "type": "integer",
+            "description": "最短持股周期天数"
+          },
+          "maxHoldingPeriodDays": {
+            "type": "integer",
+            "description": "最长持股周期天数"
+          },
+          "defaultLookbackYears": {
+            "type": "integer",
+            "description": "默认回看年数"
           }
         }
       }

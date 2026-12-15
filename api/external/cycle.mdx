@@ -20,8 +20,6 @@ description: "周期策略：多持股周期并行回测。与量化回测分开
 | `minHoldingPeriodDays` | 1 |
 | `maxHoldingPeriodDays` | 99 |
 | `defaultLookbackYears` | 1 |
-| `buyTiming` | `NEXT_OPEN`，因子组合成员信号日的次一交易日开盘买入 |
-| `sellTiming` | `HOLD_PERIOD_OPEN`，买入日后第 N 个交易日开盘卖出 |
 
 `calcType` 为 `0` 时取交集，为 `1` 时取并集。分组内 `isExclude` 为 `1` 时排除该因子命中的股票。
 
