@@ -373,7 +373,6 @@
                 "openapi": "api/factor-service.openapi.json",
                 "pages": [
                   "POST /api/internal/constituents",
-                  "POST /api/internal/preview",
                   "GET /api/internal/membership/status",
                   "POST /api/internal/membership/rebuild"
                 ]
