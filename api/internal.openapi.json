@@ -18,7 +18,7 @@
     },
     {
       "name": "Internal Product",
-      "x-group": "产品刷新"
+      "x-group": "策略刷新"
     },
     {
       "name": "Internal Factors",
@@ -2114,7 +2114,7 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "产品快照刷新结果",
+                      "description": "策略快照刷新结果",
                       "properties": {
                         "combos": {
                           "type": "integer",
@@ -2191,8 +2191,8 @@
         "x-mint": {
           "href": "/api-reference/internal-product/refreshProduct",
           "metadata": {
-            "title": "刷新产品快照",
-            "sidebarTitle": "刷新产品快照"
+            "title": "刷新策略快照",
+            "sidebarTitle": "刷新策略快照"
           }
         }
       }

@@ -340,7 +340,7 @@
                 ]
               },
               {
-                "group": "产品刷新",
+                "group": "策略刷新",
                 "expanded": false,
                 "openapi": "api/internal.openapi.json",
                 "pages": [
