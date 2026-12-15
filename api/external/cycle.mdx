@@ -23,6 +23,6 @@ description: "周期策略：多持股周期并行回测。与量化回测分开
 | `buyTiming` | `NEXT_OPEN`，因子组合成员信号日的次一交易日开盘买入 |
 | `sellTiming` | `HOLD_PERIOD_OPEN`，买入日后第 N 个交易日开盘卖出 |
 
-`POST /run` 须提供多因子选股条件 `calcType`、`gltFactorGroupItemList`、`start`；按日成分由多因子服务计算，请求不要传 `dailySelections`。`calcType` 为 `0` 时取交集，为 `1` 时取并集。分组内 `isExclude` 为 `1` 时排除该因子命中的股票。
+`calcType` 为 `0` 时取交集，为 `1` 时取并集。分组内 `isExclude` 为 `1` 时排除该因子命中的股票。
 
 已保存的周期回测和周期策略由 [周期策略](/api/external/cycle-strategy) 读写。

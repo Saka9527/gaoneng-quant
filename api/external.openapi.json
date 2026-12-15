@@ -1028,7 +1028,7 @@
           "External Product"
         ],
         "summary": "热门量化策略",
-        "description": "热门量化策略。成功 data 为 QuantCard 数组。",
+        "description": "热门量化策略",
         "operationId": "hotQuant",
         "responses": {
           "200": {
@@ -2184,7 +2184,7 @@
           "External Product"
         ],
         "summary": "周期回测详情",
-        "description": "读取周期回测详情。成功 data 为 CycleBacktestDetail；保存接口返回同一模型。",
+        "description": "周期回测详情",
         "operationId": "cycleBacktest",
         "responses": {
           "200": {
@@ -2380,7 +2380,7 @@
           "External Product"
         ],
         "summary": "更新周期回测参数（不重跑，只返回更新状态）",
-        "description": "更新周期回测名称与参数（不重跑）。请求体复用 CycleSaveRequest；成功 data 为 BacktestUpdateAck。",
+        "description": "更新周期回测参数",
         "operationId": "updateCycleBacktest",
         "responses": {
           "200": {
@@ -3006,7 +3006,7 @@
           "External Product"
         ],
         "summary": "按策略编号读取周期策略",
-        "description": "按编号读取周期策略列表。成功 data 为 CycleCard 数组；广场接口复用同一卡片模型。",
+        "description": "按策略编号读取周期策略",
         "operationId": "listCycleStrategies",
         "responses": {
           "200": {
@@ -3213,7 +3213,7 @@
           "External Product"
         ],
         "summary": "策略广场中的周期策略",
-        "description": "策略广场周期策略列表。成功 data 复用 CycleCard（与策略列表相同）。",
+        "description": "策略广场中的周期策略",
         "operationId": "cyclePlaza",
         "responses": {
           "200": {
@@ -3600,7 +3600,7 @@
           "External Product"
         ],
         "summary": "更新周期策略参数",
-        "description": "更新周期策略。请求体复用 CycleStrategyRequest；成功 data 为 StrategyOpAck。",
+        "description": "更新周期策略",
         "operationId": "updateCycleStrategy",
         "responses": {
           "200": {
@@ -3889,7 +3889,7 @@
           "External Product"
         ],
         "summary": "公开或撤销公开周期策略",
-        "description": "设置公开标记。成功 data 为 StrategyOpAck。",
+        "description": "公开或撤销公开",
         "operationId": "cyclePublic",
         "responses": {
           "200": {
@@ -4147,7 +4147,7 @@
           "External Product"
         ],
         "summary": "分享或撤销分享周期策略",
-        "description": "设置分享标记。成功 data 为 StrategyOpAck。",
+        "description": "分享或撤销分享",
         "operationId": "cycleShare",
         "responses": {
           "200": {
@@ -5272,7 +5272,7 @@
           "External Product"
         ],
         "summary": "量化回测详情",
-        "description": "读取量化回测详情。成功 data 为 QuantBacktestDetail；保存接口返回同一模型。",
+        "description": "量化回测详情",
         "operationId": "quantBacktest",
         "responses": {
           "200": {
@@ -5468,7 +5468,7 @@
           "External Product"
         ],
         "summary": "更新量化回测参数（不重跑，只返回更新状态）",
-        "description": "更新量化回测名称与参数（不重跑）。请求体复用 QuantSaveRequest；成功 data 为 BacktestUpdateAck。",
+        "description": "更新量化回测参数",
         "operationId": "updateQuantBacktest",
         "responses": {
           "200": {
@@ -5739,7 +5739,7 @@
         ],
         "requestBody": {
           "required": true,
-          "description": "名称、交易配置，以及同级 StockSet（calcType/gltFactorGroupItemList/start）",
+          "description": "名称与交易配置",
           "content": {
             "application/json": {
               "schema": {
@@ -5756,7 +5756,7 @@
           "External Product"
         ],
         "summary": "按策略编号读取量化策略",
-        "description": "按编号读取量化策略列表。成功 data 为 QuantCard 数组；广场与热门列表复用同一卡片模型。",
+        "description": "按策略编号读取量化策略",
         "operationId": "listQuantStrategies",
         "responses": {
           "200": {
@@ -5963,7 +5963,7 @@
           "External Product"
         ],
         "summary": "策略广场中的量化策略",
-        "description": "策略广场量化策略列表。成功 data 复用 QuantCard。",
+        "description": "策略广场中的量化策略",
         "operationId": "quantPlaza",
         "responses": {
           "200": {
@@ -6350,7 +6350,7 @@
           "External Product"
         ],
         "summary": "更新量化策略",
-        "description": "更新量化策略。请求体复用 QuantStrategyRequest；成功 data 为 StrategyOpAck。",
+        "description": "更新量化策略",
         "operationId": "updateQuantStrategy",
         "responses": {
           "200": {
@@ -6640,7 +6640,7 @@
           "External Product"
         ],
         "summary": "公开或撤销公开量化策略",
-        "description": "设置公开标记。成功 data 为 StrategyOpAck。",
+        "description": "公开或撤销公开",
         "operationId": "quantPublic",
         "responses": {
           "200": {
@@ -6898,7 +6898,7 @@
           "External Product"
         ],
         "summary": "分享或撤销分享量化策略",
-        "description": "设置分享标记。成功 data 为 StrategyOpAck。",
+        "description": "分享或撤销分享",
         "operationId": "quantShare",
         "responses": {
           "200": {
@@ -9348,7 +9348,7 @@
           "External Product"
         ],
         "summary": "搜索热门推荐",
-        "description": "搜索未输入时的热门推荐。data 含 hotQuant、hotCycle、hotCombos、hotBoards。",
+        "description": "搜索未输入时的热门推荐",
         "operationId": "searchHome",
         "responses": {
           "200": {
@@ -9535,7 +9535,7 @@
           "External Product"
         ],
         "summary": "搜索",
-        "description": "搜索量化策略、周期策略、动态组合和榜单策略。未输入关键词时复用热门推荐结构。",
+        "description": "搜索量化策略、周期策略、动态组合和榜单策略",
         "operationId": "search",
         "responses": {
           "200": {
@@ -13333,7 +13333,7 @@
           "External Product"
         ],
         "summary": "保存量化回测",
-        "description": "保存量化回测。请求体复用 QuantSaveRequest；成功 data 复用 QuantBacktestDetail（与回测详情相同）。",
+        "description": "保存量化回测",
         "operationId": "saveQuantBacktest",
         "responses": {
           "200": {
@@ -13582,7 +13582,7 @@
         },
         "requestBody": {
           "required": true,
-          "description": "名称、交易配置，以及同级 StockSet（calcType/gltFactorGroupItemList/start）",
+          "description": "名称与交易配置",
           "content": {
             "application/json": {
               "schema": {
@@ -13599,7 +13599,7 @@
           "External Product"
         ],
         "summary": "保存量化策略",
-        "description": "保存量化策略。请求体复用 QuantStrategyRequest；成功 data 为 StrategyOpAck。",
+        "description": "保存量化策略",
         "operationId": "saveQuantStrategy",
         "responses": {
           "200": {
@@ -13878,7 +13878,7 @@
           "External Product"
         ],
         "summary": "保存周期回测",
-        "description": "保存周期回测。请求体复用 CycleSaveRequest；成功 data 复用 CycleBacktestDetail（与回测详情相同）。",
+        "description": "保存周期回测",
         "operationId": "saveCycleBacktest",
         "responses": {
           "200": {
@@ -14127,7 +14127,7 @@
           "External Product"
         ],
         "summary": "保存周期策略",
-        "description": "保存周期策略。请求体复用 CycleStrategyRequest；成功 data 为 StrategyOpAck。",
+        "description": "保存周期策略",
         "operationId": "saveCycleStrategy",
         "responses": {
           "200": {
@@ -14405,7 +14405,7 @@
           "External Quant Engine"
         ],
         "summary": "交易模型配置",
-        "description": "交易模型的可选项和默认配置。positionMode 仅含 id/label/tip；回看年数见 lookbackPresets，对比指数见 benchmarks。",
+        "description": "交易模型的可选项和默认配置",
         "operationId": "portfolioMeta",
         "responses": {
           "200": {
@@ -14661,8 +14661,8 @@
         "tags": [
           "External Quant Engine"
         ],
-        "summary": "同步组合回测预览；须提供 StockSet，按多因子成分回测",
-        "description": "同步量化回测预览。请求体为交易配置 + 同级 StockSet（calcType/gltFactorGroupItemList/start）；按日成分由多因子服务计算，不接受 。摘要写入 bt_job，成交不落库。",
+        "summary": "同步量化回测预览",
+        "description": "同步量化回测预览。摘要写入 bt_job，成交不落库。",
         "operationId": "portfolioRun",
         "responses": {
           "200": {
@@ -15184,11 +15184,11 @@
         },
         "requestBody": {
           "required": true,
-          "description": "交易配置 + StockSet 选股字段（calcType/gltFactorGroupItemList/start）",
+          "description": "交易配置",
           "content": {
             "application/json": {
               "schema": {
-                "description": "量化回测请求：交易配置与 StockSet 同级。不接受 dailySelections。",
+                "description": "量化回测请求",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/PortfolioTradeConfig"
@@ -15517,8 +15517,8 @@
         "tags": [
           "External Cycle Engine"
         ],
-        "summary": "同步周期策略回测；须提供 StockSet",
-        "description": "一次计算多个持股周期。须提供 StockSet（calcType/gltFactorGroupItemList）；按日成分由多因子服务计算，请求不要传 。",
+        "summary": "同步周期策略回测预览",
+        "description": "同步周期策略回测预览，一次计算多个持股周期。",
         "operationId": "cycleRun",
         "responses": {
           "200": {
@@ -15996,7 +15996,7 @@
         },
         "requestBody": {
           "required": true,
-          "description": "周期回测配置（含 StockSet 选股字段）",
+          "description": "周期回测配置",
           "content": {
             "application/json": {
               "schema": {
@@ -16091,7 +16091,7 @@
       },
       "PortfolioTradeConfig": {
         "type": "object",
-        "description": "交易配置。选股由请求中的 StockSet（calcType/gltFactorGroupItemList/start）在运行时展开为按日成分；不接受 。shortMa/longMa/limitRules/excludeSt/印花税取目录默认，不接受请求覆盖。",
+        "description": "量化交易配置",
         "properties": {
           "lookbackYears": {
             "type": "integer",
@@ -16202,7 +16202,7 @@
       },
       "CycleTradeConfig": {
         "type": "object",
-        "description": "周期策略回测请求。须提供 StockSet（calcType/gltFactorGroupItemList/start）；按日成分由多因子服务按回测窗口计算，请求不要传 。",
+        "description": "周期策略回测请求",
         "properties": {
           "startDate": {
             "type": "string",
@@ -16285,7 +16285,7 @@
             ]
           }
         },
-        "description": "保存/更新周期回测：name、config。选股条件在 config 的 StockSet 字段中；不接受 dailySelections。"
+        "description": "保存/更新周期回测"
       },
       "CycleStrategyRequest": {
         "type": "object",
@@ -16317,7 +16317,7 @@
             ]
           }
         },
-        "description": "保存/更新周期策略。name 最多 10 字、description 最多 50 字；选股条件写在 config 的 calcType/gltFactorGroupItemList/start。新建时 publicFlag/shareFlag 缺省为 true。",
+        "description": "保存/更新周期策略。name 最多 10 字、description 最多 50 字；新建时 publicFlag/shareFlag 缺省为 true。",
         "example": {
           "name": "我的周期策略",
           "description": "多持股周期并行",
@@ -16406,7 +16406,7 @@
             "format": "int32"
           }
         },
-        "description": "保存/更新量化回测：name、config，以及同级 StockSet 选股字段。按日成分运行时计算，不接受 dailySelections。"
+        "description": "保存/更新量化回测"
       },
       "QuantStrategyRequest": {
         "type": "object",
@@ -16480,7 +16480,7 @@
             "format": "int32"
           }
         },
-        "description": "保存/更新量化策略。name 最多 10 字、description 最多 50 字；config 为交易模型；选股条件为同级 calcType/gltFactorGroupItemList/start。新建时 publicFlag/shareFlag 缺省为 true。",
+        "description": "保存/更新量化策略。name 最多 10 字、description 最多 50 字；新建时 publicFlag/shareFlag 缺省为 true。",
         "example": {
           "name": "我的量化策略",
           "description": "双均线金叉选股",
@@ -16887,7 +16887,7 @@
       },
       "StockSet": {
         "type": "object",
-        "description": "多因子分组选股（与 docs/stock_set.json 一致）。周期：写在 config 内；量化：与 config 同级。",
+        "description": "多因子分组选股",
         "properties": {
           "calcType": {
             "type": "string",
@@ -18264,7 +18264,7 @@
           },
           "stockSet": {
             "type": "object",
-            "description": "多因子组合选股条件。保存了因子分组时返回该结构",
+            "description": "多因子组合保存了因子分组时返回该结构",
             "properties": {
               "calcType": {
                 "type": "string",

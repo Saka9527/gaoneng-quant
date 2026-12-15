@@ -2887,7 +2887,7 @@
         },
         "requestBody": {
           "required": true,
-          "description": "多因子组合选股条件",
+          "description": "多因子组合",
           "content": {
             "application/json": {
               "schema": {
@@ -3100,7 +3100,7 @@
                     },
                     "data": {
                       "type": "object",
-                      "description": "按日成分",
+                      "description": "",
                       "properties": {
                         "from": {
                           "type": "string",
@@ -4489,7 +4489,7 @@
       },
       "StockSet": {
         "type": "object",
-        "description": "多因子组合选股条件",
+        "description": "多因子组合",
         "properties": {
           "calcType": {
             "type": "string",
