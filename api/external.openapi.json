@@ -10677,8 +10677,7 @@
           "metadata": {
             "title": "进行中的量化策略运行",
             "sidebarTitle": "进行中的量化策略运行"
-          },
-          "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情中的成交信号推送。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/paper-list.png\" alt=\"量化策略详情中的成交信号推送\" /></div>"
+          }
         }
       }
     },
@@ -11113,8 +11112,7 @@
           "metadata": {
             "title": "启动量化策略运行",
             "sidebarTitle": "启动量化策略运行"
-          },
-          "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情中的成交信号推送。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/paper-start.png\" alt=\"量化策略详情中的成交信号推送\" /></div>"
+          }
         },
         "parameters": [
           {
@@ -11388,8 +11386,7 @@
           "metadata": {
             "title": "停止量化策略运行",
             "sidebarTitle": "停止量化策略运行"
-          },
-          "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情中的成交信号推送。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/paper-stop.png\" alt=\"量化策略详情中的成交信号推送\" /></div>"
+          }
         },
         "parameters": [
           {
@@ -11784,8 +11781,7 @@
           "metadata": {
             "title": "量化策略运行状态",
             "sidebarTitle": "量化策略运行状态"
-          },
-          "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情中的成交信号推送。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/paper-status.png\" alt=\"量化策略详情中的成交信号推送\" /></div>"
+          }
         },
         "parameters": [
           {
@@ -12192,8 +12188,7 @@
           "metadata": {
             "title": "进行中的周期策略运行",
             "sidebarTitle": "进行中的周期策略运行"
-          },
-          "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情中的成交信号推送。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/paper-list.png\" alt=\"量化策略详情中的成交信号推送\" /></div>"
+          }
         }
       }
     },
@@ -12634,8 +12629,7 @@
           "metadata": {
             "title": "启动周期策略运行",
             "sidebarTitle": "启动周期策略运行"
-          },
-          "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情中的成交信号推送。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/paper-start.png\" alt=\"量化策略详情中的成交信号推送\" /></div>"
+          }
         },
         "parameters": [
           {
@@ -12909,8 +12903,7 @@
           "metadata": {
             "title": "停止周期策略运行",
             "sidebarTitle": "停止周期策略运行"
-          },
-          "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情中的成交信号推送。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/paper-stop.png\" alt=\"量化策略详情中的成交信号推送\" /></div>"
+          }
         },
         "parameters": [
           {
@@ -13311,8 +13304,7 @@
           "metadata": {
             "title": "周期策略运行状态",
             "sidebarTitle": "周期策略运行状态"
-          },
-          "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情中的成交信号推送。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/paper-status.png\" alt=\"量化策略详情中的成交信号推送\" /></div>"
+          }
         },
         "parameters": [
           {
