@@ -4,8 +4,6 @@ sidebarTitle: "外部表"
 description: "外部接口按策略编号、回测编号或组合编号读写的业务表，库为 gngltdb。"
 ---
 
-这些表由外部接口读写，返回给产品端。内部行情表不在本页。
-
 | 表 | 用途 | 外部接口 |
 |----|------|----------|
 | [`bt_portfolio_strategy`](/data/gngltdb/bt_portfolio_strategy) | 量化策略配置、公开/分享标记、创建以来收益 | 量化策略保存、列表、详情、更新、公开、分享、广场、总览、榜单、搜索 |
@@ -35,5 +33,3 @@ description: "外部接口按策略编号、回测编号或组合编号读写的
 | `gn_search_history` | 用户搜索历史 |
 | `gn_strategy_push` | 按用户记录的推送开关 |
 | `gn_strategy_rebalance` | 榜单策略调仓种子数据，当前外部详情接口不读取 |
-
-外部保存、更新和详情接口直接读写上表。对应接口见 [外部接口](/api/external/overview)。
