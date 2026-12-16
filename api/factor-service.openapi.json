@@ -131,7 +131,7 @@
             "sidebarTitle": "重建快照"
           }
         },
-        "summary": "重建成分快照",
+        "summary": "重建成分快照（已停用）",
         "responses": {
           "200": {
             "description": "重建后的快照状态，字段与 status 相同",
@@ -153,7 +153,48 @@
               }
             }
           }
-        }
+        },
+        "description": "已停用：gn_factor_signal 下线后不再从 MySQL 整表重建。请改用 /membership/warmup。",
+        "deprecated": true
+      }
+    },
+    "/api/internal/membership/warmup": {
+      "post": {
+        "tags": [
+          "constituents"
+        ],
+        "operationId": "membershipWarmup",
+        "x-mint": {
+          "href": "/api-reference/constituents/membership-warmup",
+          "metadata": {
+            "title": "追新成分快照",
+            "sidebarTitle": "追新快照"
+          }
+        },
+        "summary": "用 DuckDB 重算可落地因子并合并进 membership.bin",
+        "responses": {
+          "200": {
+            "description": "重建后的快照状态，字段与 status 相同",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MembershipStatus"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "快照不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "description": "与凌晨定时追新同源。因子信号表下线后用本接口追新，不要用 rebuild。"
       }
     }
   },

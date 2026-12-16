@@ -1,0 +1,24 @@
+---
+title: "gn_cycle_history_trade（周期历史成交）"
+sidebarTitle: "gn_cycle_history_trade（周期历史成交）"
+description: "索引：idx_gcht_owner_buy、idx_gcht_owner_time、idx_gcht_owner_ret。外部接口：周期策略/回测历史交易。"
+---
+
+- 说明: 周期策略与周期回测的历史成交快照，供 history 毫秒分页，避免按需重算
+- 引擎: InnoDB
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `id` | bigint PK | 自增主键 |
+| `owner_id` | varchar(64) | 周期策略或回测编号（`cs_` / `cb_`） |
+| `holding_period_days` | int | 持股周期（天） |
+| `sec_code` | varchar(16) | 证券代码 |
+| `sec_name` | varchar(64) | 证券简称 |
+| `buy_time` | varchar(32) | 买入时间 `YYYY-MM-DD HH:mm` |
+| `sell_time` | varchar(32) | 卖出时间；未平仓为空 |
+| `buy_date` | date | 买入日（筛选用） |
+| `buy_price` | double | 买入价 |
+| `sell_price` | double | 卖出价 |
+| `cost_price` | double | 成本价 |
+| `return_pct` | double | 收益率（%） |
+| `closed` | tinyint | 是否已平仓，默认 0 |

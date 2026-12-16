@@ -2862,7 +2862,7 @@
         "tags": [
           "External Product"
         ],
-        "summary": "搜索量化策略、周期策略、动态组合和榜单策略",
+        "summary": "搜索量化策略、周期策略、动态组合",
         "operationId": "search",
         "parameters": [
           {
@@ -5517,37 +5517,6 @@
                       "createdAt": "2026-12-16T13:13:28.147+08:00"
                     }
                   ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/gnquant/boards/{id}": {
-      "get": {
-        "tags": [
-          "External Product"
-        ],
-        "summary": "榜单策略详情",
-        "operationId": "board",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiResponseMapStringObject"
                 }
               }
             }

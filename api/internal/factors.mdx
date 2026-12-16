@@ -12,12 +12,12 @@ description: "在线选股因子目录，以及动态组合的保存和每日成
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| GET | `/` | 列出在线选股因子。查询参数：`l1`、`l2`、`sort`（默认 `change`）、`q` |
+| GET | `/` | 列出在线选股因子。查询参数：`l1`、`l2`、`sort`（默认 `name`）、`q` |
 | GET | `/categories` | 一级分类与当前库中出现的二级分类 |
 
-未传 `l1`，或 `l1` 为「推荐」且未传 `l2` 时，二级分类默认为「热门因子」。`q` 按因子 ID、名称和说明过滤。
+`q` 按因子 ID、名称和说明过滤。
 
-列表项字段：`factorId`、`name`、`description`、`categoryL1`、`categoryL2`、`signalCount`。响应还包含 `l1`、`l2`、`sort`、`count`、`items`。
+列表项字段：`factorId`、`name`、`description`、`selectLogic`、`categoryL1`、`categoryL2`、`signalCount`、`sourceType`。响应还包含 `l1`、`l2`、`sort`、`count`、`items`。
 
 一级分类为「推荐」「独家」「板块」。
 

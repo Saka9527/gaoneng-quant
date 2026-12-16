@@ -93,6 +93,7 @@
                   "data/gngltdb/gn_cycle_strategy",
                   "data/gngltdb/gn_cycle_signal",
                   "data/gngltdb/gn_cycle_backtest",
+                  "data/gngltdb/gn_cycle_history_trade",
                   "data/gngltdb/gn_factor_combo",
                   "data/gngltdb/gn_factor"
                 ]
@@ -262,8 +263,7 @@
                 "openapi": "api/external.openapi.json",
                 "pages": [
                   "GET /api/gnquant/search/home",
-                  "GET /api/gnquant/search",
-                  "GET /api/gnquant/boards/{id}"
+                  "GET /api/gnquant/search"
                 ]
               },
               {
@@ -361,6 +361,7 @@
                 "pages": [
                   "POST /api/internal/constituents",
                   "GET /api/internal/membership/status",
+                  "POST /api/internal/membership/warmup",
                   "POST /api/internal/membership/rebuild"
                 ]
               }

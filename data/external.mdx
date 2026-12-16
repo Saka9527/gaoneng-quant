@@ -16,6 +16,7 @@ description: "外部接口按策略编号、回测编号或组合编号读写的
 | [`gn_cycle_strategy`](/data/gngltdb/gn_cycle_strategy) | 周期策略配置、收益快照、公开/分享标记 | 周期策略保存、列表、详情、更新、公开、分享、广场、总览、搜索 |
 | [`gn_cycle_signal`](/data/gngltdb/gn_cycle_signal) | 周期策略信号 | 周期策略信号、总览周期热门股和领涨股 |
 | [`gn_cycle_backtest`](/data/gngltdb/gn_cycle_backtest) | 已保存的周期回测 | 周期回测保存、列表、详情、更新、历史交易 |
+| [`gn_cycle_history_trade`](/data/gngltdb/gn_cycle_history_trade) | 周期历史成交快照 | 周期策略/回测历史交易分页 |
 | [`gn_factor_combo`](/data/gngltdb/gn_factor_combo) | 动态组合配置和涨幅快照 | 动态组合列表、详情、广场、热门组合、搜索 |
 | [`gn_factor`](/data/gngltdb/gn_factor) | 因子名称和目录字段 | 策略保存时读取因子名称 |
 
@@ -26,8 +27,4 @@ description: "外部接口按策略编号、回测编号或组合编号读写的
 | `gn_user` | 用户信息由其他项目维护 |
 | `gn_user_browse` | 用户浏览记录 |
 | `gn_user_follow` | 用户关注关系 |
-| `gn_search_history` | 用户搜索历史 |
-| `gn_strategy_push` | 按用户记录的推送开关 |
 | `gn_strategy_rebalance` | 历史调仓种子数据，当前外部详情接口不读取 |
-
-已下线并删表：`gn_factor_signal`、`gn_strategy`、`gn_strategy_nav`、`gn_strategy_position`。

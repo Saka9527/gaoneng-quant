@@ -2202,8 +2202,8 @@
         "tags": [
           "Internal Factors"
         ],
-        "summary": "列出在线选股因子",
-        "description": "列出在线选股因子",
+        "summary": "列出在线选股因子（字典字段）",
+        "description": "仅返回词典字段。涨跌幅、区间收益、热门序不在本表。",
         "operationId": "listFactors",
         "responses": {
           "200": {
@@ -2280,13 +2280,13 @@
                                 "type": "integer",
                                 "description": "今日信号数"
                               },
-                              "dayChangePct": {
-                                "type": "number",
-                                "description": "日涨幅"
+                              "selectLogic": {
+                                "type": "string",
+                                "description": "选股逻辑文案"
                               },
-                              "hotRank": {
-                                "type": "integer",
-                                "description": "热门排名"
+                              "sourceType": {
+                                "type": "string",
+                                "description": "来源：MANUAL / THS_SECTOR / THS_FLOW / THS_HOTMONEY / PROPRIETARY"
                               }
                             }
                           }
@@ -2312,8 +2312,8 @@
                           "categoryL1": "",
                           "categoryL2": "",
                           "signalCount": 0,
-                          "dayChangePct": 0,
-                          "hotRank": 0
+                          "selectLogic": "",
+                          "sourceType": "MANUAL"
                         }
                       ]
                     }
@@ -2337,8 +2337,8 @@
                         "categoryL1": "",
                         "categoryL2": "",
                         "signalCount": 0,
-                        "dayChangePct": 0,
-                        "hotRank": 0
+                        "selectLogic": "",
+                        "sourceType": "MANUAL"
                       }
                     ]
                   }

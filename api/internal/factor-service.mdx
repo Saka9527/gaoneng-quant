@@ -4,9 +4,9 @@ sidebarTitle: "选股服务"
 description: "独立进程，默认 8862。浏览器不调用。响应是裸 JSON，没有 result / data 这层包装。"
 ---
 
-选股服务用本地 DuckDB 维护成分快照 `membership.bin`，启动时装入内存。因子信号表已下线，`/membership/rebuild` 停用；日常追新用 `/membership/warmup`。
+选股服务用本地 DuckDB 维护成分快照 `membership.bin`，启动时装入内存。`/membership/rebuild` 已停用；日常追新用 `/membership/warmup`。
 
-内部因子接口通过回测服务转发到这里：因子组合预览、保存前校验，以及按日成分。
+内部因子接口通过回测服务转发到这里：保存前校验，以及按日成分。
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
