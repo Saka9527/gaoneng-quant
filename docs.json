@@ -350,7 +350,6 @@
                 "pages": [
                   "GET /api/internal/product/factors",
                   "GET /api/internal/product/factors/categories",
-                  "POST /api/internal/product/factor-combo/preview",
                   "POST /api/internal/product/factor-combo/save",
                   "POST /api/internal/product/factor-combo/constituents"
                 ]

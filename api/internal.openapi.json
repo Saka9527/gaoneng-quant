@@ -2561,214 +2561,6 @@
         }
       }
     },
-    "/api/internal/product/factor-combo/preview": {
-      "post": {
-        "tags": [
-          "Internal Factors"
-        ],
-        "summary": "预览因子组合今日估选，经选股服务计算",
-        "description": "预览因子组合今日估选，经选股服务计算",
-        "operationId": "previewFactorCombo",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "description": "统一响应",
-                  "properties": {
-                    "result": {
-                      "type": "object",
-                      "description": "业务结果",
-                      "properties": {
-                        "code": {
-                          "type": "integer",
-                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，不存在 404，限流 429，未预期错误 500，其他失败 1",
-                          "format": "int32"
-                        },
-                        "msg": {
-                          "type": "string",
-                          "description": "说明。成功时为查询成功"
-                        }
-                      }
-                    },
-                    "data": {
-                      "type": "object",
-                      "description": "因子组合今日估选",
-                      "properties": {
-                        "count": {
-                          "type": "integer",
-                          "description": "选出的股票数量"
-                        },
-                        "asOf": {
-                          "type": "string",
-                          "description": "信号日期"
-                        },
-                        "combineMode": {
-                          "type": "string",
-                          "description": "组合方式"
-                        },
-                        "baseUniverseId": {
-                          "type": "string",
-                          "description": "基础股票池"
-                        },
-                        "factorCount": {
-                          "type": "integer",
-                          "description": "参与筛选的因子数量"
-                        },
-                        "codes": {
-                          "type": "array",
-                          "description": "选出的证券代码",
-                          "items": {
-                            "type": "string",
-                            "description": "证券代码"
-                          }
-                        },
-                        "preview": {
-                          "type": "array",
-                          "description": "预览股票",
-                          "items": {
-                            "type": "object",
-                            "description": "一只预览股票",
-                            "properties": {
-                              "secCode": {
-                                "type": "string",
-                                "description": "证券代码"
-                              },
-                              "secName": {
-                                "type": "string",
-                                "description": "证券名称"
-                              },
-                              "lastPrice": {
-                                "type": "number",
-                                "description": "最新价"
-                              },
-                              "changePct": {
-                                "type": "number",
-                                "description": "涨跌幅"
-                              }
-                            }
-                          }
-                        },
-                        "source": {
-                          "type": "string",
-                          "description": "结果来源"
-                        },
-                        "hint": {
-                          "type": "string",
-                          "description": "补充说明"
-                        }
-                      }
-                    }
-                  },
-                  "example": {
-                    "result": {
-                      "code": 0,
-                      "msg": "查询成功"
-                    },
-                    "data": {
-                      "count": 0,
-                      "asOf": "",
-                      "combineMode": "",
-                      "baseUniverseId": "",
-                      "factorCount": 0,
-                      "codes": [
-                        ""
-                      ],
-                      "preview": [
-                        {
-                          "secCode": "",
-                          "secName": "",
-                          "lastPrice": 0,
-                          "changePct": 0
-                        }
-                      ],
-                      "source": "",
-                      "hint": ""
-                    }
-                  }
-                },
-                "example": {
-                  "result": {
-                    "code": 0,
-                    "msg": "查询成功"
-                  },
-                  "data": {
-                    "count": 0,
-                    "asOf": "",
-                    "combineMode": "",
-                    "baseUniverseId": "",
-                    "factorCount": 0,
-                    "codes": [
-                      ""
-                    ],
-                    "preview": [
-                      {
-                        "secCode": "",
-                        "secName": "",
-                        "lastPrice": 0,
-                        "changePct": 0
-                      }
-                    ],
-                    "source": "",
-                    "hint": ""
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "参数错误",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "接口不存在",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "未预期错误",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "href": "/api-reference/internal-factors/previewFactorCombo",
-          "metadata": {
-            "title": "预览因子组合",
-            "sidebarTitle": "预览因子组合"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "description": "多因子组合",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/StockSet"
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/internal/product/factor-combo/save": {
       "post": {
         "tags": [
@@ -2850,16 +2642,48 @@
                       "msg": "查询成功"
                     },
                     "data": {
-                      "comboId": "",
-                      "name": "",
+                      "comboId": "0ac2e189c59346289a2b2e4dbcc6bcc5",
+                      "name": "io-combo",
                       "config": {
-                        "combineMode": "",
-                        "factors": [
+                        "calcType": "0",
+                        "gltFactorGroupItemList": [
                           {
-                            "factorId": "",
-                            "op": ""
+                            "calcType": "1",
+                            "gltFactorGroupDetailList": [
+                              {
+                                "factorId": "calc_short_wave",
+                                "factorName": "短波金叉区域",
+                                "isExclude": "0"
+                              },
+                              {
+                                "factorId": "calc_rocket",
+                                "factorName": "火箭信号区域",
+                                "isExclude": "0"
+                              }
+                            ]
+                          },
+                          {
+                            "calcType": "0",
+                            "gltFactorGroupDetailList": [
+                              {
+                                "factorId": "calc_px_up",
+                                "factorName": "当日上涨",
+                                "isExclude": "0"
+                              },
+                              {
+                                "factorId": "calc_assist_above",
+                                "factorName": "辅助金叉区域",
+                                "isExclude": "0"
+                              },
+                              {
+                                "factorId": "calc_amt_p80",
+                                "factorName": "成交额前20%",
+                                "isExclude": "0"
+                              }
+                            ]
                           }
-                        ]
+                        ],
+                        "start": 0
                       }
                     }
                   }
@@ -2870,16 +2694,48 @@
                     "msg": "查询成功"
                   },
                   "data": {
-                    "comboId": "",
-                    "name": "",
+                    "comboId": "0ac2e189c59346289a2b2e4dbcc6bcc5",
+                    "name": "io-combo",
                     "config": {
-                      "combineMode": "",
-                      "factors": [
+                      "calcType": "0",
+                      "gltFactorGroupItemList": [
                         {
-                          "factorId": "",
-                          "op": ""
+                          "calcType": "1",
+                          "gltFactorGroupDetailList": [
+                            {
+                              "factorId": "calc_short_wave",
+                              "factorName": "短波金叉区域",
+                              "isExclude": "0"
+                            },
+                            {
+                              "factorId": "calc_rocket",
+                              "factorName": "火箭信号区域",
+                              "isExclude": "0"
+                            }
+                          ]
+                        },
+                        {
+                          "calcType": "0",
+                          "gltFactorGroupDetailList": [
+                            {
+                              "factorId": "calc_px_up",
+                              "factorName": "当日上涨",
+                              "isExclude": "0"
+                            },
+                            {
+                              "factorId": "calc_assist_above",
+                              "factorName": "辅助金叉区域",
+                              "isExclude": "0"
+                            },
+                            {
+                              "factorId": "calc_amt_p80",
+                              "factorName": "成交额前20%",
+                              "isExclude": "0"
+                            }
+                          ]
                         }
-                      ]
+                      ],
+                      "start": 0
                     }
                   }
                 }
@@ -2931,6 +2787,48 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/FactorComboSaveBody"
+              },
+              "example": {
+                "name": "io-combo",
+                "calcType": "0",
+                "start": 0,
+                "gltFactorGroupItemList": [
+                  {
+                    "calcType": "1",
+                    "gltFactorGroupDetailList": [
+                      {
+                        "factorId": "calc_short_wave",
+                        "factorName": "短波金叉区域",
+                        "isExclude": "0"
+                      },
+                      {
+                        "factorId": "calc_rocket",
+                        "factorName": "火箭信号区域",
+                        "isExclude": "0"
+                      }
+                    ]
+                  },
+                  {
+                    "calcType": "0",
+                    "gltFactorGroupDetailList": [
+                      {
+                        "factorId": "calc_px_up",
+                        "factorName": "当日上涨",
+                        "isExclude": "0"
+                      },
+                      {
+                        "factorId": "calc_assist_above",
+                        "factorName": "辅助金叉区域",
+                        "isExclude": "0"
+                      },
+                      {
+                        "factorId": "calc_amt_p80",
+                        "factorName": "成交额前20%",
+                        "isExclude": "0"
+                      }
+                    ]
+                  }
+                ]
               }
             }
           }
@@ -3827,7 +3725,8 @@
                     "type": "object",
                     "properties": {
                       "factorId": {
-                        "description": "因子编号"
+                        "description": "因子编号",
+                        "type": "string"
                       },
                       "factorName": {
                         "type": "string",
@@ -3932,7 +3831,8 @@
                     "type": "object",
                     "properties": {
                       "factorId": {
-                        "description": "因子编号"
+                        "description": "因子编号",
+                        "type": "string"
                       },
                       "factorName": {
                         "type": "string",
@@ -4004,7 +3904,8 @@
                     "type": "object",
                     "properties": {
                       "factorId": {
-                        "description": "因子编号"
+                        "description": "因子编号",
+                        "type": "string"
                       },
                       "factorName": {
                         "type": "string",
@@ -4056,7 +3957,8 @@
                     "type": "object",
                     "properties": {
                       "factorId": {
-                        "description": "因子编号"
+                        "description": "因子编号",
+                        "type": "string"
                       },
                       "factorName": {
                         "type": "string",
@@ -4111,7 +4013,8 @@
                     "type": "object",
                     "properties": {
                       "factorId": {
-                        "description": "因子编号"
+                        "description": "因子编号",
+                        "type": "string"
                       },
                       "factorName": {
                         "type": "string",
@@ -4335,7 +4238,8 @@
                     "type": "object",
                     "properties": {
                       "factorId": {
-                        "description": "因子编号"
+                        "description": "因子编号",
+                        "type": "string"
                       },
                       "factorName": {
                         "type": "string",
@@ -4356,6 +4260,47 @@
             "description": "成分股详情起始下标，缺省从 0 开始",
             "format": "int32"
           }
+        },
+        "example": {
+          "calcType": "0",
+          "start": 0,
+          "gltFactorGroupItemList": [
+            {
+              "calcType": "1",
+              "gltFactorGroupDetailList": [
+                {
+                  "factorId": "calc_short_wave",
+                  "factorName": "短波金叉区域",
+                  "isExclude": "0"
+                },
+                {
+                  "factorId": "calc_rocket",
+                  "factorName": "火箭信号区域",
+                  "isExclude": "0"
+                }
+              ]
+            },
+            {
+              "calcType": "0",
+              "gltFactorGroupDetailList": [
+                {
+                  "factorId": "calc_px_up",
+                  "factorName": "当日上涨",
+                  "isExclude": "0"
+                },
+                {
+                  "factorId": "calc_assist_above",
+                  "factorName": "辅助金叉区域",
+                  "isExclude": "0"
+                },
+                {
+                  "factorId": "calc_amt_p80",
+                  "factorName": "成交额前20%",
+                  "isExclude": "0"
+                }
+              ]
+            }
+          ]
         }
       }
     }
