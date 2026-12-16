@@ -31,6 +31,7 @@ TRIM_LIST_KEYS = {
     "items": 3,
     "list": 3,
     "rows": 3,
+    "data": 3,
     "positions": 3,
     "rebalances": 3,
     "selections": 3,
@@ -80,6 +81,30 @@ def trim_example(value: Any, key: str | None = None) -> Any:
     return value
 
 
+def fixture_richness(data: dict[str, Any]) -> tuple[int, int, int]:
+    """Prefer fixtures with a non-empty successful response body."""
+    resp = data.get("response")
+    score = 0
+    size = 0
+    if isinstance(resp, dict):
+        payload = resp.get("data", resp)
+        if isinstance(payload, list):
+            score = 2 if payload else 0
+            size = len(payload)
+        elif isinstance(payload, dict):
+            score = 2 if payload else 0
+            size = len(json.dumps(payload, ensure_ascii=False))
+        elif payload not in (None, "", 0, False):
+            score = 1
+            size = 1
+    if data.get("request") is not None:
+        score += 1
+    # Prefer concrete path captures named ..._annual over generic ..._board.
+    path = str(data.get("path") or "")
+    bonus = 1 if path.endswith("/annual") else 0
+    return (score, bonus, size)
+
+
 def load_fixtures(io_dir: Path) -> dict[tuple[str, str], dict[str, Any]]:
     out: dict[tuple[str, str], dict[str, Any]] = {}
     for path in sorted(io_dir.glob("*.json")):
@@ -88,7 +113,10 @@ def load_fixtures(io_dir: Path) -> dict[tuple[str, str], dict[str, Any]]:
         template = data.get("pathTemplate") or data.get("path")
         if not method or not template:
             continue
-        out[(method, template)] = data
+        key = (method, template)
+        prev = out.get(key)
+        if prev is None or fixture_richness(data) >= fixture_richness(prev):
+            out[key] = data
     return out
 
 

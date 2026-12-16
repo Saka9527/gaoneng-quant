@@ -3525,78 +3525,6 @@
                       "holdDays": 1,
                       "industry": "S71",
                       "asOfDate": "2026-12-14"
-                    },
-                    {
-                      "index": 4,
-                      "code": "600185",
-                      "name": "珠免集团",
-                      "openTime": "2026-12-11 09:35",
-                      "shares": 100.0,
-                      "cost": 487.63,
-                      "costPrice": 4.88,
-                      "price": 5.09,
-                      "marketValue": 509.0,
-                      "weight": 0.0006,
-                      "pnlPct": 0.0438,
-                      "positionPnlPct": 0.0,
-                      "changePct": -0.0059,
-                      "holdDays": 1,
-                      "industry": "S45",
-                      "asOfDate": "2026-12-14"
-                    },
-                    {
-                      "index": 5,
-                      "code": "300094",
-                      "name": "国联水产",
-                      "openTime": "2026-12-09 09:35",
-                      "shares": 35200.0,
-                      "cost": 112786.43,
-                      "costPrice": 3.2,
-                      "price": 3.06,
-                      "marketValue": 107712.0,
-                      "weight": 0.1225,
-                      "pnlPct": -0.045,
-                      "positionPnlPct": -0.0058,
-                      "changePct": -0.0097,
-                      "holdDays": 3,
-                      "industry": "S11",
-                      "asOfDate": "2026-12-14"
-                    },
-                    {
-                      "index": 6,
-                      "code": "603019",
-                      "name": "中科曙光",
-                      "openTime": "2026-12-08 09:35",
-                      "shares": 2100.0,
-                      "cost": 166956.76,
-                      "costPrice": 79.5,
-                      "price": 82.02,
-                      "marketValue": 172242.0,
-                      "weight": 0.1959,
-                      "pnlPct": 0.0317,
-                      "positionPnlPct": 0.006,
-                      "changePct": -0.0022,
-                      "holdDays": 4,
-                      "industry": "S71",
-                      "asOfDate": "2026-12-14"
-                    },
-                    {
-                      "index": 7,
-                      "code": "000417",
-                      "name": "合百集团",
-                      "openTime": "2026-12-07 09:35",
-                      "shares": 27400.0,
-                      "cost": 176136.68,
-                      "costPrice": 6.43,
-                      "price": 6.46,
-                      "marketValue": 177004.0,
-                      "weight": 0.2013,
-                      "pnlPct": 0.0049,
-                      "positionPnlPct": 0.001,
-                      "changePct": -0.0137,
-                      "holdDays": 5,
-                      "industry": "S45",
-                      "asOfDate": "2026-12-14"
                     }
                   ]
                 }
@@ -3660,39 +3588,6 @@
                       "winRate": 0.3433,
                       "maxDrawdown": 0.0956,
                       "createdAt": "2026-12-16T11:01:47.963+08:00",
-                      "establishedDays": 0
-                    },
-                    {
-                      "strategyId": "ps_408eb559a30c",
-                      "name": "IO量化甲乙",
-                      "sinceCreateReturn": -0.0196,
-                      "annualizedReturn": -0.0035,
-                      "todayReturn": -0.0036,
-                      "winRate": 0.2432,
-                      "maxDrawdown": 0.1845,
-                      "createdAt": "2026-12-16T13:07:29.345+08:00",
-                      "establishedDays": 0
-                    },
-                    {
-                      "strategyId": "ps_9895c886fc09",
-                      "name": "真实量化甲",
-                      "sinceCreateReturn": -0.1207,
-                      "annualizedReturn": -0.0223,
-                      "todayReturn": 0.0046,
-                      "winRate": 0.2432,
-                      "maxDrawdown": 0.1845,
-                      "createdAt": "2026-12-16T10:53:05.076+08:00",
-                      "establishedDays": 0
-                    },
-                    {
-                      "strategyId": "ps_dd033603cb4b",
-                      "name": "验真火箭甲",
-                      "sinceCreateReturn": -0.2569,
-                      "annualizedReturn": -0.0996,
-                      "todayReturn": -0.0028,
-                      "winRate": 0.1522,
-                      "maxDrawdown": 0.2603,
-                      "createdAt": "2026-12-16T11:08:46.191+08:00",
                       "establishedDays": 0
                     }
                   ]
@@ -4106,8 +4001,17 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "enum": [
+                "annual",
+                "today",
+                "sinceCreate",
+                "stable",
+                "winRate"
+              ],
+              "example": "annual"
+            },
+            "example": "annual"
           }
         ],
         "responses": {
@@ -4117,6 +4021,49 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiResponseListMapStringObject"
+                }
+              },
+              "application/json": {
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": [
+                    {
+                      "strategyId": "ps_6861bb1790da",
+                      "name": "smoke量化策略名",
+                      "sinceCreateReturn": 0.0537,
+                      "annualizedReturn": 0.1059,
+                      "todayReturn": -0.0236,
+                      "winRate": 0.4567,
+                      "maxDrawdown": 0.1814,
+                      "createdAt": "2026-12-16T11:22:03.409+08:00",
+                      "establishedDays": 0
+                    },
+                    {
+                      "strategyId": "ps_0b384f88fc95",
+                      "name": "验真短波甲",
+                      "sinceCreateReturn": 0.0141,
+                      "annualizedReturn": 0.0037,
+                      "todayReturn": 0.0199,
+                      "winRate": 0.3433,
+                      "maxDrawdown": 0.0956,
+                      "createdAt": "2026-12-16T11:06:11.266+08:00",
+                      "establishedDays": 0
+                    },
+                    {
+                      "strategyId": "ps_3977bc00ca58",
+                      "name": "验真量化策略甲",
+                      "sinceCreateReturn": 0.0141,
+                      "annualizedReturn": 0.0037,
+                      "todayReturn": 0.0199,
+                      "winRate": 0.3433,
+                      "maxDrawdown": 0.0956,
+                      "createdAt": "2026-12-16T11:01:47.963+08:00",
+                      "establishedDays": 0
+                    }
+                  ]
                 }
               }
             }
@@ -4178,39 +4125,6 @@
                       "winRate": 0.3433,
                       "maxDrawdown": 0.0956,
                       "createdAt": "2026-12-16T11:01:47.963+08:00",
-                      "establishedDays": 0
-                    },
-                    {
-                      "strategyId": "ps_408eb559a30c",
-                      "name": "IO量化甲乙",
-                      "sinceCreateReturn": -0.0196,
-                      "annualizedReturn": -0.0035,
-                      "todayReturn": -0.0036,
-                      "winRate": 0.2432,
-                      "maxDrawdown": 0.1845,
-                      "createdAt": "2026-12-16T13:07:29.345+08:00",
-                      "establishedDays": 0
-                    },
-                    {
-                      "strategyId": "ps_9895c886fc09",
-                      "name": "真实量化甲",
-                      "sinceCreateReturn": -0.1207,
-                      "annualizedReturn": -0.0223,
-                      "todayReturn": 0.0046,
-                      "winRate": 0.2432,
-                      "maxDrawdown": 0.1845,
-                      "createdAt": "2026-12-16T10:53:05.076+08:00",
-                      "establishedDays": 0
-                    },
-                    {
-                      "strategyId": "ps_dd033603cb4b",
-                      "name": "验真火箭甲",
-                      "sinceCreateReturn": -0.2569,
-                      "annualizedReturn": -0.0996,
-                      "todayReturn": -0.0028,
-                      "winRate": 0.1522,
-                      "maxDrawdown": 0.2603,
-                      "createdAt": "2026-12-16T11:08:46.191+08:00",
                       "establishedDays": 0
                     }
                   ]
@@ -4279,30 +4193,6 @@
                       "bestWinPeriod": 10,
                       "cumReturn": -96.3677,
                       "createdAt": "2026-12-16T11:10:07.269+08:00"
-                    },
-                    {
-                      "strategyId": "cs_92a96572fba6",
-                      "name": "真实周期甲",
-                      "signalCount": 275,
-                      "dayChangePct": 0.0,
-                      "bestAvgReturn": -0.19,
-                      "bestAvgPeriod": 1,
-                      "bestWinRate": 42.89,
-                      "bestWinPeriod": 1,
-                      "cumReturn": -100.0,
-                      "createdAt": "2026-12-16T10:53:50.629+08:00"
-                    },
-                    {
-                      "strategyId": "cs_ae7f55c49410",
-                      "name": "IO周期甲乙",
-                      "signalCount": 275,
-                      "dayChangePct": 0.0,
-                      "bestAvgReturn": -0.19,
-                      "bestAvgPeriod": 1,
-                      "bestWinRate": 42.89,
-                      "bestWinPeriod": 1,
-                      "cumReturn": -100.0,
-                      "createdAt": "2026-12-16T13:08:26.124+08:00"
                     }
                   ]
                 }
@@ -4361,21 +4251,6 @@
                       "ret5d": 6.34,
                       "ret10d": 0.79,
                       "createdAt": "2026-12-16T11:19:03.142+08:00"
-                    },
-                    {
-                      "comboId": "314dd3e5440840c3bad4e9ee29ab2791",
-                      "name": "验真组合-rocket_amt",
-                      "signalCount": 4627,
-                      "dayChangePct": 0.0,
-                      "ret5d": 5.59,
-                      "ret10d": 1.63,
-                      "createdAt": "2026-12-16T10:58:53.074+08:00"
-                    },
-                    {
-                      "comboId": "0ac2e189c59346289a2b2e4dbcc6bcc5",
-                      "name": "io-combo",
-                      "signalCount": 0,
-                      "createdAt": "2026-12-16T13:13:28.147+08:00"
                     }
                   ]
                 }
@@ -5049,30 +4924,6 @@
                       "bestWinPeriod": 10,
                       "cumReturn": -96.3677,
                       "createdAt": "2026-12-16T11:10:07.269+08:00"
-                    },
-                    {
-                      "strategyId": "cs_ae7f55c49410",
-                      "name": "IO周期甲乙",
-                      "signalCount": 275,
-                      "dayChangePct": 0.0,
-                      "bestAvgReturn": -0.19,
-                      "bestAvgPeriod": 1,
-                      "bestWinRate": 42.89,
-                      "bestWinPeriod": 1,
-                      "cumReturn": -100.0,
-                      "createdAt": "2026-12-16T13:08:26.124+08:00"
-                    },
-                    {
-                      "strategyId": "cs_92a96572fba6",
-                      "name": "真实周期甲",
-                      "signalCount": 275,
-                      "dayChangePct": 0.0,
-                      "bestAvgReturn": -0.19,
-                      "bestAvgPeriod": 1,
-                      "bestWinRate": 42.89,
-                      "bestWinPeriod": 1,
-                      "cumReturn": -100.0,
-                      "createdAt": "2026-12-16T10:53:50.629+08:00"
                     }
                   ]
                 }
@@ -5500,21 +5351,6 @@
                       "ret5d": 6.34,
                       "ret10d": 0.79,
                       "createdAt": "2026-12-16T11:19:03.142+08:00"
-                    },
-                    {
-                      "comboId": "314dd3e5440840c3bad4e9ee29ab2791",
-                      "name": "验真组合-rocket_amt",
-                      "signalCount": 4627,
-                      "dayChangePct": 0.0,
-                      "ret5d": 5.59,
-                      "ret10d": 1.63,
-                      "createdAt": "2026-12-16T10:58:53.074+08:00"
-                    },
-                    {
-                      "comboId": "0ac2e189c59346289a2b2e4dbcc6bcc5",
-                      "name": "io-combo",
-                      "signalCount": 0,
-                      "createdAt": "2026-12-16T13:13:28.147+08:00"
                     }
                   ]
                 }
