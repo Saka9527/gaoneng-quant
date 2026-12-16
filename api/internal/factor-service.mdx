@@ -4,7 +4,7 @@ sidebarTitle: "选股服务"
 description: "独立进程，默认 8862。浏览器不调用。响应是裸 JSON，没有 result / data 这层包装。"
 ---
 
-选股服务用本地 DuckDB 维护成分快照 `membership.bin`，启动时装入内存。`/membership/rebuild` 已停用；日常追新用 `/membership/warmup`。
+选股服务用本地 DuckDB 维护成分快照 `membership.bin`，启动时装入内存。日常追新用 `/membership/warmup`。
 
 内部因子接口通过回测服务转发到这里：保存前校验，以及按日成分。
 
@@ -13,7 +13,6 @@ description: "独立进程，默认 8862。浏览器不调用。响应是裸 JSO
 | POST | `/api/internal/constituents` | 按因子组合取每日成分 |
 | GET | `/api/internal/membership/status` | 成分快照状态 |
 | POST | `/api/internal/membership/warmup` | 用 DuckDB 重算可落地因子并合并进快照 |
-| POST | `/api/internal/membership/rebuild` | 已停用；请改用 warmup |
 
 请求体包含区间 `from`、`to` 和组合 `combo`。组合字段为 `baseUniverseId`、`combineMode`（`INTERSECT` 或 `UNION`）和 `factors`。因子条件包括 `HIT`、`LT`、`GT`、`BETWEEN`、`PERCENTILE`。
 

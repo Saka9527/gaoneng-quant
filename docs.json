@@ -361,8 +361,7 @@
                 "pages": [
                   "POST /api/internal/constituents",
                   "GET /api/internal/membership/status",
-                  "POST /api/internal/membership/warmup",
-                  "POST /api/internal/membership/rebuild"
+                  "POST /api/internal/membership/warmup"
                 ]
               }
             ]

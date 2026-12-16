@@ -118,46 +118,6 @@
         }
       }
     },
-    "/api/internal/membership/rebuild": {
-      "post": {
-        "tags": [
-          "constituents"
-        ],
-        "operationId": "membershipRebuild",
-        "x-mint": {
-          "href": "/api-reference/constituents/membership-rebuild",
-          "metadata": {
-            "title": "重建成分快照",
-            "sidebarTitle": "重建快照"
-          }
-        },
-        "summary": "重建成分快照（已停用）",
-        "responses": {
-          "200": {
-            "description": "重建后的快照状态，字段与 status 相同",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MembershipStatus"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "快照不可用",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            }
-          }
-        },
-        "description": "已停用：gn_factor_signal 下线后不再从 MySQL 整表重建。请改用 /membership/warmup。",
-        "deprecated": true
-      }
-    },
     "/api/internal/membership/warmup": {
       "post": {
         "tags": [
