@@ -67,7 +67,34 @@ def is_empty_example(value: Any) -> bool:
     return False
 
 
+def unwrap_truncated_list(value: Any) -> Any:
+    """Archive scripts store long lists as {_type:list, head, tail}; flatten to a normal array."""
+    if isinstance(value, list):
+        return [unwrap_truncated_list(v) for v in value]
+    if isinstance(value, dict):
+        if value.get("_type") == "list" and ("head" in value or "tail" in value):
+            head = value.get("head") or []
+            tail = value.get("tail") or []
+            if not isinstance(head, list):
+                head = []
+            if not isinstance(tail, list):
+                tail = []
+            # Dedupe overlapping head/tail when the source list was short.
+            merged: list[Any] = []
+            seen: set[str] = set()
+            for item in [*head, *tail]:
+                key = json.dumps(item, ensure_ascii=False, sort_keys=True, default=str)
+                if key in seen:
+                    continue
+                seen.add(key)
+                merged.append(unwrap_truncated_list(item))
+            return merged
+        return {k: unwrap_truncated_list(v) for k, v in value.items() if k != "_truncated"}
+    return value
+
+
 def trim_example(value: Any, key: str | None = None) -> Any:
+    value = unwrap_truncated_list(value)
     if isinstance(value, list):
         limit = TRIM_LIST_KEYS.get(key or "", 5 if key in TRIM_LIST_KEYS else 8)
         # Always trim long anonymous lists a bit.
