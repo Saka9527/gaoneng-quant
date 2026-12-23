@@ -87,6 +87,8 @@
                   "data/gngltdb/bt_strategy_position",
                   "data/gngltdb/bt_strategy_rebalance",
                   "data/gngltdb/bt_strategy_selection",
+                  "data/gngltdb/bt_strategy_run_trade",
+                  "data/gngltdb/bt_strategy_run_session",
                   "data/gngltdb/bt_job",
                   "data/gngltdb/bt_trade_model",
                   "data/gngltdb/gn_quant_backtest",

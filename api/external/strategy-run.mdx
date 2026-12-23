@@ -4,7 +4,7 @@ sidebarTitle: "策略运行"
 description: "量化策略和周期策略分开运行、停止和查询。"
 ---
 
-盘中成交写入 应用库的 `bt_strategy_run_trade`，模拟账户和持仓快照写入 `bt_strategy_run_session`。停止后快照保留，再次启动时接着继续；服务重启后，运行中的策略自动恢复。
+盘中成交写入应用库的 [`bt_strategy_run_trade`](/data/gngltdb/bt_strategy_run_trade)，模拟账户和持仓快照写入 [`bt_strategy_run_session`](/data/gngltdb/bt_strategy_run_session)。停止后快照保留，再次启动时接着继续；服务重启后，运行中的策略自动恢复。
 
 量化策略和周期策略分开启动、停止和查询，返回结构也分开。路径已区分两类策略，响应不回传 `strategyType`。
 

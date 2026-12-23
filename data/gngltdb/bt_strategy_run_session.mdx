@@ -1,0 +1,32 @@
+---
+title: "bt_strategy_run_session（策略运行会话）"
+description: "主键：(strategy_type, strategy_id)。索引：idx_bt_srs_running (strategy_type, running)。"
+---
+
+- 说明: 量化和周期策略运行的状态快照，一个策略一行
+- 引擎: InnoDB
+
+## 字段
+
+| 字段 | 类型 | 说明 |
+|------|------|------|
+| `strategy_type` | varchar(16) PK | `QUANT` 或 `CYCLE` |
+| `strategy_id` | varchar(64) PK | 策略 ID（量化或周期） |
+| `running` | tinyint(1) | 1 运行中，服务重启后自动恢复；0 已停止，再次启动时接着这份快照继续 |
+| `state_json` | mediumtext | 运行快照，见下节 |
+| `started_at` | datetime(3) | 首次启动时间 |
+| `updated_at` | datetime(3) | 最近一次写快照时间 |
+
+## state_json
+
+| 类型 | 主要内容 |
+|------|----------|
+| `QUANT` | 现金、投入成本、资产、市值、回撤和收益等账户数据，以及 `holdings`（持仓和移动止盈状态） |
+| `CYCLE` | `holdings`（按持股周期和买入日分开）、`pendingBuys`（待买股票）、`pendingSignalDate`、`boughtSignalDate`。没有账户资金 |
+
+两类快照都带 `unsavedTrades`，保存尚未写入 [`bt_strategy_run_trade`](/data/gngltdb/bt_strategy_run_trade) 的成交。交易设置和持股周期不以快照为准，恢复时取策略当前保存的版本。
+
+## 读写
+
+- 写入：启动、停止时写入；运行中有变化时更新，无变化时约每分钟一次。
+- 读取：[策略运行接口](/api/external/strategy-run) 启动时读取上次快照；服务启动时恢复 `running = 1` 的会话，策略已不存在则标记为停止。
