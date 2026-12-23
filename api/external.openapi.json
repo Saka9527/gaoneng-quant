@@ -13408,7 +13408,7 @@
                                   },
                                   "cumReturn": {
                                     "type": "number",
-                                    "description": "累计收益"
+                                    "description": "累计涨幅（%）：每期信号股等权，次日开盘换成下一期，逐日复利"
                                   },
                                   "createdAt": {
                                     "type": "integer",
@@ -13606,7 +13606,7 @@
                               },
                               "cumReturn": {
                                 "type": "number",
-                                "description": "累计收益"
+                                "description": "累计涨幅（%）：每期信号股等权，次日开盘换成下一期，逐日复利"
                               },
                               "createdAt": {
                                 "type": "integer",
@@ -14172,7 +14172,7 @@
                           },
                           "trades": {
                             "type": "array",
-                            "description": "已成交卖出",
+                            "description": "当天盘中成交，按时间先后。历史成交见成交记录分页接口",
                             "items": {
                               "type": "object",
                               "description": "一笔量化策略运行卖出",
@@ -14528,7 +14528,7 @@
           "External Strategy Run"
         ],
         "summary": "启动量化策略",
-        "description": "启动量化策略",
+        "description": "运行过的策略接着上次的模拟账户继续（停止后也保留）；第一次运行按策略当前持仓建账户。交易设置取策略当前保存的版本。",
         "operationId": "startQuantStrategyRun",
         "responses": {
           "200": {
@@ -14682,7 +14682,7 @@
                         },
                         "trades": {
                           "type": "array",
-                          "description": "已成交卖出",
+                          "description": "当天盘中成交，按时间先后。历史成交见成交记录分页接口",
                           "items": {
                             "type": "object",
                             "description": "一笔量化策略运行卖出",
@@ -15067,7 +15067,7 @@
           "External Strategy Run"
         ],
         "summary": "停止量化策略",
-        "description": "停止量化策略",
+        "description": "停止评估，模拟账户快照保留，再次启动时接着继续。",
         "operationId": "stopQuantStrategyRun",
         "responses": {
           "200": {
@@ -15506,7 +15506,7 @@
                         },
                         "trades": {
                           "type": "array",
-                          "description": "已成交卖出",
+                          "description": "当天盘中成交，按时间先后。历史成交见成交记录分页接口",
                           "items": {
                             "type": "object",
                             "description": "一笔量化策略运行卖出",
@@ -15909,33 +15909,59 @@
                             "type": "string",
                             "description": "最近一次未成交原因"
                           },
-                          "cash": {
-                            "type": "number",
-                            "description": "可用资金"
+                          "signalCount": {
+                            "type": "integer",
+                            "description": "运行以来的买入信号数，按股票和买入日各计一次"
                           },
-                          "equity": {
-                            "type": "number",
-                            "description": "当前资产"
-                          },
-                          "marketValue": {
-                            "type": "number",
-                            "description": "持仓市值"
-                          },
-                          "todayReturn": {
-                            "type": "number",
-                            "description": "今日收益"
-                          },
-                          "totalReturn": {
-                            "type": "number",
-                            "description": "累计收益"
-                          },
-                          "annualizedReturn": {
-                            "type": "number",
-                            "description": "年化收益"
-                          },
-                          "maxDrawdown": {
-                            "type": "number",
-                            "description": "最大回撤"
+                          "periodStats": {
+                            "type": "array",
+                            "description": "各持股周期涨跌幅统计，字段同周期回测。已平仓取落库的卖出成交，未平仓笔数取当前持仓",
+                            "items": {
+                              "type": "object",
+                              "description": "单一持股周期统计",
+                              "properties": {
+                                "holdingPeriodDays": {
+                                  "type": "integer",
+                                  "description": "持股天数"
+                                },
+                                "avgReturnPct": {
+                                  "type": "number",
+                                  "description": "平均涨跌幅，百分数"
+                                },
+                                "maxReturnPct": {
+                                  "type": "number",
+                                  "description": "最大涨跌幅，百分数"
+                                },
+                                "minReturnPct": {
+                                  "type": "number",
+                                  "description": "最小涨跌幅，百分数"
+                                },
+                                "avgWinReturnPct": {
+                                  "type": "number",
+                                  "description": "上涨平均涨跌幅，百分数"
+                                },
+                                "avgLossReturnPct": {
+                                  "type": "number",
+                                  "description": "下跌平均涨跌幅，百分数"
+                                },
+                                "payoffRatio": {
+                                  "type": "number",
+                                  "description": "盈亏比"
+                                },
+                                "winRatePct": {
+                                  "type": "number",
+                                  "description": "上涨概率，百分数，分母只含已平仓笔数"
+                                },
+                                "closedCount": {
+                                  "type": "integer",
+                                  "description": "已平仓笔数"
+                                },
+                                "openCount": {
+                                  "type": "integer",
+                                  "description": "未平仓笔数"
+                                }
+                              }
+                            }
                           },
                           "holdingCount": {
                             "type": "integer",
@@ -15991,13 +16017,17 @@
                                 "pendingReason": {
                                   "type": "string",
                                   "description": "待卖出原因。到期但暂不能卖出时为 HOLD_PERIOD"
+                                },
+                                "returnPct": {
+                                  "type": "number",
+                                  "description": "持仓涨跌幅，百分数"
                                 }
                               }
                             }
                           },
                           "trades": {
                             "type": "array",
-                            "description": "已成交买卖",
+                            "description": "当天盘中成交，按时间先后。历史成交见成交记录分页接口",
                             "items": {
                               "type": "object",
                               "description": "一笔周期策略运行成交",
@@ -16069,27 +16099,121 @@
                         "quoteFeedReady": true,
                         "holdingPeriods": [
                           1,
-                          2,
-                          3,
-                          5,
-                          10,
-                          20,
-                          30,
-                          60
+                          5
                         ],
-                        "lastTickAt": 0,
-                        "lastTickMs": 0,
-                        "cash": 1000000.0,
-                        "equity": 1000000.0,
-                        "marketValue": 0.0,
-                        "todayReturn": 0.0,
-                        "totalReturn": -100.0,
-                        "annualizedReturn": 0.0,
-                        "maxDrawdown": 0.0,
-                        "holdingCount": 0,
-                        "pendingBuyCount": 275,
-                        "positions": [],
-                        "trades": []
+                        "lastTickAt": 1797989403000,
+                        "lastTickMs": 12,
+                        "signalCount": 2,
+                        "periodStats": [
+                          {
+                            "holdingPeriodDays": 1,
+                            "avgReturnPct": 1.5,
+                            "maxReturnPct": 1.5,
+                            "minReturnPct": 1.5,
+                            "avgWinReturnPct": 1.5,
+                            "avgLossReturnPct": 0,
+                            "payoffRatio": 0,
+                            "winRatePct": 100.0,
+                            "closedCount": 1,
+                            "openCount": 1
+                          },
+                          {
+                            "holdingPeriodDays": 5,
+                            "avgReturnPct": 0,
+                            "maxReturnPct": 0,
+                            "minReturnPct": 0,
+                            "avgWinReturnPct": 0,
+                            "avgLossReturnPct": 0,
+                            "payoffRatio": 0,
+                            "winRatePct": 0,
+                            "closedCount": 0,
+                            "openCount": 2
+                          }
+                        ],
+                        "holdingCount": 3,
+                        "pendingBuyCount": 0,
+                        "positions": [
+                          {
+                            "code": "600000.SH",
+                            "name": "浦发银行",
+                            "holdingPeriodDays": 5,
+                            "buyDate": "2026-12-22",
+                            "shares": 100.0,
+                            "costPrice": 8.0,
+                            "holdDays": 1,
+                            "lastPrice": 8.12,
+                            "marketValue": 812.0,
+                            "returnPct": 1.5
+                          },
+                          {
+                            "code": "000001.SZ",
+                            "name": "平安银行",
+                            "holdingPeriodDays": 1,
+                            "buyDate": "2026-12-23",
+                            "shares": 100.0,
+                            "costPrice": 11.52,
+                            "holdDays": 0,
+                            "lastPrice": 11.64,
+                            "marketValue": 1164.0,
+                            "returnPct": 1.04
+                          },
+                          {
+                            "code": "000001.SZ",
+                            "name": "平安银行",
+                            "holdingPeriodDays": 5,
+                            "buyDate": "2026-12-23",
+                            "shares": 100.0,
+                            "costPrice": 11.52,
+                            "holdDays": 0,
+                            "lastPrice": 11.64,
+                            "marketValue": 1164.0,
+                            "returnPct": 1.04
+                          }
+                        ],
+                        "trades": [
+                          {
+                            "code": "600000.SH",
+                            "name": "浦发银行",
+                            "holdingPeriodDays": 1,
+                            "side": "SELL",
+                            "date": "2026-12-23",
+                            "time": "09:30:03",
+                            "price": 8.12,
+                            "shares": 100.0,
+                            "amount": 812.0,
+                            "pnl": 12.0,
+                            "returnPct": 1.5,
+                            "reason": "HOLD_PERIOD"
+                          },
+                          {
+                            "code": "000001.SZ",
+                            "name": "平安银行",
+                            "holdingPeriodDays": 1,
+                            "side": "BUY",
+                            "date": "2026-12-23",
+                            "time": "09:30:03",
+                            "price": 11.52,
+                            "shares": 100.0,
+                            "amount": 1152.0,
+                            "pnl": 0.0,
+                            "returnPct": 0.0,
+                            "reason": "OPEN_BUY"
+                          },
+                          {
+                            "code": "000001.SZ",
+                            "name": "平安银行",
+                            "holdingPeriodDays": 5,
+                            "side": "BUY",
+                            "date": "2026-12-23",
+                            "time": "09:30:03",
+                            "price": 11.52,
+                            "shares": 100.0,
+                            "amount": 1152.0,
+                            "pnl": 0.0,
+                            "returnPct": 0.0,
+                            "reason": "OPEN_BUY"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -16106,27 +16230,121 @@
                       "quoteFeedReady": true,
                       "holdingPeriods": [
                         1,
-                        2,
-                        3,
-                        5,
-                        10,
-                        20,
-                        30,
-                        60
+                        5
                       ],
-                      "lastTickAt": 0,
-                      "lastTickMs": 0,
-                      "cash": 1000000.0,
-                      "equity": 1000000.0,
-                      "marketValue": 0.0,
-                      "todayReturn": 0.0,
-                      "totalReturn": -100.0,
-                      "annualizedReturn": 0.0,
-                      "maxDrawdown": 0.0,
-                      "holdingCount": 0,
-                      "pendingBuyCount": 275,
-                      "positions": [],
-                      "trades": []
+                      "lastTickAt": 1797989403000,
+                      "lastTickMs": 12,
+                      "signalCount": 2,
+                      "periodStats": [
+                        {
+                          "holdingPeriodDays": 1,
+                          "avgReturnPct": 1.5,
+                          "maxReturnPct": 1.5,
+                          "minReturnPct": 1.5,
+                          "avgWinReturnPct": 1.5,
+                          "avgLossReturnPct": 0,
+                          "payoffRatio": 0,
+                          "winRatePct": 100.0,
+                          "closedCount": 1,
+                          "openCount": 1
+                        },
+                        {
+                          "holdingPeriodDays": 5,
+                          "avgReturnPct": 0,
+                          "maxReturnPct": 0,
+                          "minReturnPct": 0,
+                          "avgWinReturnPct": 0,
+                          "avgLossReturnPct": 0,
+                          "payoffRatio": 0,
+                          "winRatePct": 0,
+                          "closedCount": 0,
+                          "openCount": 2
+                        }
+                      ],
+                      "holdingCount": 3,
+                      "pendingBuyCount": 0,
+                      "positions": [
+                        {
+                          "code": "600000.SH",
+                          "name": "浦发银行",
+                          "holdingPeriodDays": 5,
+                          "buyDate": "2026-12-22",
+                          "shares": 100.0,
+                          "costPrice": 8.0,
+                          "holdDays": 1,
+                          "lastPrice": 8.12,
+                          "marketValue": 812.0,
+                          "returnPct": 1.5
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 1,
+                          "buyDate": "2026-12-23",
+                          "shares": 100.0,
+                          "costPrice": 11.52,
+                          "holdDays": 0,
+                          "lastPrice": 11.64,
+                          "marketValue": 1164.0,
+                          "returnPct": 1.04
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 5,
+                          "buyDate": "2026-12-23",
+                          "shares": 100.0,
+                          "costPrice": 11.52,
+                          "holdDays": 0,
+                          "lastPrice": 11.64,
+                          "marketValue": 1164.0,
+                          "returnPct": 1.04
+                        }
+                      ],
+                      "trades": [
+                        {
+                          "code": "600000.SH",
+                          "name": "浦发银行",
+                          "holdingPeriodDays": 1,
+                          "side": "SELL",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 8.12,
+                          "shares": 100.0,
+                          "amount": 812.0,
+                          "pnl": 12.0,
+                          "returnPct": 1.5,
+                          "reason": "HOLD_PERIOD"
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 1,
+                          "side": "BUY",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 11.52,
+                          "shares": 100.0,
+                          "amount": 1152.0,
+                          "pnl": 0.0,
+                          "returnPct": 0.0,
+                          "reason": "OPEN_BUY"
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 5,
+                          "side": "BUY",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 11.52,
+                          "shares": 100.0,
+                          "amount": 1152.0,
+                          "pnl": 0.0,
+                          "returnPct": 0.0,
+                          "reason": "OPEN_BUY"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -16285,7 +16503,7 @@
           "External Strategy Run"
         ],
         "summary": "启动周期策略",
-        "description": "启动周期策略",
+        "description": "运行过的策略接着上次的持仓继续（停止后也保留），已买过的信号日不再买；第一次运行带入回测里未平仓的交易。返回信号数、持仓涨跌幅和各持股周期统计，没有账户收益。持股周期取策略当前保存的版本。",
         "operationId": "startCycleStrategyRun",
         "responses": {
           "200": {
@@ -16351,33 +16569,59 @@
                           "type": "string",
                           "description": "最近一次未成交原因"
                         },
-                        "cash": {
-                          "type": "number",
-                          "description": "可用资金"
+                        "signalCount": {
+                          "type": "integer",
+                          "description": "运行以来的买入信号数，按股票和买入日各计一次"
                         },
-                        "equity": {
-                          "type": "number",
-                          "description": "当前资产"
-                        },
-                        "marketValue": {
-                          "type": "number",
-                          "description": "持仓市值"
-                        },
-                        "todayReturn": {
-                          "type": "number",
-                          "description": "今日收益"
-                        },
-                        "totalReturn": {
-                          "type": "number",
-                          "description": "累计收益"
-                        },
-                        "annualizedReturn": {
-                          "type": "number",
-                          "description": "年化收益"
-                        },
-                        "maxDrawdown": {
-                          "type": "number",
-                          "description": "最大回撤"
+                        "periodStats": {
+                          "type": "array",
+                          "description": "各持股周期涨跌幅统计，字段同周期回测。已平仓取落库的卖出成交，未平仓笔数取当前持仓",
+                          "items": {
+                            "type": "object",
+                            "description": "单一持股周期统计",
+                            "properties": {
+                              "holdingPeriodDays": {
+                                "type": "integer",
+                                "description": "持股天数"
+                              },
+                              "avgReturnPct": {
+                                "type": "number",
+                                "description": "平均涨跌幅，百分数"
+                              },
+                              "maxReturnPct": {
+                                "type": "number",
+                                "description": "最大涨跌幅，百分数"
+                              },
+                              "minReturnPct": {
+                                "type": "number",
+                                "description": "最小涨跌幅，百分数"
+                              },
+                              "avgWinReturnPct": {
+                                "type": "number",
+                                "description": "上涨平均涨跌幅，百分数"
+                              },
+                              "avgLossReturnPct": {
+                                "type": "number",
+                                "description": "下跌平均涨跌幅，百分数"
+                              },
+                              "payoffRatio": {
+                                "type": "number",
+                                "description": "盈亏比"
+                              },
+                              "winRatePct": {
+                                "type": "number",
+                                "description": "上涨概率，百分数，分母只含已平仓笔数"
+                              },
+                              "closedCount": {
+                                "type": "integer",
+                                "description": "已平仓笔数"
+                              },
+                              "openCount": {
+                                "type": "integer",
+                                "description": "未平仓笔数"
+                              }
+                            }
+                          }
                         },
                         "holdingCount": {
                           "type": "integer",
@@ -16433,13 +16677,17 @@
                               "pendingReason": {
                                 "type": "string",
                                 "description": "待卖出原因。到期但暂不能卖出时为 HOLD_PERIOD"
+                              },
+                              "returnPct": {
+                                "type": "number",
+                                "description": "持仓涨跌幅，百分数"
                               }
                             }
                           }
                         },
                         "trades": {
                           "type": "array",
-                          "description": "已成交买卖",
+                          "description": "当天盘中成交，按时间先后。历史成交见成交记录分页接口",
                           "items": {
                             "type": "object",
                             "description": "一笔周期策略运行成交",
@@ -16509,27 +16757,121 @@
                       "quoteFeedReady": true,
                       "holdingPeriods": [
                         1,
-                        2,
-                        3,
-                        5,
-                        10,
-                        20,
-                        30,
-                        60
+                        5
                       ],
-                      "lastTickAt": 0,
-                      "lastTickMs": 0,
-                      "cash": 1000000.0,
-                      "equity": 1000000.0,
-                      "marketValue": 0.0,
-                      "todayReturn": 0.0,
-                      "totalReturn": -100.0,
-                      "annualizedReturn": 0.0,
-                      "maxDrawdown": 0.0,
-                      "holdingCount": 0,
-                      "pendingBuyCount": 275,
-                      "positions": [],
-                      "trades": []
+                      "lastTickAt": 1797989403000,
+                      "lastTickMs": 12,
+                      "signalCount": 2,
+                      "periodStats": [
+                        {
+                          "holdingPeriodDays": 1,
+                          "avgReturnPct": 1.5,
+                          "maxReturnPct": 1.5,
+                          "minReturnPct": 1.5,
+                          "avgWinReturnPct": 1.5,
+                          "avgLossReturnPct": 0,
+                          "payoffRatio": 0,
+                          "winRatePct": 100.0,
+                          "closedCount": 1,
+                          "openCount": 1
+                        },
+                        {
+                          "holdingPeriodDays": 5,
+                          "avgReturnPct": 0,
+                          "maxReturnPct": 0,
+                          "minReturnPct": 0,
+                          "avgWinReturnPct": 0,
+                          "avgLossReturnPct": 0,
+                          "payoffRatio": 0,
+                          "winRatePct": 0,
+                          "closedCount": 0,
+                          "openCount": 2
+                        }
+                      ],
+                      "holdingCount": 3,
+                      "pendingBuyCount": 0,
+                      "positions": [
+                        {
+                          "code": "600000.SH",
+                          "name": "浦发银行",
+                          "holdingPeriodDays": 5,
+                          "buyDate": "2026-12-22",
+                          "shares": 100.0,
+                          "costPrice": 8.0,
+                          "holdDays": 1,
+                          "lastPrice": 8.12,
+                          "marketValue": 812.0,
+                          "returnPct": 1.5
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 1,
+                          "buyDate": "2026-12-23",
+                          "shares": 100.0,
+                          "costPrice": 11.52,
+                          "holdDays": 0,
+                          "lastPrice": 11.64,
+                          "marketValue": 1164.0,
+                          "returnPct": 1.04
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 5,
+                          "buyDate": "2026-12-23",
+                          "shares": 100.0,
+                          "costPrice": 11.52,
+                          "holdDays": 0,
+                          "lastPrice": 11.64,
+                          "marketValue": 1164.0,
+                          "returnPct": 1.04
+                        }
+                      ],
+                      "trades": [
+                        {
+                          "code": "600000.SH",
+                          "name": "浦发银行",
+                          "holdingPeriodDays": 1,
+                          "side": "SELL",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 8.12,
+                          "shares": 100.0,
+                          "amount": 812.0,
+                          "pnl": 12.0,
+                          "returnPct": 1.5,
+                          "reason": "HOLD_PERIOD"
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 1,
+                          "side": "BUY",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 11.52,
+                          "shares": 100.0,
+                          "amount": 1152.0,
+                          "pnl": 0.0,
+                          "returnPct": 0.0,
+                          "reason": "OPEN_BUY"
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 5,
+                          "side": "BUY",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 11.52,
+                          "shares": 100.0,
+                          "amount": 1152.0,
+                          "pnl": 0.0,
+                          "returnPct": 0.0,
+                          "reason": "OPEN_BUY"
+                        }
+                      ]
                     }
                   }
                 },
@@ -16544,27 +16886,121 @@
                     "quoteFeedReady": true,
                     "holdingPeriods": [
                       1,
-                      2,
-                      3,
-                      5,
-                      10,
-                      20,
-                      30,
-                      60
+                      5
                     ],
-                    "lastTickAt": 0,
-                    "lastTickMs": 0,
-                    "cash": 1000000.0,
-                    "equity": 1000000.0,
-                    "marketValue": 0.0,
-                    "todayReturn": 0.0,
-                    "totalReturn": -100.0,
-                    "annualizedReturn": 0.0,
-                    "maxDrawdown": 0.0,
-                    "holdingCount": 0,
-                    "pendingBuyCount": 275,
-                    "positions": [],
-                    "trades": []
+                    "lastTickAt": 1797989403000,
+                    "lastTickMs": 12,
+                    "signalCount": 2,
+                    "periodStats": [
+                      {
+                        "holdingPeriodDays": 1,
+                        "avgReturnPct": 1.5,
+                        "maxReturnPct": 1.5,
+                        "minReturnPct": 1.5,
+                        "avgWinReturnPct": 1.5,
+                        "avgLossReturnPct": 0,
+                        "payoffRatio": 0,
+                        "winRatePct": 100.0,
+                        "closedCount": 1,
+                        "openCount": 1
+                      },
+                      {
+                        "holdingPeriodDays": 5,
+                        "avgReturnPct": 0,
+                        "maxReturnPct": 0,
+                        "minReturnPct": 0,
+                        "avgWinReturnPct": 0,
+                        "avgLossReturnPct": 0,
+                        "payoffRatio": 0,
+                        "winRatePct": 0,
+                        "closedCount": 0,
+                        "openCount": 2
+                      }
+                    ],
+                    "holdingCount": 3,
+                    "pendingBuyCount": 0,
+                    "positions": [
+                      {
+                        "code": "600000.SH",
+                        "name": "浦发银行",
+                        "holdingPeriodDays": 5,
+                        "buyDate": "2026-12-22",
+                        "shares": 100.0,
+                        "costPrice": 8.0,
+                        "holdDays": 1,
+                        "lastPrice": 8.12,
+                        "marketValue": 812.0,
+                        "returnPct": 1.5
+                      },
+                      {
+                        "code": "000001.SZ",
+                        "name": "平安银行",
+                        "holdingPeriodDays": 1,
+                        "buyDate": "2026-12-23",
+                        "shares": 100.0,
+                        "costPrice": 11.52,
+                        "holdDays": 0,
+                        "lastPrice": 11.64,
+                        "marketValue": 1164.0,
+                        "returnPct": 1.04
+                      },
+                      {
+                        "code": "000001.SZ",
+                        "name": "平安银行",
+                        "holdingPeriodDays": 5,
+                        "buyDate": "2026-12-23",
+                        "shares": 100.0,
+                        "costPrice": 11.52,
+                        "holdDays": 0,
+                        "lastPrice": 11.64,
+                        "marketValue": 1164.0,
+                        "returnPct": 1.04
+                      }
+                    ],
+                    "trades": [
+                      {
+                        "code": "600000.SH",
+                        "name": "浦发银行",
+                        "holdingPeriodDays": 1,
+                        "side": "SELL",
+                        "date": "2026-12-23",
+                        "time": "09:30:03",
+                        "price": 8.12,
+                        "shares": 100.0,
+                        "amount": 812.0,
+                        "pnl": 12.0,
+                        "returnPct": 1.5,
+                        "reason": "HOLD_PERIOD"
+                      },
+                      {
+                        "code": "000001.SZ",
+                        "name": "平安银行",
+                        "holdingPeriodDays": 1,
+                        "side": "BUY",
+                        "date": "2026-12-23",
+                        "time": "09:30:03",
+                        "price": 11.52,
+                        "shares": 100.0,
+                        "amount": 1152.0,
+                        "pnl": 0.0,
+                        "returnPct": 0.0,
+                        "reason": "OPEN_BUY"
+                      },
+                      {
+                        "code": "000001.SZ",
+                        "name": "平安银行",
+                        "holdingPeriodDays": 5,
+                        "side": "BUY",
+                        "date": "2026-12-23",
+                        "time": "09:30:03",
+                        "price": 11.52,
+                        "shares": 100.0,
+                        "amount": 1152.0,
+                        "pnl": 0.0,
+                        "returnPct": 0.0,
+                        "reason": "OPEN_BUY"
+                      }
+                    ]
                   }
                 }
               }
@@ -16784,7 +17220,7 @@
           "External Strategy Run"
         ],
         "summary": "停止周期策略",
-        "description": "停止周期策略",
+        "description": "停止评估，持仓快照保留，再次启动时接着继续。",
         "operationId": "stopCycleStrategyRun",
         "responses": {
           "200": {
@@ -17135,33 +17571,59 @@
                           "type": "string",
                           "description": "最近一次未成交原因"
                         },
-                        "cash": {
-                          "type": "number",
-                          "description": "可用资金"
+                        "signalCount": {
+                          "type": "integer",
+                          "description": "运行以来的买入信号数，按股票和买入日各计一次"
                         },
-                        "equity": {
-                          "type": "number",
-                          "description": "当前资产"
-                        },
-                        "marketValue": {
-                          "type": "number",
-                          "description": "持仓市值"
-                        },
-                        "todayReturn": {
-                          "type": "number",
-                          "description": "今日收益"
-                        },
-                        "totalReturn": {
-                          "type": "number",
-                          "description": "累计收益"
-                        },
-                        "annualizedReturn": {
-                          "type": "number",
-                          "description": "年化收益"
-                        },
-                        "maxDrawdown": {
-                          "type": "number",
-                          "description": "最大回撤"
+                        "periodStats": {
+                          "type": "array",
+                          "description": "各持股周期涨跌幅统计，字段同周期回测。已平仓取落库的卖出成交，未平仓笔数取当前持仓",
+                          "items": {
+                            "type": "object",
+                            "description": "单一持股周期统计",
+                            "properties": {
+                              "holdingPeriodDays": {
+                                "type": "integer",
+                                "description": "持股天数"
+                              },
+                              "avgReturnPct": {
+                                "type": "number",
+                                "description": "平均涨跌幅，百分数"
+                              },
+                              "maxReturnPct": {
+                                "type": "number",
+                                "description": "最大涨跌幅，百分数"
+                              },
+                              "minReturnPct": {
+                                "type": "number",
+                                "description": "最小涨跌幅，百分数"
+                              },
+                              "avgWinReturnPct": {
+                                "type": "number",
+                                "description": "上涨平均涨跌幅，百分数"
+                              },
+                              "avgLossReturnPct": {
+                                "type": "number",
+                                "description": "下跌平均涨跌幅，百分数"
+                              },
+                              "payoffRatio": {
+                                "type": "number",
+                                "description": "盈亏比"
+                              },
+                              "winRatePct": {
+                                "type": "number",
+                                "description": "上涨概率，百分数，分母只含已平仓笔数"
+                              },
+                              "closedCount": {
+                                "type": "integer",
+                                "description": "已平仓笔数"
+                              },
+                              "openCount": {
+                                "type": "integer",
+                                "description": "未平仓笔数"
+                              }
+                            }
+                          }
                         },
                         "holdingCount": {
                           "type": "integer",
@@ -17217,13 +17679,17 @@
                               "pendingReason": {
                                 "type": "string",
                                 "description": "待卖出原因。到期但暂不能卖出时为 HOLD_PERIOD"
+                              },
+                              "returnPct": {
+                                "type": "number",
+                                "description": "持仓涨跌幅，百分数"
                               }
                             }
                           }
                         },
                         "trades": {
                           "type": "array",
-                          "description": "已成交买卖",
+                          "description": "当天盘中成交，按时间先后。历史成交见成交记录分页接口",
                           "items": {
                             "type": "object",
                             "description": "一笔周期策略运行成交",
@@ -17293,27 +17759,121 @@
                       "quoteFeedReady": true,
                       "holdingPeriods": [
                         1,
-                        2,
-                        3,
-                        5,
-                        10,
-                        20,
-                        30,
-                        60
+                        5
                       ],
-                      "lastTickAt": 0,
-                      "lastTickMs": 0,
-                      "cash": 1000000.0,
-                      "equity": 1000000.0,
-                      "marketValue": 0.0,
-                      "todayReturn": 0.0,
-                      "totalReturn": -100.0,
-                      "annualizedReturn": 0.0,
-                      "maxDrawdown": 0.0,
-                      "holdingCount": 0,
-                      "pendingBuyCount": 275,
-                      "positions": [],
-                      "trades": []
+                      "lastTickAt": 1797989403000,
+                      "lastTickMs": 12,
+                      "signalCount": 2,
+                      "periodStats": [
+                        {
+                          "holdingPeriodDays": 1,
+                          "avgReturnPct": 1.5,
+                          "maxReturnPct": 1.5,
+                          "minReturnPct": 1.5,
+                          "avgWinReturnPct": 1.5,
+                          "avgLossReturnPct": 0,
+                          "payoffRatio": 0,
+                          "winRatePct": 100.0,
+                          "closedCount": 1,
+                          "openCount": 1
+                        },
+                        {
+                          "holdingPeriodDays": 5,
+                          "avgReturnPct": 0,
+                          "maxReturnPct": 0,
+                          "minReturnPct": 0,
+                          "avgWinReturnPct": 0,
+                          "avgLossReturnPct": 0,
+                          "payoffRatio": 0,
+                          "winRatePct": 0,
+                          "closedCount": 0,
+                          "openCount": 2
+                        }
+                      ],
+                      "holdingCount": 3,
+                      "pendingBuyCount": 0,
+                      "positions": [
+                        {
+                          "code": "600000.SH",
+                          "name": "浦发银行",
+                          "holdingPeriodDays": 5,
+                          "buyDate": "2026-12-22",
+                          "shares": 100.0,
+                          "costPrice": 8.0,
+                          "holdDays": 1,
+                          "lastPrice": 8.12,
+                          "marketValue": 812.0,
+                          "returnPct": 1.5
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 1,
+                          "buyDate": "2026-12-23",
+                          "shares": 100.0,
+                          "costPrice": 11.52,
+                          "holdDays": 0,
+                          "lastPrice": 11.64,
+                          "marketValue": 1164.0,
+                          "returnPct": 1.04
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 5,
+                          "buyDate": "2026-12-23",
+                          "shares": 100.0,
+                          "costPrice": 11.52,
+                          "holdDays": 0,
+                          "lastPrice": 11.64,
+                          "marketValue": 1164.0,
+                          "returnPct": 1.04
+                        }
+                      ],
+                      "trades": [
+                        {
+                          "code": "600000.SH",
+                          "name": "浦发银行",
+                          "holdingPeriodDays": 1,
+                          "side": "SELL",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 8.12,
+                          "shares": 100.0,
+                          "amount": 812.0,
+                          "pnl": 12.0,
+                          "returnPct": 1.5,
+                          "reason": "HOLD_PERIOD"
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 1,
+                          "side": "BUY",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 11.52,
+                          "shares": 100.0,
+                          "amount": 1152.0,
+                          "pnl": 0.0,
+                          "returnPct": 0.0,
+                          "reason": "OPEN_BUY"
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 5,
+                          "side": "BUY",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 11.52,
+                          "shares": 100.0,
+                          "amount": 1152.0,
+                          "pnl": 0.0,
+                          "returnPct": 0.0,
+                          "reason": "OPEN_BUY"
+                        }
+                      ]
                     }
                   }
                 },
@@ -17328,27 +17888,121 @@
                     "quoteFeedReady": true,
                     "holdingPeriods": [
                       1,
-                      2,
-                      3,
-                      5,
-                      10,
-                      20,
-                      30,
-                      60
+                      5
                     ],
-                    "lastTickAt": 0,
-                    "lastTickMs": 0,
-                    "cash": 1000000.0,
-                    "equity": 1000000.0,
-                    "marketValue": 0.0,
-                    "todayReturn": 0.0,
-                    "totalReturn": -100.0,
-                    "annualizedReturn": 0.0,
-                    "maxDrawdown": 0.0,
-                    "holdingCount": 0,
-                    "pendingBuyCount": 275,
-                    "positions": [],
-                    "trades": []
+                    "lastTickAt": 1797989403000,
+                    "lastTickMs": 12,
+                    "signalCount": 2,
+                    "periodStats": [
+                      {
+                        "holdingPeriodDays": 1,
+                        "avgReturnPct": 1.5,
+                        "maxReturnPct": 1.5,
+                        "minReturnPct": 1.5,
+                        "avgWinReturnPct": 1.5,
+                        "avgLossReturnPct": 0,
+                        "payoffRatio": 0,
+                        "winRatePct": 100.0,
+                        "closedCount": 1,
+                        "openCount": 1
+                      },
+                      {
+                        "holdingPeriodDays": 5,
+                        "avgReturnPct": 0,
+                        "maxReturnPct": 0,
+                        "minReturnPct": 0,
+                        "avgWinReturnPct": 0,
+                        "avgLossReturnPct": 0,
+                        "payoffRatio": 0,
+                        "winRatePct": 0,
+                        "closedCount": 0,
+                        "openCount": 2
+                      }
+                    ],
+                    "holdingCount": 3,
+                    "pendingBuyCount": 0,
+                    "positions": [
+                      {
+                        "code": "600000.SH",
+                        "name": "浦发银行",
+                        "holdingPeriodDays": 5,
+                        "buyDate": "2026-12-22",
+                        "shares": 100.0,
+                        "costPrice": 8.0,
+                        "holdDays": 1,
+                        "lastPrice": 8.12,
+                        "marketValue": 812.0,
+                        "returnPct": 1.5
+                      },
+                      {
+                        "code": "000001.SZ",
+                        "name": "平安银行",
+                        "holdingPeriodDays": 1,
+                        "buyDate": "2026-12-23",
+                        "shares": 100.0,
+                        "costPrice": 11.52,
+                        "holdDays": 0,
+                        "lastPrice": 11.64,
+                        "marketValue": 1164.0,
+                        "returnPct": 1.04
+                      },
+                      {
+                        "code": "000001.SZ",
+                        "name": "平安银行",
+                        "holdingPeriodDays": 5,
+                        "buyDate": "2026-12-23",
+                        "shares": 100.0,
+                        "costPrice": 11.52,
+                        "holdDays": 0,
+                        "lastPrice": 11.64,
+                        "marketValue": 1164.0,
+                        "returnPct": 1.04
+                      }
+                    ],
+                    "trades": [
+                      {
+                        "code": "600000.SH",
+                        "name": "浦发银行",
+                        "holdingPeriodDays": 1,
+                        "side": "SELL",
+                        "date": "2026-12-23",
+                        "time": "09:30:03",
+                        "price": 8.12,
+                        "shares": 100.0,
+                        "amount": 812.0,
+                        "pnl": 12.0,
+                        "returnPct": 1.5,
+                        "reason": "HOLD_PERIOD"
+                      },
+                      {
+                        "code": "000001.SZ",
+                        "name": "平安银行",
+                        "holdingPeriodDays": 1,
+                        "side": "BUY",
+                        "date": "2026-12-23",
+                        "time": "09:30:03",
+                        "price": 11.52,
+                        "shares": 100.0,
+                        "amount": 1152.0,
+                        "pnl": 0.0,
+                        "returnPct": 0.0,
+                        "reason": "OPEN_BUY"
+                      },
+                      {
+                        "code": "000001.SZ",
+                        "name": "平安银行",
+                        "holdingPeriodDays": 5,
+                        "side": "BUY",
+                        "date": "2026-12-23",
+                        "time": "09:30:03",
+                        "price": 11.52,
+                        "shares": 100.0,
+                        "amount": 1152.0,
+                        "pnl": 0.0,
+                        "returnPct": 0.0,
+                        "reason": "OPEN_BUY"
+                      }
+                    ]
                   }
                 }
               }
@@ -22447,6 +23101,888 @@
           }
         }
       }
+    },
+    "/api/gnquant/strategy-run/quant/strategies/{strategyId}/trades": {
+      "get": {
+        "tags": [
+          "External Strategy Run"
+        ],
+        "summary": "量化策略成交记录",
+        "description": "分页读取已落库的盘中成交，新的在前；不要求策略正在运行。",
+        "operationId": "quantStrategyRunTrades",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，资源不存在 404，方法不支持 405，响应类型不支持 406，数据冲突 409，内容过大 413，内容类型不支持 415，限流 429，服务暂时不可用 503，超时 504，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "策略运行盘中成交分页",
+                      "properties": {
+                        "strategyId": {
+                          "type": "string",
+                          "description": "策略编号"
+                        },
+                        "total": {
+                          "type": "integer",
+                          "description": "总条数"
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "description": "每页条数"
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "description": "偏移量"
+                        },
+                        "hasMore": {
+                          "type": "boolean",
+                          "description": "是否还有更多"
+                        },
+                        "trades": {
+                          "type": "array",
+                          "description": "成交列表，新的在前",
+                          "items": {
+                            "type": "object",
+                            "description": "一笔成交",
+                            "properties": {
+                              "code": {
+                                "type": "string",
+                                "description": "证券代码"
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "证券名称"
+                              },
+                              "side": {
+                                "type": "string",
+                                "description": "方向，买入为 BUY，卖出为 SELL"
+                              },
+                              "date": {
+                                "type": "string",
+                                "description": "成交日期"
+                              },
+                              "time": {
+                                "type": "string",
+                                "description": "成交时刻，HH:mm:ss"
+                              },
+                              "price": {
+                                "type": "number",
+                                "description": "成交价"
+                              },
+                              "shares": {
+                                "type": "number",
+                                "description": "成交股数"
+                              },
+                              "amount": {
+                                "type": "number",
+                                "description": "成交金额"
+                              },
+                              "pnl": {
+                                "type": "number",
+                                "description": "盈亏"
+                              },
+                              "returnPct": {
+                                "type": "number",
+                                "description": "收益率，百分数"
+                              },
+                              "reason": {
+                                "type": "string",
+                                "description": "成交原因，如 STOP_LOSS、TAKE_PROFIT、SELL_SIGNAL、HOLD_PERIOD"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "strategyId": "qs_1a2b3c4d5e6f",
+                      "total": 1,
+                      "limit": 50,
+                      "offset": 0,
+                      "hasMore": false,
+                      "trades": [
+                        {
+                          "code": "600000.SH",
+                          "name": "浦发银行",
+                          "side": "SELL",
+                          "date": "2026-12-23",
+                          "time": "10:15:21",
+                          "price": 8.3,
+                          "shares": 1000.0,
+                          "amount": 8300.0,
+                          "pnl": 300.0,
+                          "returnPct": 3.75,
+                          "reason": "SELL_SIGNAL"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "strategyId": "qs_1a2b3c4d5e6f",
+                    "total": 1,
+                    "limit": 50,
+                    "offset": 0,
+                    "hasMore": false,
+                    "trades": [
+                      {
+                        "code": "600000.SH",
+                        "name": "浦发银行",
+                        "side": "SELL",
+                        "date": "2026-12-23",
+                        "time": "10:15:21",
+                        "price": 8.3,
+                        "shares": 1000.0,
+                        "amount": 8300.0,
+                        "pnl": 300.0,
+                        "returnPct": 3.75,
+                        "reason": "SELL_SIGNAL"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误、缺少参数、类型不正确或请求体无法解析",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权。配置了 API Key 时，请求头缺少或不匹配 X-API-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "invalid or missing X-API-Key"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "策略、回测、组合或运行会话不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "该策略没有进行中的策略运行"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不被该接口接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型无法满足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "数据服务暂时不可用。依赖服务未就绪且说明含地址或内部细节时，返回「服务暂时不可用」",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/external-strategy-run/quantStrategyRunTrades",
+          "metadata": {
+            "title": "量化策略成交记录",
+            "sidebarTitle": "量化策略成交记录"
+          }
+        },
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "description": "策略编号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "description": "单日，YYYY-MM-DD。传了该值时忽略 from 和 to",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "description": "开始日期（含），YYYY-MM-DD",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "description": "结束日期（含），YYYY-MM-DD",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "每页条数，取值 1~2000",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "偏移量",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ]
+      }
+    },
+    "/api/gnquant/strategy-run/cycle/strategies/{strategyId}/trades": {
+      "get": {
+        "tags": [
+          "External Strategy Run"
+        ],
+        "summary": "周期策略成交记录",
+        "description": "分页读取已落库的盘中成交，新的在前；不要求策略正在运行。",
+        "operationId": "cycleStrategyRunTrades",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "统一响应",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "业务结果",
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "description": "业务状态码。成功为 0；参数错误 400，未授权 401，资源不存在 404，方法不支持 405，响应类型不支持 406，数据冲突 409，内容过大 413，内容类型不支持 415，限流 429，服务暂时不可用 503，超时 504，未预期错误 500，其他失败 1",
+                          "format": "int32"
+                        },
+                        "msg": {
+                          "type": "string",
+                          "description": "说明。成功时为查询成功"
+                        }
+                      }
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "策略运行盘中成交分页",
+                      "properties": {
+                        "strategyId": {
+                          "type": "string",
+                          "description": "策略编号"
+                        },
+                        "total": {
+                          "type": "integer",
+                          "description": "总条数"
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "description": "每页条数"
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "description": "偏移量"
+                        },
+                        "hasMore": {
+                          "type": "boolean",
+                          "description": "是否还有更多"
+                        },
+                        "trades": {
+                          "type": "array",
+                          "description": "成交列表，新的在前",
+                          "items": {
+                            "type": "object",
+                            "description": "一笔成交",
+                            "properties": {
+                              "code": {
+                                "type": "string",
+                                "description": "证券代码"
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "证券名称"
+                              },
+                              "holdingPeriodDays": {
+                                "type": "integer",
+                                "description": "该笔成交的持股天数"
+                              },
+                              "side": {
+                                "type": "string",
+                                "description": "方向，买入为 BUY，卖出为 SELL"
+                              },
+                              "date": {
+                                "type": "string",
+                                "description": "成交日期"
+                              },
+                              "time": {
+                                "type": "string",
+                                "description": "成交时刻，HH:mm:ss"
+                              },
+                              "price": {
+                                "type": "number",
+                                "description": "成交价"
+                              },
+                              "shares": {
+                                "type": "number",
+                                "description": "成交股数"
+                              },
+                              "amount": {
+                                "type": "number",
+                                "description": "成交金额"
+                              },
+                              "pnl": {
+                                "type": "number",
+                                "description": "盈亏"
+                              },
+                              "returnPct": {
+                                "type": "number",
+                                "description": "收益率，百分数"
+                              },
+                              "reason": {
+                                "type": "string",
+                                "description": "成交原因。开盘买入为 OPEN_BUY，到期卖出为 HOLD_PERIOD"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "example": {
+                    "result": {
+                      "code": 0,
+                      "msg": "查询成功"
+                    },
+                    "data": {
+                      "strategyId": "cs_ae7f55c49410",
+                      "total": 5,
+                      "limit": 50,
+                      "offset": 0,
+                      "hasMore": false,
+                      "trades": [
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 5,
+                          "side": "BUY",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 11.52,
+                          "shares": 100.0,
+                          "amount": 1152.0,
+                          "pnl": 0.0,
+                          "returnPct": 0.0,
+                          "reason": "OPEN_BUY"
+                        },
+                        {
+                          "code": "000001.SZ",
+                          "name": "平安银行",
+                          "holdingPeriodDays": 1,
+                          "side": "BUY",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 11.52,
+                          "shares": 100.0,
+                          "amount": 1152.0,
+                          "pnl": 0.0,
+                          "returnPct": 0.0,
+                          "reason": "OPEN_BUY"
+                        },
+                        {
+                          "code": "600000.SH",
+                          "name": "浦发银行",
+                          "holdingPeriodDays": 1,
+                          "side": "SELL",
+                          "date": "2026-12-23",
+                          "time": "09:30:03",
+                          "price": 8.12,
+                          "shares": 100.0,
+                          "amount": 812.0,
+                          "pnl": 12.0,
+                          "returnPct": 1.5,
+                          "reason": "HOLD_PERIOD"
+                        },
+                        {
+                          "code": "600000.SH",
+                          "name": "浦发银行",
+                          "holdingPeriodDays": 5,
+                          "side": "BUY",
+                          "date": "2026-12-22",
+                          "time": "09:30:03",
+                          "price": 8.0,
+                          "shares": 100.0,
+                          "amount": 800.0,
+                          "pnl": 0.0,
+                          "returnPct": 0.0,
+                          "reason": "OPEN_BUY"
+                        },
+                        {
+                          "code": "600000.SH",
+                          "name": "浦发银行",
+                          "holdingPeriodDays": 1,
+                          "side": "BUY",
+                          "date": "2026-12-22",
+                          "time": "09:30:03",
+                          "price": 8.0,
+                          "shares": 100.0,
+                          "amount": 800.0,
+                          "pnl": 0.0,
+                          "returnPct": 0.0,
+                          "reason": "OPEN_BUY"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "example": {
+                  "result": {
+                    "code": 0,
+                    "msg": "查询成功"
+                  },
+                  "data": {
+                    "strategyId": "cs_ae7f55c49410",
+                    "total": 5,
+                    "limit": 50,
+                    "offset": 0,
+                    "hasMore": false,
+                    "trades": [
+                      {
+                        "code": "000001.SZ",
+                        "name": "平安银行",
+                        "holdingPeriodDays": 5,
+                        "side": "BUY",
+                        "date": "2026-12-23",
+                        "time": "09:30:03",
+                        "price": 11.52,
+                        "shares": 100.0,
+                        "amount": 1152.0,
+                        "pnl": 0.0,
+                        "returnPct": 0.0,
+                        "reason": "OPEN_BUY"
+                      },
+                      {
+                        "code": "000001.SZ",
+                        "name": "平安银行",
+                        "holdingPeriodDays": 1,
+                        "side": "BUY",
+                        "date": "2026-12-23",
+                        "time": "09:30:03",
+                        "price": 11.52,
+                        "shares": 100.0,
+                        "amount": 1152.0,
+                        "pnl": 0.0,
+                        "returnPct": 0.0,
+                        "reason": "OPEN_BUY"
+                      },
+                      {
+                        "code": "600000.SH",
+                        "name": "浦发银行",
+                        "holdingPeriodDays": 1,
+                        "side": "SELL",
+                        "date": "2026-12-23",
+                        "time": "09:30:03",
+                        "price": 8.12,
+                        "shares": 100.0,
+                        "amount": 812.0,
+                        "pnl": 12.0,
+                        "returnPct": 1.5,
+                        "reason": "HOLD_PERIOD"
+                      },
+                      {
+                        "code": "600000.SH",
+                        "name": "浦发银行",
+                        "holdingPeriodDays": 5,
+                        "side": "BUY",
+                        "date": "2026-12-22",
+                        "time": "09:30:03",
+                        "price": 8.0,
+                        "shares": 100.0,
+                        "amount": 800.0,
+                        "pnl": 0.0,
+                        "returnPct": 0.0,
+                        "reason": "OPEN_BUY"
+                      },
+                      {
+                        "code": "600000.SH",
+                        "name": "浦发银行",
+                        "holdingPeriodDays": 1,
+                        "side": "BUY",
+                        "date": "2026-12-22",
+                        "time": "09:30:03",
+                        "price": 8.0,
+                        "shares": 100.0,
+                        "amount": 800.0,
+                        "pnl": 0.0,
+                        "returnPct": 0.0,
+                        "reason": "OPEN_BUY"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误、缺少参数、类型不正确或请求体无法解析",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 400,
+                    "msg": "参数错误"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未授权。配置了 API Key 时，请求头缺少或不匹配 X-API-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 401,
+                    "msg": "invalid or missing X-API-Key"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "策略、回测、组合或运行会话不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 404,
+                    "msg": "该周期策略没有进行中的策略运行"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "请求方法不被该接口接受",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 405,
+                    "msg": "请求方法不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "响应类型无法满足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 406,
+                    "msg": "响应类型不支持"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "未预期错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 500,
+                    "msg": "服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "数据服务暂时不可用。依赖服务未就绪且说明含地址或内部细节时，返回「服务暂时不可用」",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 503,
+                    "msg": "数据服务暂时不可用"
+                  },
+                  "data": null
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "请求处理超时",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                },
+                "example": {
+                  "result": {
+                    "code": 504,
+                    "msg": "请求处理超时"
+                  },
+                  "data": null
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/external-strategy-run/cycleStrategyRunTrades",
+          "metadata": {
+            "title": "周期策略成交记录",
+            "sidebarTitle": "周期策略成交记录"
+          }
+        },
+        "parameters": [
+          {
+            "name": "strategyId",
+            "in": "path",
+            "required": true,
+            "description": "策略编号",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "description": "单日，YYYY-MM-DD。传了该值时忽略 from 和 to",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "description": "开始日期（含），YYYY-MM-DD",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "description": "结束日期（含），YYYY-MM-DD",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "每页条数，取值 1~2000",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "偏移量",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -23693,7 +25229,7 @@
           },
           "cumReturn": {
             "type": "number",
-            "description": "累计收益"
+            "description": "累计涨幅（%）：每期信号股等权，次日开盘换成下一期，逐日复利"
           },
           "createdAt": {
             "type": "integer",
@@ -24717,7 +26253,7 @@
           },
           "cumReturn": {
             "type": "number",
-            "description": "累计收益"
+            "description": "累计涨幅（%）：每期信号股等权，次日开盘换成下一期，逐日复利"
           },
           "createdAt": {
             "type": "integer",

@@ -1,34 +1,52 @@
 ---
 title: "策略运行外部接口"
 sidebarTitle: "策略运行"
-description: "量化策略和周期策略分开运行。量化策略和周期策略分开运行。"
+description: "量化策略和周期策略分开运行、停止和查询。"
 ---
 
-会话保存在进程内存中，不落业务表。量化策略和周期策略分开启动、停止和查询，返回结构也分开。
+盘中成交写入 应用库的 `bt_strategy_run_trade`，模拟账户和持仓快照写入 `bt_strategy_run_session`。停止后快照保留，再次启动时接着继续；服务重启后，运行中的策略自动恢复。
+
+量化策略和周期策略分开启动、停止和查询，返回结构也分开。路径已区分两类策略，响应不回传 `strategyType`。
 
 ## 量化策略
 
 基础路径：`/api/gnquant/strategy-run/quant`。
 
-启动时读取已保存量化策略的当前持仓和交易设置，之后按交易设置评估卖出。返回卖出信号、是否按指标卖出、持股周期、止损和止盈，持仓带待卖出原因，成交记录为卖出。路径已区分量化/周期，响应不再回传 `strategyType`。
+第一次运行按量化策略的当前持仓建模拟账户，之后接着上次的账户继续。交易设置取策略当前保存的版本。返回卖出信号、是否按指标卖出、持股周期、止损和止盈，以及账户资金和收益；持仓带待卖出原因，成交记录为卖出。
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | GET | `/` | 进行中的量化策略运行会话 |
-| POST | `/strategies/{strategyId}/start` | 按量化策略持仓与交易设置启动策略运行 |
+| POST | `/strategies/{strategyId}/start` | 启动量化策略运行 |
 | POST | `/strategies/{strategyId}/stop` | 停止量化策略运行。`data` 返回 `strategyId`、`stopped` 和 `running` |
-| GET | `/strategies/{strategyId}` | 量化策略运行持仓、待卖原因与已成交记录 |
+| GET | `/strategies/{strategyId}` | 持仓、待卖原因与当天成交 |
+| GET | `/strategies/{strategyId}/trades` | 分页查询历史成交 |
 
 ## 周期策略
 
 基础路径：`/api/gnquant/strategy-run/cycle`。
 
-启动时读取已保存周期策略的未平仓交易和持股周期。上一信号日的股票在开盘按每个持股周期买入，持有到期后在开盘卖出。周期策略运行不使用指标卖出、止损和止盈。返回 `holdingPeriods` 和 `pendingBuyCount`，持仓带持股天数和买入日期，成交记录包含买入和卖出。路径已区分量化/周期，响应不再回传 `strategyType`。
+第一次运行带入回测里未平仓的交易，之后接着上次的持仓继续，已买过的信号日不再买。上一信号日的股票在开盘按每个持股周期买入，持有到期后在开盘卖出，不使用指标卖出、止损和止盈。持股周期取策略当前保存的版本。
+
+周期策略只评估信号，没有账户资金和账户收益。返回 `signalCount`、`periodStats`（各持股周期涨跌幅统计）、`holdingCount` 和 `pendingBuyCount`；持仓带持股天数、买入日期和涨跌幅，成交记录包含买入和卖出。
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | GET | `/` | 进行中的周期策略运行会话 |
-| POST | `/strategies/{strategyId}/start` | 按周期策略持仓与持股周期启动策略运行 |
+| POST | `/strategies/{strategyId}/start` | 启动周期策略运行 |
 | POST | `/strategies/{strategyId}/stop` | 停止周期策略运行。`data` 返回 `strategyId`、`stopped` 和 `running` |
-| GET | `/strategies/{strategyId}` | 周期策略运行持仓、待买入信号与已成交记录 |
+| GET | `/strategies/{strategyId}` | 持仓、持股周期统计与当天成交 |
+| GET | `/strategies/{strategyId}/trades` | 分页查询历史成交 |
 
+## 成交记录分页
+
+两类策略的 `trades` 接口参数相同，成交按时间倒序返回，不要求策略正在运行。
+
+| 参数 | 说明 |
+|------|------|
+| `date` | 单日，`YYYY-MM-DD`。传了该值时忽略 `from` 和 `to` |
+| `from`、`to` | 起止日期（含） |
+| `limit` | 每页条数，默认 50，最大 2000 |
+| `offset` | 偏移量，默认 0 |
+
+返回 `strategyId`、`total`、`limit`、`offset`、`hasMore` 和 `trades`。周期策略的成交另带 `holdingPeriodDays`。

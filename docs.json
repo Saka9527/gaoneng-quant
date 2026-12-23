@@ -294,10 +294,12 @@
                   "POST /api/gnquant/strategy-run/quant/strategies/{strategyId}/start",
                   "POST /api/gnquant/strategy-run/quant/strategies/{strategyId}/stop",
                   "GET /api/gnquant/strategy-run/quant/strategies/{strategyId}",
+                  "GET /api/gnquant/strategy-run/quant/strategies/{strategyId}/trades",
                   "GET /api/gnquant/strategy-run/cycle",
                   "POST /api/gnquant/strategy-run/cycle/strategies/{strategyId}/start",
                   "POST /api/gnquant/strategy-run/cycle/strategies/{strategyId}/stop",
-                  "GET /api/gnquant/strategy-run/cycle/strategies/{strategyId}"
+                  "GET /api/gnquant/strategy-run/cycle/strategies/{strategyId}",
+                  "GET /api/gnquant/strategy-run/cycle/strategies/{strategyId}/trades"
                 ]
               }
             ]
