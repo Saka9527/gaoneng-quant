@@ -2832,7 +2832,19 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，保存时记为创建者。不传或超过 64 字时返回参数错误。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
       }
     },
     "/api/internal/product/factor-combo/constituents": {
@@ -4147,6 +4159,10 @@
             "type": "integer",
             "description": "进度，0 到 100",
             "format": "int32"
+          },
+          "userId": {
+            "type": "string",
+            "description": "创建用户编号，历史记录可能为空"
           }
         }
       },

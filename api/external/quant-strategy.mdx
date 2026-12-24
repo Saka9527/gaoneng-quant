@@ -4,7 +4,7 @@ sidebarTitle: "量化策略"
 description: "量化策略热门股、领涨股、热门排行、榜单、回测记录、策略、广场、持仓、调仓和选股。"
 ---
 
-基础路径：`/api/gnquant`。用户关系由其他项目维护，这里按编号读写策略数据。
+基础路径：`/api/gnquant`。保存、更新和修改公开/分享标记需要请求头 `X-User-Id`，并且只有创建者可以修改。不传编号的列表返回当前用户自己的记录。详情、持仓、调仓和选股：创建者可见自己的记录，其他人只能看到已公开的策略；回测只有创建者可以查看。列表和详情返回创建用户 `userId`。
 
 ## 总览
 
@@ -20,7 +20,7 @@ description: "量化策略热门股、领涨股、热门排行、榜单、回测
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | POST | `/quant/backtests/save` | 保存量化策略回测。请求体为 `name`、`config` |
-| GET | `/quant/backtests?ids=` | 按回测编号读取量化策略回测列表 |
+| GET | `/quant/backtests` | 按回测编号读取列表。`ids` 可重复传多个；不传时返回当前用户自己的回测 |
 | GET | `/quant/backtests/{id}` | 量化策略回测详情 |
 | PUT | `/quant/backtests/{id}` | 更新量化回测名称与参数（不重跑）。选股条件用 `calcType`、`gltFactorGroupItemList`、`start`。`data` 返回 `backtestId`、`updated`、`updatedAt` |
 
@@ -29,7 +29,7 @@ description: "量化策略热门股、领涨股、热门排行、榜单、回测
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | POST | `/quant/strategies/save` | 保存量化策略。请求体为 `name`（≤10 字）、`description`（≤50 字）、`publicFlag`/`shareFlag`（新建缺省 true）、`config`。`data` 返回 `strategyId`、`success`、`updatedAt` |
-| GET | `/quant/strategies?ids=` | 按策略编号读取量化策略 |
+| GET | `/quant/strategies` | 按策略编号读取列表。`ids` 可重复传多个；不传时返回当前用户自己的策略 |
 | GET | `/quant/plaza` | 策略广场中的量化策略 |
 | GET | `/quant/strategies/{id}` | 量化策略详情 |
 | PUT | `/quant/strategies/{id}` | 更新量化策略（可部分字段）。`data` 返回 `strategyId`、`success`、`updatedAt` |

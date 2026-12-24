@@ -1609,7 +1609,8 @@
                         "winRate": 0.4567,
                         "maxDrawdown": 0.1814,
                         "createdAt": "2026-12-16T11:22:03.409+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "ps_0b384f88fc95",
@@ -1620,7 +1621,8 @@
                         "winRate": 0.3433,
                         "maxDrawdown": 0.0956,
                         "createdAt": "2026-12-16T11:06:11.266+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "ps_3977bc00ca58",
@@ -1631,7 +1633,8 @@
                         "winRate": 0.3433,
                         "maxDrawdown": 0.0956,
                         "createdAt": "2026-12-16T11:01:47.963+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -1651,7 +1654,8 @@
                       "winRate": 0.4567,
                       "maxDrawdown": 0.1814,
                       "createdAt": "2026-12-16T11:22:03.409+08:00",
-                      "establishedDays": 0
+                      "establishedDays": 0,
+                      "userId": "u10086"
                     },
                     {
                       "strategyId": "ps_0b384f88fc95",
@@ -1662,7 +1666,8 @@
                       "winRate": 0.3433,
                       "maxDrawdown": 0.0956,
                       "createdAt": "2026-12-16T11:06:11.266+08:00",
-                      "establishedDays": 0
+                      "establishedDays": 0,
+                      "userId": "u10086"
                     },
                     {
                       "strategyId": "ps_3977bc00ca58",
@@ -1673,7 +1678,8 @@
                       "winRate": 0.3433,
                       "maxDrawdown": 0.0956,
                       "createdAt": "2026-12-16T11:01:47.963+08:00",
-                      "establishedDays": 0
+                      "establishedDays": 0,
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -1883,7 +1889,8 @@
                         "bestWinRate": 49.72,
                         "bestWinPeriod": 5,
                         "cumReturn": 28.3,
-                        "createdAt": "2026-12-16T11:23:38.856+08:00"
+                        "createdAt": "2026-12-16T11:23:38.856+08:00",
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "cs_80f38a0be9f4",
@@ -1895,7 +1902,8 @@
                         "bestWinRate": 46.82,
                         "bestWinPeriod": 1,
                         "cumReturn": -92.5301,
-                        "createdAt": "2026-12-16T11:07:37.468+08:00"
+                        "createdAt": "2026-12-16T11:07:37.468+08:00",
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "cs_fbc7d3446e65",
@@ -1907,7 +1915,8 @@
                         "bestWinRate": 47.6,
                         "bestWinPeriod": 10,
                         "cumReturn": -96.3677,
-                        "createdAt": "2026-12-16T11:10:07.269+08:00"
+                        "createdAt": "2026-12-16T11:10:07.269+08:00",
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -1928,7 +1937,8 @@
                       "bestWinRate": 49.72,
                       "bestWinPeriod": 5,
                       "cumReturn": 28.3,
-                      "createdAt": "2026-12-16T11:23:38.856+08:00"
+                      "createdAt": "2026-12-16T11:23:38.856+08:00",
+                      "userId": "u10086"
                     },
                     {
                       "strategyId": "cs_80f38a0be9f4",
@@ -1940,7 +1950,8 @@
                       "bestWinRate": 46.82,
                       "bestWinPeriod": 1,
                       "cumReturn": -92.5301,
-                      "createdAt": "2026-12-16T11:07:37.468+08:00"
+                      "createdAt": "2026-12-16T11:07:37.468+08:00",
+                      "userId": "u10086"
                     },
                     {
                       "strategyId": "cs_fbc7d3446e65",
@@ -1952,7 +1963,8 @@
                       "bestWinRate": 47.6,
                       "bestWinPeriod": 10,
                       "cumReturn": -96.3677,
-                      "createdAt": "2026-12-16T11:10:07.269+08:00"
+                      "createdAt": "2026-12-16T11:10:07.269+08:00",
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -2190,7 +2202,8 @@
                         "dayChangePct": 0.0,
                         "ret5d": 10.06,
                         "ret10d": 7.71,
-                        "createdAt": "2026-12-16T10:53:03.360+08:00"
+                        "createdAt": "2026-12-16T10:53:03.360+08:00",
+                        "userId": "u10086"
                       },
                       {
                         "comboId": "4d10e3149dad47eb8265ce5948c807de",
@@ -2199,7 +2212,8 @@
                         "dayChangePct": 0.0,
                         "ret5d": 6.34,
                         "ret10d": 0.79,
-                        "createdAt": "2026-12-16T10:58:26.080+08:00"
+                        "createdAt": "2026-12-16T10:58:26.080+08:00",
+                        "userId": "u10086"
                       },
                       {
                         "comboId": "a8d6e41a0c62467abebfac5c19f0ce8d",
@@ -2208,7 +2222,8 @@
                         "dayChangePct": 0.0,
                         "ret5d": 6.34,
                         "ret10d": 0.79,
-                        "createdAt": "2026-12-16T11:19:03.142+08:00"
+                        "createdAt": "2026-12-16T11:19:03.142+08:00",
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -2226,7 +2241,8 @@
                       "dayChangePct": 0.0,
                       "ret5d": 10.06,
                       "ret10d": 7.71,
-                      "createdAt": "2026-12-16T10:53:03.360+08:00"
+                      "createdAt": "2026-12-16T10:53:03.360+08:00",
+                      "userId": "u10086"
                     },
                     {
                       "comboId": "4d10e3149dad47eb8265ce5948c807de",
@@ -2235,7 +2251,8 @@
                       "dayChangePct": 0.0,
                       "ret5d": 6.34,
                       "ret10d": 0.79,
-                      "createdAt": "2026-12-16T10:58:26.080+08:00"
+                      "createdAt": "2026-12-16T10:58:26.080+08:00",
+                      "userId": "u10086"
                     },
                     {
                       "comboId": "a8d6e41a0c62467abebfac5c19f0ce8d",
@@ -2244,7 +2261,8 @@
                       "dayChangePct": 0.0,
                       "ret5d": 6.34,
                       "ret10d": 0.79,
-                      "createdAt": "2026-12-16T11:19:03.142+08:00"
+                      "createdAt": "2026-12-16T11:19:03.142+08:00",
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -2492,7 +2510,8 @@
                         "winRate": 0.4567,
                         "maxDrawdown": 0.1814,
                         "createdAt": "2026-12-16T11:22:03.409+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "ps_0b384f88fc95",
@@ -2503,7 +2522,8 @@
                         "winRate": 0.3433,
                         "maxDrawdown": 0.0956,
                         "createdAt": "2026-12-16T11:06:11.266+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "ps_3977bc00ca58",
@@ -2514,7 +2534,8 @@
                         "winRate": 0.3433,
                         "maxDrawdown": 0.0956,
                         "createdAt": "2026-12-16T11:01:47.963+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -2534,7 +2555,8 @@
                       "winRate": 0.4567,
                       "maxDrawdown": 0.1814,
                       "createdAt": "2026-12-16T11:22:03.409+08:00",
-                      "establishedDays": 0
+                      "establishedDays": 0,
+                      "userId": "u10086"
                     },
                     {
                       "strategyId": "ps_0b384f88fc95",
@@ -2545,7 +2567,8 @@
                       "winRate": 0.3433,
                       "maxDrawdown": 0.0956,
                       "createdAt": "2026-12-16T11:06:11.266+08:00",
-                      "establishedDays": 0
+                      "establishedDays": 0,
+                      "userId": "u10086"
                     },
                     {
                       "strategyId": "ps_3977bc00ca58",
@@ -2556,7 +2579,8 @@
                       "winRate": 0.3433,
                       "maxDrawdown": 0.0956,
                       "createdAt": "2026-12-16T11:01:47.963+08:00",
-                      "establishedDays": 0
+                      "establishedDays": 0,
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -2812,6 +2836,10 @@
                           "createdAt": {
                             "type": "integer",
                             "description": "创建时间，毫秒"
+                          },
+                          "userId": {
+                            "type": "string",
+                            "description": "创建用户编号，历史记录可能为空"
                           }
                         }
                       }
@@ -2834,7 +2862,8 @@
                         "signalCount": 51317,
                         "startDate": "2025-06-01",
                         "endDate": "2025-12-11",
-                        "createdAt": "2026-12-16T13:07:48.541+08:00"
+                        "createdAt": "2026-12-16T13:07:48.541+08:00",
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -2856,7 +2885,8 @@
                       "signalCount": 51317,
                       "startDate": "2025-06-01",
                       "endDate": "2025-12-11",
-                      "createdAt": "2026-12-16T13:07:48.541+08:00"
+                      "createdAt": "2026-12-16T13:07:48.541+08:00",
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -3010,10 +3040,20 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。不传编号时返回该用户自己的回测（此时必须传）；传编号时只返回其中本人创建的回测，未记录创建者的历史回测除外。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "ids",
             "in": "query",
-            "required": true,
-            "description": "回测编号",
+            "required": false,
+            "description": "回测编号，可重复传多个。不传时返回当前用户自己的回测",
             "schema": {
               "type": "array",
               "items": {
@@ -3215,7 +3255,8 @@
                           }
                         ],
                         "tradeCount": 153951
-                      }
+                      },
+                      "userId": "u10086"
                     }
                   }
                 },
@@ -3372,7 +3413,8 @@
                         }
                       ],
                       "tradeCount": 153951
-                    }
+                    },
+                    "userId": "u10086"
                   }
                 }
               }
@@ -3524,6 +3566,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：周期策略回测详情。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/cycle-backtests-detail.png\" alt=\"周期策略回测详情\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。回测只有创建者可以查看；未记录创建者的历史回测可按编号查看。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -3793,6 +3845,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：周期回测详情顶部的编辑参数。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/cycle-backtests-update.png\" alt=\"周期回测详情顶部的编辑参数\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与创建者一致，否则返回参数错误。未记录创建者的历史记录，第一次修改时记为该用户创建。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -4180,6 +4242,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。回测只有创建者可以查看；未记录创建者的历史回测可按编号查看。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -4304,7 +4376,8 @@
                         "bestWinRate": 42.89,
                         "bestWinPeriod": 1,
                         "cumReturn": -100.0,
-                        "createdAt": "2026-12-16T13:08:26.124+08:00"
+                        "createdAt": "2026-12-16T13:08:26.124+08:00",
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -4325,7 +4398,8 @@
                       "bestWinRate": 42.89,
                       "bestWinPeriod": 1,
                       "cumReturn": -100.0,
-                      "createdAt": "2026-12-16T13:08:26.124+08:00"
+                      "createdAt": "2026-12-16T13:08:26.124+08:00",
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -4479,10 +4553,20 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。不传编号时返回该用户自己的记录（此时必须传）；传编号时只返回其中已公开或本人创建的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "ids",
             "in": "query",
-            "required": true,
-            "description": "策略编号",
+            "required": false,
+            "description": "策略编号，可重复传多个。不传时返回当前用户自己的策略",
             "schema": {
               "type": "array",
               "items": {
@@ -4551,7 +4635,8 @@
                         "bestWinRate": 49.72,
                         "bestWinPeriod": 5,
                         "cumReturn": 28.3,
-                        "createdAt": "2026-12-16T11:23:38.856+08:00"
+                        "createdAt": "2026-12-16T11:23:38.856+08:00",
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "cs_80f38a0be9f4",
@@ -4563,7 +4648,8 @@
                         "bestWinRate": 46.82,
                         "bestWinPeriod": 1,
                         "cumReturn": -92.5301,
-                        "createdAt": "2026-12-16T11:07:37.468+08:00"
+                        "createdAt": "2026-12-16T11:07:37.468+08:00",
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "cs_fbc7d3446e65",
@@ -4575,7 +4661,8 @@
                         "bestWinRate": 47.6,
                         "bestWinPeriod": 10,
                         "cumReturn": -96.3677,
-                        "createdAt": "2026-12-16T11:10:07.269+08:00"
+                        "createdAt": "2026-12-16T11:10:07.269+08:00",
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -4596,7 +4683,8 @@
                       "bestWinRate": 49.72,
                       "bestWinPeriod": 5,
                       "cumReturn": 28.3,
-                      "createdAt": "2026-12-16T11:23:38.856+08:00"
+                      "createdAt": "2026-12-16T11:23:38.856+08:00",
+                      "userId": "u10086"
                     },
                     {
                       "strategyId": "cs_80f38a0be9f4",
@@ -4608,7 +4696,8 @@
                       "bestWinRate": 46.82,
                       "bestWinPeriod": 1,
                       "cumReturn": -92.5301,
-                      "createdAt": "2026-12-16T11:07:37.468+08:00"
+                      "createdAt": "2026-12-16T11:07:37.468+08:00",
+                      "userId": "u10086"
                     },
                     {
                       "strategyId": "cs_fbc7d3446e65",
@@ -4620,7 +4709,8 @@
                       "bestWinRate": 47.6,
                       "bestWinPeriod": 10,
                       "cumReturn": -96.3677,
-                      "createdAt": "2026-12-16T11:10:07.269+08:00"
+                      "createdAt": "2026-12-16T11:10:07.269+08:00",
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -5087,7 +5177,7 @@
                         }
                       ],
                       "benchmark": "000300",
-                      "riskHint": "数据基于历史，不预示未来；各指标存在局限性，适用场景不同。股票池由模型回测生成，投资者需结合行情审慎使用、严控风险。软件策略为模拟撮合价格，实盘可能无法按模拟价成交；未开通新三板、创业板、科创板、北交所权限时，部分标的无法交易。"
+                      "userId": "u10086"
                     }
                   }
                 },
@@ -5368,7 +5458,7 @@
                       }
                     ],
                     "benchmark": "000300",
-                    "riskHint": "数据基于历史，不预示未来；各指标存在局限性，适用场景不同。股票池由模型回测生成，投资者需结合行情审慎使用、严控风险。软件策略为模拟撮合价格，实盘可能无法按模拟价成交；未开通新三板、创业板、科创板、北交所权限时，部分标的无法交易。"
+                    "userId": "u10086"
                   }
                 }
               }
@@ -5520,6 +5610,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：周期策略详情。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/cycle-strategies-detail.png\" alt=\"周期策略详情\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -5789,6 +5889,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：周期策略详情顶部的编辑参数。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/cycle-strategies-update.png\" alt=\"周期策略详情顶部的编辑参数\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与创建者一致，否则返回参数错误。未记录创建者的历史记录，第一次修改时记为该用户创建。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -6132,6 +6242,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与创建者一致，否则返回参数错误。未记录创建者的历史记录，第一次修改时记为该用户创建。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -6411,6 +6531,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：周期策略详情顶部的分享设置。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/cycle-strategies-share.png\" alt=\"周期策略详情顶部的分享设置\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与创建者一致，否则返回参数错误。未记录创建者的历史记录，第一次修改时记为该用户创建。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -6703,6 +6833,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：周期策略详情今日信号。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/cycle-strategies-signals.png\" alt=\"周期策略详情今日信号\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -7013,6 +7153,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。编号是周期策略时按策略可见性判断，是周期回测时只有创建者可以查看。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -7143,6 +7293,10 @@
                           "createdAt": {
                             "type": "integer",
                             "description": "创建时间，毫秒"
+                          },
+                          "userId": {
+                            "type": "string",
+                            "description": "创建用户编号，历史记录可能为空"
                           }
                         }
                       }
@@ -7160,7 +7314,8 @@
                         "factorNames": "短波金叉区域,火箭信号区域,当日上涨,辅助金叉区域,成交额前20%",
                         "totalReturn": -0.1207,
                         "winRate": 0.2432,
-                        "createdAt": "2026-12-16T13:07:29.216+08:00"
+                        "createdAt": "2026-12-16T13:07:29.216+08:00",
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -7177,7 +7332,8 @@
                       "factorNames": "短波金叉区域,火箭信号区域,当日上涨,辅助金叉区域,成交额前20%",
                       "totalReturn": -0.1207,
                       "winRate": 0.2432,
-                      "createdAt": "2026-12-16T13:07:29.216+08:00"
+                      "createdAt": "2026-12-16T13:07:29.216+08:00",
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -7331,10 +7487,20 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。不传编号时返回该用户自己的回测（此时必须传）；传编号时只返回其中本人创建的回测，未记录创建者的历史回测除外。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "ids",
             "in": "query",
-            "required": true,
-            "description": "回测编号",
+            "required": false,
+            "description": "回测编号，可重复传多个。不传时返回当前用户自己的回测",
             "schema": {
               "type": "array",
               "items": {
@@ -7681,7 +7847,8 @@
                             "industry": "S73"
                           }
                         ]
-                      }
+                      },
+                      "userId": "u10086"
                     }
                   }
                 },
@@ -7983,7 +8150,8 @@
                           "industry": "S73"
                         }
                       ]
-                    }
+                    },
+                    "userId": "u10086"
                   }
                 }
               }
@@ -8135,6 +8303,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略回测详情。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/quant-backtests-detail.png\" alt=\"量化策略回测详情\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。回测只有创建者可以查看；未记录创建者的历史回测可按编号查看。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -8422,6 +8600,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与创建者一致，否则返回参数错误。未记录创建者的历史记录，第一次修改时记为该用户创建。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -8565,7 +8753,8 @@
                         "todayReturn": 0.0046,
                         "winRate": 0.2432,
                         "maxDrawdown": 0.1845,
-                        "createdAt": "2026-12-16T13:07:29.345+08:00"
+                        "createdAt": "2026-12-16T13:07:29.345+08:00",
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -8584,7 +8773,8 @@
                       "todayReturn": 0.0046,
                       "winRate": 0.2432,
                       "maxDrawdown": 0.1845,
-                      "createdAt": "2026-12-16T13:07:29.345+08:00"
+                      "createdAt": "2026-12-16T13:07:29.345+08:00",
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -8738,10 +8928,20 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。不传编号时返回该用户自己的记录（此时必须传）；传编号时只返回其中已公开或本人创建的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "ids",
             "in": "query",
-            "required": true,
-            "description": "策略编号",
+            "required": false,
+            "description": "策略编号，可重复传多个。不传时返回当前用户自己的策略",
             "schema": {
               "type": "array",
               "items": {
@@ -8809,7 +9009,8 @@
                         "winRate": 0.4567,
                         "maxDrawdown": 0.1814,
                         "createdAt": "2026-12-16T11:22:03.409+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "ps_0b384f88fc95",
@@ -8820,7 +9021,8 @@
                         "winRate": 0.3433,
                         "maxDrawdown": 0.0956,
                         "createdAt": "2026-12-16T11:06:11.266+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "ps_3977bc00ca58",
@@ -8831,7 +9033,8 @@
                         "winRate": 0.3433,
                         "maxDrawdown": 0.0956,
                         "createdAt": "2026-12-16T11:01:47.963+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -8851,7 +9054,8 @@
                       "winRate": 0.4567,
                       "maxDrawdown": 0.1814,
                       "createdAt": "2026-12-16T11:22:03.409+08:00",
-                      "establishedDays": 0
+                      "establishedDays": 0,
+                      "userId": "u10086"
                     },
                     {
                       "strategyId": "ps_0b384f88fc95",
@@ -8862,7 +9066,8 @@
                       "winRate": 0.3433,
                       "maxDrawdown": 0.0956,
                       "createdAt": "2026-12-16T11:06:11.266+08:00",
-                      "establishedDays": 0
+                      "establishedDays": 0,
+                      "userId": "u10086"
                     },
                     {
                       "strategyId": "ps_3977bc00ca58",
@@ -8873,7 +9078,8 @@
                       "winRate": 0.3433,
                       "maxDrawdown": 0.0956,
                       "createdAt": "2026-12-16T11:01:47.963+08:00",
-                      "establishedDays": 0
+                      "establishedDays": 0,
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -9331,7 +9537,7 @@
                       },
                       "publicFlag": true,
                       "shareFlag": true,
-                      "riskHint": "数据基于历史，不预示未来；各指标存在局限性，适用场景不同。股票池由模型回测生成，投资者需结合行情审慎使用、严控风险。软件策略为模拟撮合价格，实盘可能无法按模拟价成交；未开通新三板、创业板、科创板、北交所权限时，部分标的无法交易。"
+                      "userId": "u10086"
                     }
                   }
                 },
@@ -9603,7 +9809,7 @@
                     },
                     "publicFlag": true,
                     "shareFlag": true,
-                    "riskHint": "数据基于历史，不预示未来；各指标存在局限性，适用场景不同。股票池由模型回测生成，投资者需结合行情审慎使用、严控风险。软件策略为模拟撮合价格，实盘可能无法按模拟价成交；未开通新三板、创业板、科创板、北交所权限时，部分标的无法交易。"
+                    "userId": "u10086"
                   }
                 }
               }
@@ -9755,6 +9961,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/quant-strategies-detail.png\" alt=\"量化策略详情\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -10024,6 +10240,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情顶部的编辑参数。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/quant-strategies-update.png\" alt=\"量化策略详情顶部的编辑参数\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与创建者一致，否则返回参数错误。未记录创建者的历史记录，第一次修改时记为该用户创建。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -10377,6 +10603,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与创建者一致，否则返回参数错误。未记录创建者的历史记录，第一次修改时记为该用户创建。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -10656,6 +10892,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情顶部的分享设置。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/quant-strategies-share.png\" alt=\"量化策略详情顶部的分享设置\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与创建者一致，否则返回参数错误。未记录创建者的历史记录，第一次修改时记为该用户创建。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -11059,6 +11305,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -11442,6 +11698,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：量化策略详情调仓记录。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/quant-rebalances.png\" alt=\"量化策略详情调仓记录\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -11855,6 +12121,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -11970,6 +12246,10 @@
                           "createdAt": {
                             "type": "integer",
                             "description": "创建时间，毫秒"
+                          },
+                          "userId": {
+                            "type": "string",
+                            "description": "创建用户编号，历史记录可能为空"
                           }
                         }
                       }
@@ -11985,7 +12265,8 @@
                         "comboId": "0ac2e189c59346289a2b2e4dbcc6bcc5",
                         "name": "io-combo",
                         "signalCount": 0,
-                        "createdAt": "2026-12-16T13:13:28.147+08:00"
+                        "createdAt": "2026-12-16T13:13:28.147+08:00",
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -12000,7 +12281,8 @@
                       "comboId": "0ac2e189c59346289a2b2e4dbcc6bcc5",
                       "name": "io-combo",
                       "signalCount": 0,
-                      "createdAt": "2026-12-16T13:13:28.147+08:00"
+                      "createdAt": "2026-12-16T13:13:28.147+08:00",
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -12154,10 +12436,20 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。不传编号时返回该用户自己的组合（此时必须传）；传编号时只返回其中已公开或本人创建的组合。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "ids",
             "in": "query",
-            "required": true,
-            "description": "组合编号",
+            "required": false,
+            "description": "组合编号，可重复传多个。不传时返回当前用户自己的组合",
             "schema": {
               "type": "array",
               "items": {
@@ -12254,7 +12546,8 @@
                         "dayChangePct": 0.0,
                         "ret5d": 10.06,
                         "ret10d": 7.71,
-                        "createdAt": "2026-12-16T10:53:03.360+08:00"
+                        "createdAt": "2026-12-16T10:53:03.360+08:00",
+                        "userId": "u10086"
                       },
                       {
                         "comboId": "4d10e3149dad47eb8265ce5948c807de",
@@ -12263,7 +12556,8 @@
                         "dayChangePct": 0.0,
                         "ret5d": 6.34,
                         "ret10d": 0.79,
-                        "createdAt": "2026-12-16T10:58:26.080+08:00"
+                        "createdAt": "2026-12-16T10:58:26.080+08:00",
+                        "userId": "u10086"
                       },
                       {
                         "comboId": "a8d6e41a0c62467abebfac5c19f0ce8d",
@@ -12272,7 +12566,8 @@
                         "dayChangePct": 0.0,
                         "ret5d": 6.34,
                         "ret10d": 0.79,
-                        "createdAt": "2026-12-16T11:19:03.142+08:00"
+                        "createdAt": "2026-12-16T11:19:03.142+08:00",
+                        "userId": "u10086"
                       }
                     ]
                   }
@@ -12290,7 +12585,8 @@
                       "dayChangePct": 0.0,
                       "ret5d": 10.06,
                       "ret10d": 7.71,
-                      "createdAt": "2026-12-16T10:53:03.360+08:00"
+                      "createdAt": "2026-12-16T10:53:03.360+08:00",
+                      "userId": "u10086"
                     },
                     {
                       "comboId": "4d10e3149dad47eb8265ce5948c807de",
@@ -12299,7 +12595,8 @@
                       "dayChangePct": 0.0,
                       "ret5d": 6.34,
                       "ret10d": 0.79,
-                      "createdAt": "2026-12-16T10:58:26.080+08:00"
+                      "createdAt": "2026-12-16T10:58:26.080+08:00",
+                      "userId": "u10086"
                     },
                     {
                       "comboId": "a8d6e41a0c62467abebfac5c19f0ce8d",
@@ -12308,7 +12605,8 @@
                       "dayChangePct": 0.0,
                       "ret5d": 6.34,
                       "ret10d": 0.79,
-                      "createdAt": "2026-12-16T11:19:03.142+08:00"
+                      "createdAt": "2026-12-16T11:19:03.142+08:00",
+                      "userId": "u10086"
                     }
                   ]
                 }
@@ -12604,6 +12902,10 @@
                               }
                             }
                           }
+                        },
+                        "userId": {
+                          "type": "string",
+                          "description": "创建用户编号，历史记录可能为空"
                         }
                       }
                     }
@@ -12669,7 +12971,8 @@
                         {
                           "code": "000157"
                         }
-                      ]
+                      ],
+                      "userId": "u10086"
                     }
                   }
                 },
@@ -12734,7 +13037,8 @@
                       {
                         "code": "000157"
                       }
-                    ]
+                    ],
+                    "userId": "u10086"
                   }
                 }
               }
@@ -12887,6 +13191,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -12950,7 +13264,8 @@
                           "winRate": 0.4567,
                           "maxDrawdown": 0.1814,
                           "createdAt": "2026-12-16T11:22:03.409+08:00",
-                          "establishedDays": 0
+                          "establishedDays": 0,
+                          "userId": "u10086"
                         },
                         {
                           "strategyId": "ps_0b384f88fc95",
@@ -12961,7 +13276,8 @@
                           "winRate": 0.3433,
                           "maxDrawdown": 0.0956,
                           "createdAt": "2026-12-16T11:06:11.266+08:00",
-                          "establishedDays": 0
+                          "establishedDays": 0,
+                          "userId": "u10086"
                         }
                       ],
                       "hotCycle": [
@@ -12975,7 +13291,8 @@
                           "bestWinRate": 49.72,
                           "bestWinPeriod": 5,
                           "cumReturn": 28.3,
-                          "createdAt": "2026-12-16T11:23:38.856+08:00"
+                          "createdAt": "2026-12-16T11:23:38.856+08:00",
+                          "userId": "u10086"
                         },
                         {
                           "strategyId": "cs_80f38a0be9f4",
@@ -12987,7 +13304,8 @@
                           "bestWinRate": 46.82,
                           "bestWinPeriod": 1,
                           "cumReturn": -92.5301,
-                          "createdAt": "2026-12-16T11:07:37.468+08:00"
+                          "createdAt": "2026-12-16T11:07:37.468+08:00",
+                          "userId": "u10086"
                         }
                       ],
                       "hotCombos": [
@@ -12998,7 +13316,8 @@
                           "dayChangePct": 0.0,
                           "ret5d": 10.06,
                           "ret10d": 7.71,
-                          "createdAt": "2026-12-16T10:53:03.360+08:00"
+                          "createdAt": "2026-12-16T10:53:03.360+08:00",
+                          "userId": "u10086"
                         },
                         {
                           "comboId": "4d10e3149dad47eb8265ce5948c807de",
@@ -13007,7 +13326,8 @@
                           "dayChangePct": 0.0,
                           "ret5d": 6.34,
                           "ret10d": 0.79,
-                          "createdAt": "2026-12-16T10:58:26.080+08:00"
+                          "createdAt": "2026-12-16T10:58:26.080+08:00",
+                          "userId": "u10086"
                         }
                       ],
                       "hotBoards": []
@@ -13030,7 +13350,8 @@
                         "winRate": 0.4567,
                         "maxDrawdown": 0.1814,
                         "createdAt": "2026-12-16T11:22:03.409+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "ps_0b384f88fc95",
@@ -13041,7 +13362,8 @@
                         "winRate": 0.3433,
                         "maxDrawdown": 0.0956,
                         "createdAt": "2026-12-16T11:06:11.266+08:00",
-                        "establishedDays": 0
+                        "establishedDays": 0,
+                        "userId": "u10086"
                       }
                     ],
                     "hotCycle": [
@@ -13055,7 +13377,8 @@
                         "bestWinRate": 49.72,
                         "bestWinPeriod": 5,
                         "cumReturn": 28.3,
-                        "createdAt": "2026-12-16T11:23:38.856+08:00"
+                        "createdAt": "2026-12-16T11:23:38.856+08:00",
+                        "userId": "u10086"
                       },
                       {
                         "strategyId": "cs_80f38a0be9f4",
@@ -13067,7 +13390,8 @@
                         "bestWinRate": 46.82,
                         "bestWinPeriod": 1,
                         "cumReturn": -92.5301,
-                        "createdAt": "2026-12-16T11:07:37.468+08:00"
+                        "createdAt": "2026-12-16T11:07:37.468+08:00",
+                        "userId": "u10086"
                       }
                     ],
                     "hotCombos": [
@@ -13078,7 +13402,8 @@
                         "dayChangePct": 0.0,
                         "ret5d": 10.06,
                         "ret10d": 7.71,
-                        "createdAt": "2026-12-16T10:53:03.360+08:00"
+                        "createdAt": "2026-12-16T10:53:03.360+08:00",
+                        "userId": "u10086"
                       },
                       {
                         "comboId": "4d10e3149dad47eb8265ce5948c807de",
@@ -13087,7 +13412,8 @@
                         "dayChangePct": 0.0,
                         "ret5d": 6.34,
                         "ret10d": 0.79,
-                        "createdAt": "2026-12-16T10:58:26.080+08:00"
+                        "createdAt": "2026-12-16T10:58:26.080+08:00",
+                        "userId": "u10086"
                       }
                     ],
                     "hotBoards": []
@@ -13349,6 +13675,10 @@
                                   "establishedDays": {
                                     "type": "integer",
                                     "description": "成立天数"
+                                  },
+                                  "userId": {
+                                    "type": "string",
+                                    "description": "创建用户编号，历史记录可能为空"
                                   }
                                 }
                               }
@@ -13413,6 +13743,10 @@
                                   "createdAt": {
                                     "type": "integer",
                                     "description": "创建时间，毫秒"
+                                  },
+                                  "userId": {
+                                    "type": "string",
+                                    "description": "创建用户编号，历史记录可能为空"
                                   }
                                 }
                               }
@@ -13465,6 +13799,10 @@
                                   "createdAt": {
                                     "type": "integer",
                                     "description": "创建时间，毫秒"
+                                  },
+                                  "userId": {
+                                    "type": "string",
+                                    "description": "创建用户编号，历史记录可能为空"
                                   }
                                 }
                               }
@@ -13713,7 +14051,8 @@
                             "winRate": 0.2432,
                             "maxDrawdown": 0.1845,
                             "createdAt": "2026-12-16T13:07:29.345+08:00",
-                            "establishedDays": 0
+                            "establishedDays": 0,
+                            "userId": "u10086"
                           }
                         ]
                       },
@@ -13731,7 +14070,8 @@
                             "bestWinRate": 42.89,
                             "bestWinPeriod": 1,
                             "cumReturn": -100.0,
-                            "createdAt": "2026-12-16T13:08:26.124+08:00"
+                            "createdAt": "2026-12-16T13:08:26.124+08:00",
+                            "userId": "u10086"
                           }
                         ]
                       },
@@ -13743,7 +14083,8 @@
                             "comboId": "0ac2e189c59346289a2b2e4dbcc6bcc5",
                             "name": "io-combo",
                             "signalCount": 0,
-                            "createdAt": "2026-12-16T13:13:28.147+08:00"
+                            "createdAt": "2026-12-16T13:13:28.147+08:00",
+                            "userId": "u10086"
                           }
                         ]
                       },
@@ -13778,7 +14119,8 @@
                           "winRate": 0.2432,
                           "maxDrawdown": 0.1845,
                           "createdAt": "2026-12-16T13:07:29.345+08:00",
-                          "establishedDays": 0
+                          "establishedDays": 0,
+                          "userId": "u10086"
                         }
                       ]
                     },
@@ -13796,7 +14138,8 @@
                           "bestWinRate": 42.89,
                           "bestWinPeriod": 1,
                           "cumReturn": -100.0,
-                          "createdAt": "2026-12-16T13:08:26.124+08:00"
+                          "createdAt": "2026-12-16T13:08:26.124+08:00",
+                          "userId": "u10086"
                         }
                       ]
                     },
@@ -13808,7 +14151,8 @@
                           "comboId": "0ac2e189c59346289a2b2e4dbcc6bcc5",
                           "name": "io-combo",
                           "signalCount": 0,
-                          "createdAt": "2026-12-16T13:13:28.147+08:00"
+                          "createdAt": "2026-12-16T13:13:28.147+08:00",
+                          "userId": "u10086"
                         }
                       ]
                     },
@@ -13968,6 +14312,16 @@
           "content": "<div class=\"api-requirement\"><p>对应产品需求：搜索输入后的匹配结果。红框标出该接口对应的功能位置。</p><img src=\"/images/api-requirements/search.png\" alt=\"搜索输入后的匹配结果\" /></div>"
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。搜索结果包含已公开的记录，以及该用户自己未公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "q",
             "in": "query",
@@ -14519,7 +14873,19 @@
             "title": "进行中的量化策略",
             "sidebarTitle": "进行中的量化策略"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。只返回该用户可见的策略运行会话。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
       }
     },
     "/api/gnquant/strategy-run/quant/strategies/{strategyId}/start": {
@@ -15050,6 +15416,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与策略创建者一致，否则返回参数错误。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "strategyId",
             "in": "path",
             "required": true,
@@ -15334,6 +15710,16 @@
           }
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与策略创建者一致，否则返回参数错误。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "strategyId",
             "in": "path",
@@ -15822,6 +16208,16 @@
           }
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "strategyId",
             "in": "path",
@@ -16494,7 +16890,19 @@
             "title": "进行中的周期策略",
             "sidebarTitle": "进行中的周期策略"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。只返回该用户可见的策略运行会话。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
       }
     },
     "/api/gnquant/strategy-run/cycle/strategies/{strategyId}/start": {
@@ -17203,6 +17611,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与策略创建者一致，否则返回参数错误。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "strategyId",
             "in": "path",
             "required": true,
@@ -17487,6 +17905,16 @@
           }
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，必须与策略创建者一致，否则返回参数错误。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "strategyId",
             "in": "path",
@@ -18154,6 +18582,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "strategyId",
             "in": "path",
             "required": true,
@@ -18499,7 +18937,8 @@
                             "industry": "S73"
                           }
                         ]
-                      }
+                      },
+                      "userId": "u10086"
                     }
                   }
                 },
@@ -18801,7 +19240,8 @@
                           "industry": "S73"
                         }
                       ]
-                    }
+                    },
+                    "userId": "u10086"
                   }
                 }
               }
@@ -19097,7 +19537,19 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，保存时记为创建者。不传或超过 64 字时返回参数错误。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
       }
     },
     "/api/gnquant/quant/strategies/save": {
@@ -19438,7 +19890,19 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，保存时记为创建者。不传或超过 64 字时返回参数错误。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
       }
     },
     "/api/gnquant/cycle/backtests/save": {
@@ -19630,7 +20094,8 @@
                           }
                         ],
                         "tradeCount": 153951
-                      }
+                      },
+                      "userId": "u10086"
                     }
                   }
                 },
@@ -19787,7 +20252,8 @@
                         }
                       ],
                       "tradeCount": 153951
-                    }
+                    },
+                    "userId": "u10086"
                   }
                 }
               }
@@ -20051,7 +20517,19 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，保存时记为创建者。不传或超过 64 字时返回参数错误。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
       }
     },
     "/api/gnquant/cycle/strategies/save": {
@@ -20382,7 +20860,19 @@
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": true,
+            "description": "当前用户编号，保存时记为创建者。不传或超过 64 字时返回参数错误。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
       }
     },
     "/api/gnquant/quant/meta": {
@@ -23421,6 +23911,16 @@
         },
         "parameters": [
           {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
             "name": "strategyId",
             "in": "path",
             "required": true,
@@ -23920,6 +24420,16 @@
           }
         },
         "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "description": "当前用户编号。创建者可见自己的记录，其他人只能看到已公开的记录。",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
           {
             "name": "strategyId",
             "in": "path",
@@ -24735,6 +25245,10 @@
             "type": "integer",
             "description": "进度，0 到 100",
             "format": "int32"
+          },
+          "userId": {
+            "type": "string",
+            "description": "创建用户编号，历史记录可能为空"
           }
         }
       },
@@ -25188,6 +25702,10 @@
                 }
               }
             }
+          },
+          "userId": {
+            "type": "string",
+            "description": "创建用户编号，历史记录可能为空"
           }
         }
       },
@@ -25517,9 +26035,9 @@
             "type": "string",
             "description": "对比指数代码"
           },
-          "riskHint": {
+          "userId": {
             "type": "string",
-            "description": "风险提示"
+            "description": "创建用户编号，历史记录可能为空"
           }
         }
       },
@@ -25897,6 +26415,10 @@
                 }
               }
             }
+          },
+          "userId": {
+            "type": "string",
+            "description": "创建用户编号，历史记录可能为空"
           }
         }
       },
@@ -26021,10 +26543,6 @@
           "shareFlag": {
             "type": "boolean",
             "description": "是否分享到策略广场"
-          },
-          "riskHint": {
-            "type": "string",
-            "description": "风险提示"
           },
           "result": {
             "type": "object",
@@ -26212,6 +26730,10 @@
                 "format": "int32"
               }
             }
+          },
+          "userId": {
+            "type": "string",
+            "description": "创建用户编号，历史记录可能为空"
           }
         }
       },
@@ -26258,6 +26780,10 @@
           "createdAt": {
             "type": "integer",
             "description": "创建时间，毫秒"
+          },
+          "userId": {
+            "type": "string",
+            "description": "创建用户编号，历史记录可能为空"
           }
         }
       },
@@ -26300,6 +26826,10 @@
           "establishedDays": {
             "type": "integer",
             "description": "成立天数"
+          },
+          "userId": {
+            "type": "string",
+            "description": "创建用户编号，历史记录可能为空"
           }
         }
       },
@@ -26334,6 +26864,10 @@
           "createdAt": {
             "type": "integer",
             "description": "创建时间，毫秒"
+          },
+          "userId": {
+            "type": "string",
+            "description": "创建用户编号，历史记录可能为空"
           }
         }
       },

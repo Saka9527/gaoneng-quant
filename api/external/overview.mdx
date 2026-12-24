@@ -13,4 +13,6 @@ description: "产品端调用的接口，路径以 /api/gnquant 开头。"
 | [周期回测](/api/external/cycle) | `/api/gnquant/cycle-engine` | 周期策略元数据和同步回测预览 |
 | [策略运行](/api/external/strategy-run) | `/api/gnquant/strategy-run/quant`、`/api/gnquant/strategy-run/cycle` | 量化策略和周期策略分开启动、停止和查看运行会话 |
 
+保存、更新、个人列表和策略运行的启停需要请求头 `X-User-Id`。策略和动态组合：创建者可见自己的记录，其他人只能看到已公开的。回测只有创建者可以查看。卡片和详情返回创建用户 `userId`。
+
 交易模型枚举见 [枚举](/api/portfolio-meta)。

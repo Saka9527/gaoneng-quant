@@ -4,7 +4,7 @@ sidebarTitle: "周期策略"
 description: "周期策略热门股、领涨股、热门排行、回测记录、策略、广场和信号。"
 ---
 
-基础路径：`/api/gnquant`。用户关系由其他项目维护，这里按编号读写策略数据。
+基础路径：`/api/gnquant`。保存、更新和修改公开/分享标记需要请求头 `X-User-Id`，并且只有创建者可以修改。不传编号的列表返回当前用户自己的记录。详情、信号和历史交易：创建者可见自己的记录，其他人只能看到已公开的策略；回测只有创建者可以查看。列表和详情返回创建用户 `userId`。
 
 ## 总览
 
@@ -19,7 +19,7 @@ description: "周期策略热门股、领涨股、热门排行、回测记录、
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | POST | `/cycle/backtests/save` | 保存周期策略回测。请求体为 `name`、`config` |
-| GET | `/cycle/backtests?ids=` | 按回测编号读取周期策略回测列表 |
+| GET | `/cycle/backtests` | 按回测编号读取列表。`ids` 可重复传多个；不传时返回当前用户自己的回测 |
 | GET | `/cycle/backtests/{id}` | 周期策略回测详情 |
 | PUT | `/cycle/backtests/{id}` | 更新周期回测名称与参数（不重跑）。`data` 返回 `backtestId`、`updated`、`updatedAt` |
 | GET | `/cycle/backtests/{id}/trades` | 周期回测历史交易明细。查询参数：`from`、`to`、`period`、`limit`（默认 20）、`offset`（默认 0）、`sort` |
@@ -29,7 +29,7 @@ description: "周期策略热门股、领涨股、热门排行、回测记录、
 | 方法 | 路径 | 说明 |
 |------|------|------|
 | POST | `/cycle/strategies/save` | 保存周期策略。请求体为 `name`（≤10 字）、`description`（≤50 字）、`publicFlag`/`shareFlag`（新建缺省 true）、`config`。`data` 返回 `strategyId`、`success`、`updatedAt` |
-| GET | `/cycle/strategies?ids=` | 按策略编号读取周期策略 |
+| GET | `/cycle/strategies` | 按策略编号读取列表。`ids` 可重复传多个；不传时返回当前用户自己的策略 |
 | GET | `/cycle/plaza` | 策略广场中的周期策略 |
 | GET | `/cycle/strategies/{id}` | 周期策略详情 |
 | PUT | `/cycle/strategies/{id}` | 更新周期策略参数（可部分字段）。`data` 返回 `strategyId`、`success`、`updatedAt` |

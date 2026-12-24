@@ -29,7 +29,7 @@ description: "在线选股因子目录，以及动态组合的保存和每日成
 
 | 方法 | 路径 | 说明 |
 |------|------|------|
-| POST | `/save` | 保存动态因子组合。请求体为 `name`、`calcType`、`gltFactorGroupItemList`、`start`。保存前筛选结果数量必须大于 0 |
+| POST | `/save` | 保存动态因子组合。请求头 `X-User-Id` 必填，记为创建者。请求体为 `name`、`calcType`、`gltFactorGroupItemList`、`start`。保存前筛选结果数量必须大于 0 |
 | POST | `/constituents` | 按日取因子组合成分股详情。请求体为 `from`、`to`、`calcType`、`gltFactorGroupItemList`、`start`。`from` 默认一年前，`to` 默认今天。`to` 不能早于 `from` |
 
 `calcType` 为 `0` 时取交集，为 `1` 时取并集。`gltFactorGroupItemList` 中每组包含 `calcType` 和 `gltFactorGroupDetailList`，明细字段为 `factorId`、`factorName`、`isExclude`。`isExclude` 为 `1` 时排除该因子命中的股票。`start` 是成分股详情的起始下标。

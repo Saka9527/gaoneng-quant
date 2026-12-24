@@ -1,7 +1,7 @@
 ---
 title: "bt_portfolio_strategy（量化策略）"
 sidebarTitle: "bt_portfolio_strategy（量化策略）"
-description: "索引：idx_bt_ps_created (created_at)。用户归属由其他项目按策略编号维护，本表不存 user_id。"
+description: "索引：idx_bt_ps_created (created_at)，idx_bt_ps_user (user_id, created_at)。"
 ---
 
 - 说明: 量化策略的交易模型和因子组合，以及创建以来收益日更快照。保存时写入配置并立刻回测。刷新失败不覆盖上一份成功结果
@@ -10,6 +10,7 @@ description: "索引：idx_bt_ps_created (created_at)。用户归属由其他项
 | 字段 | 类型 | 说明 |
 |------|------|------|
 | `strategy_id` | varchar(64) PK | 组合策略 ID |
+| `user_id` | varchar(64) | 创建用户，请求头 `X-User-Id`，默认空串 |
 | `name` | varchar(128) | 策略名称，最多 10 字 |
 | `description` | varchar(128) | 策略描述，最多 50 字 |
 | `config_json` | mediumtext | 交易模型 `PortfolioTradeConfig` JSON |

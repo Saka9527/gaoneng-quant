@@ -1,7 +1,7 @@
 ---
 title: "gn_cycle_strategy（周期策略）"
 sidebarTitle: "gn_cycle_strategy（周期策略）"
-description: "索引：idx_gcs_created (created_at)，idx_gcs_share (share_flag, public_flag, cum_return)。"
+description: "索引：idx_gcs_created (created_at)，idx_gcs_user (user_id, created_at)，idx_gcs_share (share_flag, public_flag, cum_return)。"
 ---
 
 - 说明: 周期策略配置、收益快照、公开/分享标记
@@ -10,6 +10,7 @@ description: "索引：idx_gcs_created (created_at)，idx_gcs_share (share_flag,
 | 字段 | 类型 | 说明 |
 |------|------|------|
 | `strategy_id` | varchar(64) PK | 策略 ID |
+| `user_id` | varchar(64) | 创建用户，请求头 `X-User-Id`，默认空串 |
 | `name` | varchar(32) | 名称 |
 | `description` | varchar(128) | 描述 |
 | `public_flag` | tinyint | 公开后允许搜索，默认 1 |
